@@ -1,0 +1,324 @@
+/* ===== BANNER / CTA SECTION CSS ===== */
+
+/* Mission Banner */
+.mission-section {
+  background: linear-gradient(135deg, #5c3d8f 0%, #3d2566 50%, #1a1a2e 100%);
+  padding: 60px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.mission-section::before {
+  content: '';
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(224,123,0,0.15) 0%, transparent 70%);
+  top: -100px;
+  right: -100px;
+}
+
+.mission-section::after {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+  bottom: -80px;
+  left: 5%;
+}
+
+.mission-inner {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.mission-emoji {
+  font-size: 36px;
+  margin-bottom: 10px;
+  display: block;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.mission-title {
+  font-size: 30px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+.mission-title .orange {
+  color: #ffa726;
+}
+
+.mission-title .green {
+  color: #81c784;
+}
+
+.mission-desc {
+  font-size: 15px;
+  color: rgba(255,255,255,0.78);
+  line-height: 1.75;
+  margin-bottom: 30px;
+}
+
+.mission-btns {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.mission-btn-primary {
+  background: var(--primary);
+  color: #fff;
+  padding: 13px 32px;
+  border-radius: 50px;
+  font-size: 14.5px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s;
+  box-shadow: 0 4px 20px rgba(224,123,0,0.35);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mission-btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(224,123,0,0.45);
+  background: var(--primary-dark);
+}
+
+.mission-btn-outline {
+  background: transparent;
+  color: #fff;
+  padding: 13px 32px;
+  border-radius: 50px;
+  font-size: 14.5px;
+  font-weight: 600;
+  border: 2px solid rgba(255,255,255,0.5);
+  cursor: pointer;
+  transition: all 0.25s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mission-btn-outline:hover {
+  border-color: #fff;
+  background: rgba(255,255,255,0.1);
+  transform: translateY(-3px);
+}
+
+/* Mission stats strip */
+.mission-stats {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  flex-wrap: wrap;
+}
+
+.mission-stat {
+  text-align: center;
+}
+
+.mission-stat-num {
+  font-size: 28px;
+  font-weight: 900;
+  color: #ffa726;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.mission-stat-label {
+  font-size: 12.5px;
+  color: rgba(255,255,255,0.65);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ===== WHY CHOOSE US ===== */
+.why-section {
+  padding: 60px 0;
+  background: #fff;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.why-card {
+  background: linear-gradient(135deg, #fff 0%, #f8f9ff 100%);
+  border: 1.5px solid #e8e8f5;
+  border-radius: 18px;
+  padding: 28px 22px;
+  text-align: center;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.why-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+
+.why-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 48px rgba(92,61,143,0.12);
+  border-color: transparent;
+}
+
+.why-card:hover::before {
+  transform: scaleX(1);
+}
+
+.why-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  margin: 0 auto 18px;
+  position: relative;
+}
+
+.why-icon.orange {
+  background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+}
+
+.why-icon.purple {
+  background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+}
+
+.why-icon.blue {
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+}
+
+.why-icon.green {
+  background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+}
+
+.why-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 8px;
+}
+
+.why-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+/* ===== CTA BANNER ===== */
+.cta-banner-section {
+  background: linear-gradient(135deg, #e07b00 0%, #ff8c00 50%, #ff6f00 100%);
+  padding: 44px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-banner-section::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+}
+
+.cta-banner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
+}
+
+.cta-banner-text h2 {
+  font-size: 26px;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.cta-banner-text p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.85);
+}
+
+.cta-banner-emoji {
+  font-size: 28px;
+  vertical-align: middle;
+}
+
+.cta-banner-btn {
+  background: #fff;
+  color: var(--primary);
+  padding: 13px 32px;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cta-banner-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.22);
+}
+
+@media (max-width: 900px) {
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mission-title {
+    font-size: 24px;
+  }
+
+  .cta-banner-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
