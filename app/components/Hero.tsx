@@ -137,9 +137,9 @@ export default function Hero() {
       <div className="container top-banner-container">
         <div className="top-banner-card">
           <Image
-            src="/assests/website-images/nl_healthcare_cover.jpg"
+            src="/assests/website-image/nl_healthcare_cover-img.jpg"
             alt="NL Healthcare - Heal in Utmost Comfort and Family Care"
-            width={1024}
+            width={1200}
             height={50}
             priority
             className="top-banner-img"
