@@ -4,155 +4,479 @@ import Link from "next/link";
 import { useState } from "react";
 import {
   MapPin,
-  Phone,
+  PhoneCall,
   Mail,
   Search,
   Heart,
   ShoppingCart,
-  User,
   ChevronDown,
+  Home,
+  ShoppingBag,
+  CalendarClock,
+  LayoutGrid,
+  Info,
+  Headphones,
+  Bed,
+  Activity,
+  ShieldCheck,
+  Stethoscope,
+  Wind,
+  Sparkles,
+  Menu,
+  X,
+  ArrowRight,
 } from "lucide-react";
-import { FaFacebookF, FaInstagram } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
+import { FaFacebookF, FaInstagram, FaXTwitter, FaWhatsapp } from "react-icons/fa6";
 import "../css/navbar.css";
 
-const navLinks = [
-  { label: "Home", href: "/", active: true },
+interface DropdownItem {
+  name: string;
+  desc?: string;
+  href: string;
+  icon: typeof Bed;
+  badge?: string;
+}
+
+interface NavItem {
+  label: string;
+  href: string;
+  icon: typeof Home;
+  active?: boolean;
+  badge?: string;
+  dropdown?: DropdownItem[];
+}
+
+const navLinks: NavItem[] = [
+  {
+    label: "Home",
+    href: "/",
+    icon: Home,
+    active: true,
+  },
+  {
+    label: "About Us",
+    href: "#",
+    icon: Info,
+  },
   {
     label: "Store",
     href: "#",
-    dropdown: [
-      "Hospital Furniture",
-      "Mobility Aids",
-      "Patient Care",
-      "Orthopaedic",
-      "Diagnostic Equipment",
-      "Respiratory Care",
-    ],
+    icon: ShoppingBag,
   },
-  { label: "RENTALS", href: "#" },
   {
-    label: "Product Category",
+    label: "Rentals",
     href: "#",
+    icon: CalendarClock,
+  
+  },
+  {
+    label: "Categories",
+    href: "#",
+    icon: LayoutGrid,
     dropdown: [
-      "Hospital Beds",
-      "Wheelchairs",
-      "Walkers & Crutches",
-      "BP Monitors",
-      "Nebulizers",
-      "Pulse Oximeters",
+      {
+        name: "Hospital Beds",
+        desc: "Manual & Motorized Beds",
+        href: "#",
+        icon: Bed,
+        badge: "Rent / Buy",
+      },
+      {
+        name: "Wheelchairs",
+        desc: "Folding, Commode & Electric",
+        href: "#",
+        icon: Activity,
+      },
+      {
+        name: "Walkers & Crutches",
+        desc: "Adult Walkers, Rollators & Sticks",
+        href: "#",
+        icon: ShieldCheck,
+      },
+      {
+        name: "BP Monitors",
+        desc: "Digital Blood Pressure Kits",
+        href: "#",
+        icon: Stethoscope,
+      },
+      {
+        name: "Nebulizers",
+        desc: "Piston & Mesh Compressor Kits",
+        href: "#",
+        icon: Wind,
+      },
+      {
+        name: "Pulse Oximeters",
+        desc: "Fingertip SpO2 & PR Monitors",
+        href: "#",
+        icon: Activity,
+      },
     ],
   },
-  { label: "About Us", href: "#" },
-  { label: "Contact Us", href: "#" },
+  
+  {
+    label: "Contact Us",
+    href: "#",
+    icon: Headphones,
+  },
 ];
 
 export default function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const toggleMobileDropdown = (label: string) => {
+    setMobileExpanded((prev) => (prev === label ? null : label));
+  };
 
   return (
-    <>
-      {/* ── Topbar ── */}
+    <header className="site-header">
+      {/* ── TOPBAR ── */}
       <div className="topbar">
-        <div className="container">
+        <div className="container topbar-container">
           <div className="topbar-left">
-            <span className="topbar-info-item">
-              <MapPin size={18} strokeWidth={2} />
-              Survey No. 30, Laxmi Narayan Apartment, Velenkar Colony, Behind Laxmi Narayan Theatre, Swargate
+            <span
+              className="topbar-info-item"
+              title="Survey No. 30, Laxmi Narayan Apartment, Velenkar Colony, Behind Laxmi Narayan Theatre, Swargate, Pune"
+            >
+              <MapPin size={13} className="topbar-info-icon" />
+              <span>Survey No. 30, Laxmi Narayan Apartment, Velenkar Colony, Behind Laxmi Narayan Theatre, Swargate</span>
             </span>
+
             <span className="topbar-divider" />
-            <span className="topbar-info-item">
-              <Phone size={18} strokeWidth={2} />
-              8380-021916 &nbsp;|&nbsp; 020 24420606
-            </span>
+
+            <a href="tel:8380021916" className="topbar-info-item topbar-phone-link">
+              <PhoneCall size={13} className="topbar-info-icon" />
+              <span>
+                <strong>8380-021916</strong> &nbsp;|&nbsp; 020 24420606
+              </span>
+            </a>
+
             <span className="topbar-divider" />
-            <span className="topbar-info-item">
-              <Mail size={18} strokeWidth={2} />
-              satararoad.nl@gmail.com
-            </span>
+
+            <a href="mailto:satararoad.nl@gmail.com" className="topbar-info-item">
+              <Mail size={13} className="topbar-info-icon" />
+              <span>satararoad.nl@gmail.com</span>
+            </a>
+
+
+            
           </div>
 
           <div className="topbar-right">
-            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
-              className="topbar-social-icon topbar-fb" title="Facebook" id="topbar-fb-link">
-              <FaFacebookF size={12} />
-            </a>
-            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"
-              className="topbar-social-icon topbar-tw" title="Twitter / X" id="topbar-tw-link">
-              <FaXTwitter size={12} />
-            </a>
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
-              className="topbar-social-icon topbar-ig" title="Instagram" id="topbar-ig-link">
-              <FaInstagram size={12} />
-            </a>
+            <div className="topbar-socials">
+              <a
+                href="https://wa.me/918380021916?text=Hello%20NL%20Healthcare,%20I%20would%20like%20to%20enquire%20about%20medical%20equipment"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="topbar-social-btn wp"
+                title="WhatsApp"
+                aria-label="WhatsApp"
+              >
+                <FaWhatsapp size={13} />
+              </a>
+              <a
+                href="https://facebook.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="topbar-social-btn fb"
+                title="Facebook"
+                aria-label="Facebook"
+              >
+                <FaFacebookF size={12} />
+              </a>
+              <a
+                href="https://twitter.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="topbar-social-btn tw"
+                title="Twitter / X"
+                aria-label="Twitter / X"
+              >
+                <FaXTwitter size={12} />
+              </a>
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="topbar-social-btn ig"
+                title="Instagram"
+                aria-label="Instagram"
+              >
+                <FaInstagram size={12} />
+              </a>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* ── Main Navbar — single row: Logo | Nav Links | Search | Actions ── */}
-      <nav className="navbar">
-        <div className="container navbar-inner">
-
-          {/* Logo */}
-          <Link href="/" className="navbar-logo">
+      {/* ── MAIN NAVBAR ── */}
+      <nav className="main-navbar">
+        <div className="container navbar-container">
+          {/* Brand Logo */}
+          <Link href="/" className="navbar-brand" title="NL Healthcare Pune">
             <Image
               src="/assests/logo.png"
               alt="NL Healthcare Logo"
-              width={80}
-              height={100}
+              width={75}
+              height={70}
+              className="navbar-brand-img"
               priority
             />
+           
           </Link>
 
-          {/* Nav Menu Links — centered absolutely in navbar */}
-          <div className="navbar-center">
-            <ul className="nav-menu-list" id="nav-menu-list">
-              {navLinks.map((link) => (
-                <li key={link.label} className="nav-menu-item">
-                  <Link href={link.href}
-                    className={`nav-menu-link${link.active ? " active" : ""}`}>
-                    {link.label}
-                    {link.dropdown && (
-                      <span className="nav-dropdown-icon">
-                        <ChevronDown size={12} strokeWidth={2.5} />
-                      </span>
+          {/* Desktop Nav Links */}
+          <div className="navbar-nav-wrapper">
+            <ul className="navbar-nav-list">
+              {navLinks.map((item) => {
+                const IconComponent = item.icon;
+                return (
+                  <li key={item.label} className="navbar-nav-item">
+                    <Link
+                      href={item.href}
+                      className={`navbar-nav-link ${item.active ? "is-active" : ""}`}
+                    >
+                      <IconComponent size={16} className="nav-item-icon" />
+                      <span className="nav-item-text">{item.label}</span>
+
+                      {item.badge && (
+                        <span className="nav-badge-pill">{item.badge}</span>
+                      )}
+
+                      {item.dropdown && (
+                        <ChevronDown size={13} className="nav-dropdown-chevron" />
+                      )}
+                    </Link>
+
+                    {item.dropdown && (
+                      <div className="nav-mega-dropdown">
+                        <div className="mega-dropdown-header">
+                          <span className="mega-dropdown-title">
+                            Browse {item.label}
+                          </span>
+                          <span className="mega-dropdown-sub">
+                            Hospital-Grade &amp; Certified
+                          </span>
+                        </div>
+                        <div className="mega-dropdown-grid">
+                          {item.dropdown.map((subItem) => {
+                            const SubIcon = subItem.icon;
+                            return (
+                              <Link
+                                key={subItem.name}
+                                href={subItem.href}
+                                className="mega-dropdown-card"
+                              >
+                                <div className="mega-card-icon-wrap">
+                                  <SubIcon size={18} />
+                                </div>
+                                <div className="mega-card-content">
+                                  <div className="mega-card-top">
+                                    <span className="mega-card-name">
+                                      {subItem.name}
+                                    </span>
+                                    {subItem.badge && (
+                                      <span className="mega-card-badge">
+                                        {subItem.badge}
+                                      </span>
+                                    )}
+                                  </div>
+                                  {subItem.desc && (
+                                    <span className="mega-card-desc">
+                                      {subItem.desc}
+                                    </span>
+                                  )}
+                                </div>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                        <div className="mega-dropdown-footer">
+                          <Link href="#" className="mega-dropdown-footer-link">
+                            <Sparkles size={14} />
+                            <span>Need assistance choosing equipment? Call our healthcare specialists</span>
+                            <ArrowRight size={13} />
+                          </Link>
+                        </div>
+                      </div>
                     )}
-                  </Link>
-                  {link.dropdown && (
-                    <div className="nav-dropdown">
-                      {link.dropdown.map((item) => (
-                        <Link key={item} href="#" className="nav-dropdown-link">
-                          {item}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </li>
-              ))}
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
-          {/* Search */}
-          <div className="navbar-search">
-            <input
-              type="text"
-              placeholder="Search products..."
-              id="navbar-search-input"
-            />
-            <button className="navbar-search-btn" id="navbar-search-btn">
-              <Search size={17} strokeWidth={2.5} />
+          {/* Right Action Area: Search + Wishlist + Cart + Enquiry CTA */}
+          <div className="navbar-actions-group">
+            {/* Search Input */}
+            <form
+              className="navbar-search-box"
+              onSubmit={(e) => {
+                e.preventDefault();
+              }}
+            >
+              <Search size={16} className="search-inline-icon" />
+              <input
+                type="text"
+                placeholder="Search equipment, beds, monitors..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="search-inline-input"
+                aria-label="Search medical products"
+              />
+              <button
+                type="submit"
+                className="search-inline-btn"
+                aria-label="Submit search"
+              >
+                <Search size={15} />
+              </button>
+            </form>
+
+            
+
+            {/* Hamburger Button for Mobile */}
+            <button
+              className={`navbar-hamburger-btn ${mobileMenuOpen ? "is-open" : ""}`}
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Toggle navigation menu"
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
-
-         
-
-          {/* Hamburger */}
-          <button className="hamburger" id="nav-hamburger"
-            onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
-            <span /><span /><span />
-          </button>
         </div>
       </nav>
-    </>
+
+      {/* ── MOBILE MENU DRAWER ── */}
+      {mobileMenuOpen && (
+        <div className="mobile-drawer-backdrop" onClick={() => setMobileMenuOpen(false)}>
+          <div
+            className="mobile-drawer-sheet"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Mobile Search */}
+            <div className="mobile-search-wrapper">
+              <Search size={16} className="mobile-search-icon" />
+              <input
+                type="text"
+                placeholder="Search products, equipment..."
+                className="mobile-search-input"
+              />
+            </div>
+
+            {/* Mobile Links */}
+            <ul className="mobile-nav-list">
+              {navLinks.map((item) => {
+                const IconComponent = item.icon;
+                const isExpanded = mobileExpanded === item.label;
+
+                return (
+                  <li key={item.label} className="mobile-nav-item">
+                    <div
+                      className={`mobile-nav-row ${item.active ? "is-active" : ""}`}
+                      onClick={() => {
+                        if (item.dropdown) {
+                          toggleMobileDropdown(item.label);
+                        } else {
+                          setMobileMenuOpen(false);
+                        }
+                      }}
+                    >
+                      <Link
+                        href={item.href}
+                        className="mobile-link-text-wrap"
+                        onClick={(e) => {
+                          if (item.dropdown) {
+                            e.preventDefault();
+                            toggleMobileDropdown(item.label);
+                          } else {
+                            setMobileMenuOpen(false);
+                          }
+                        }}
+                      >
+                        <IconComponent size={18} className="mobile-item-icon" />
+                        <span>{item.label}</span>
+                        {item.badge && (
+                          <span className="nav-badge-pill">{item.badge}</span>
+                        )}
+                      </Link>
+
+                      {item.dropdown && (
+                        <button
+                          type="button"
+                          className="mobile-expand-btn"
+                          aria-label={`Toggle ${item.label} sub-items`}
+                        >
+                          <ChevronDown
+                            size={16}
+                            className={`mobile-chevron ${isExpanded ? "rotated" : ""}`}
+                          />
+                        </button>
+                      )}
+                    </div>
+
+                    {item.dropdown && isExpanded && (
+                      <ul className="mobile-submenu-list">
+                        {item.dropdown.map((subItem) => {
+                          const SubIcon = subItem.icon;
+                          return (
+                            <li key={subItem.name} className="mobile-submenu-item">
+                              <Link
+                                href={subItem.href}
+                                className="mobile-submenu-link"
+                                onClick={() => setMobileMenuOpen(false)}
+                              >
+                                <SubIcon size={16} className="mobile-sub-icon" />
+                                <div className="mobile-sub-content">
+                                  <span className="mobile-sub-name">
+                                    {subItem.name}
+                                  </span>
+                                  {subItem.desc && (
+                                    <span className="mobile-sub-desc">
+                                      {subItem.desc}
+                                    </span>
+                                  )}
+                                </div>
+                               
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+
+            {/* Mobile Contacts & WhatsApp */}
+            <div className="mobile-drawer-footer">
+              <a
+                href="https://wa.me/918380021916"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mobile-footer-wa-btn"
+              >
+                <FaWhatsapp size={17} />
+                <span>Chat on WhatsApp</span>
+              </a>
+
+              <a href="tel:8380021916" className="mobile-footer-call-btn">
+                <PhoneCall size={16} />
+                <span>Call Helpline: 8380-021916</span>
+              </a>
+
+              <div className="mobile-address-note">
+                <MapPin size={14} />
+                <span>Swargate, Pune – 411037</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </header>
   );
 }

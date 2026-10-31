@@ -22,11 +22,25 @@
   box-sizing: border-box;
 }
 
+html {
+  min-height: 100%;
+  background: #080212;
+}
+
 body {
-  background: var(--background);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #080212;
   color: var(--foreground);
-  font-family: 'Inter', 'Segoe UI', Arial, Helvetica, sans-serif;
+  font-family: var(--font-jakarta), var(--font-inter), 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+  flex: 1 0 auto;
+  background: #ffffff;
 }
 
 a {
