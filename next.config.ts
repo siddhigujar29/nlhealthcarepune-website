@@ -1,12 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  experimental: {
-    agentFeedback: true,
+  output: "export",
+  basePath: "/nlhealthcarepune",
+  assetPrefix: "/nlhealthcarepune",
+  trailingSlash: true,
+  images: {
+    loader: "custom",
+    loaderFile: "./image-loader.ts",
   },
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {
