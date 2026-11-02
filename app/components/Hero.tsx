@@ -6,115 +6,451 @@ import {
   ChevronLeft,
   ChevronRight,
   Bed,
-  Activity,
   Wind,
-  Stethoscope,
-  ShieldCheck,
-  ArrowRight,
+  Activity,
+  ShieldAlert,
+  BedDouble,
+  HeartPulse,
+  Footprints,
+  Armchair,
+  CircleDot,
+  Menu,
   PhoneCall,
+  ArrowRight,
   Sparkles,
+  Clock,
+  Heart,
+  ShoppingBag,
+  Package,
+  ShieldCheck,
+  Truck,
+  RotateCcw,
+  Lock,
+  Stethoscope,
+  Pill,
+  Star,
+  CheckCircle2,
 } from "lucide-react";
 import "../css/hero.css";
 
+// ── 1. MAIN BANNER SLIDES (Center Showcase) ──
 const slides = [
   {
     id: 1,
-    image: "/assets/website-images/banner-walker.png",
+    image: "/assests/website-image/banner_img2.png",
     title: "Bringing Hospital-Grade Care Home",
-    subtitle: "Rent or Buy with Ease",
-    tag: "Respiratory & Patient Care",
-    href: "#",
+    subtitle: "Rent or Buy with Ease in Pune",
+    href: "/product-category/icu-set-up/",
   },
   {
     id: 2,
-    image: "/website-images/banner-electric-wheelchair.png",
-    title: "Freedom in Every Step",
+    image: "/assests/website-image/banner_img3.png",
+    title: "Freedom In Every Step",
     subtitle: "Rent or Own with Confidence",
-    tag: "Mobility & Wheelchairs",
-    href: "#",
+    href: "/product-category/wheel-chairs/",
   },
   {
     id: 3,
-    image: "/website-images/banner-medical-air-bed.png",
-    title: "Get The Best Equipment",
-    subtitle: "Rent or Buy – Upgrade Your Care",
-    tag: "ICU & Diagnostics",
-    href: "#",
+    image: "/assests/website-image/banner_img1.png",
+    title: "Get The Best Equipments",
+    subtitle: "Upgrade Your Care with Certified Gear",
+    href: "/product-category/hospital-beds/",
   },
 ];
 
-const categoriesData = [
+// ── 2. ALL PRODUCTS CATEGORIES (Left Catalog Sidebar) ──
+const categories = [
   {
-    id: "beds",
-    name: "Hospital Beds & Furniture",
-    icon: Bed,
-    badge: "Rent / Buy",
-    color: "#5c2ba8",
-    subcategories: [
-      "Motorized ICU Beds",
-      "Semi-Fowler Beds",
-      "Air Mattresses",
-      "Overbed Tables",
-    ],
+    id: "fall-prevention",
+    name: "FALL PREVENTION",
+    href: "/product-category/fall-prevention/",
+    icon: ShieldAlert,
+    subcategories: [],
   },
   {
-    id: "mobility",
-    name: "Wheelchairs & Mobility",
-    icon: Activity,
-    badge: "Popular",
-    color: "#059669",
-    subcategories: [
-      "Folding Wheelchairs",
-      "Electric Wheelchairs",
-      "Commode Chairs",
-      "Adult Walkers",
-    ],
-  },
-  {
-    id: "respiratory",
-    name: "Respiratory & Oxygen",
+    id: "oxygen-respiratory",
+    name: "OXYGEN THERAPY & RESPIRATORY",
+    href: "/product-category/oxygen-theraphy-respiratory/",
     icon: Wind,
     badge: "24/7 Delivery",
-    color: "#d97706",
+    subcategories: [],
+  },
+  {
+    id: "air-bed",
+    name: "AIR BED",
+    href: "/product-category/air-bed/",
+    icon: BedDouble,
+    subcategories: [],
+  },
+  {
+    id: "icu-setup",
+    name: "ICU SET UP",
+    href: "/product-category/icu-set-up/",
+    icon: HeartPulse,
+    badge: "Essential",
+    subcategories: [],
+  },
+  {
+    id: "physio-therapy",
+    name: "PHYSIO THERAPY",
+    href: "/product-category/physio-theraphy/",
+    icon: Activity,
+    subcategories: [],
+  },
+  {
+    id: "hospital-beds",
+    name: "HOSPITAL BEDS",
+    href: "/product-category/hospital-beds/",
+    icon: Bed,
     subcategories: [
-      "Oxygen Concentrators",
-      "BiPAP & CPAP Units",
-      "Mesh Nebulizers",
-      "Oxygen Cylinders",
+      {
+        name: "HOSPITAL BEDS",
+        href: "/product-category/hospital-beds/",
+      },
+      {
+        name: "MOTERISED",
+        href: "/product-category/hospital-beds/hospital-beds-moterised/",
+      },
+      {
+        name: "HOSPITAL BEDS MANUAL",
+        href: "/product-category/hospital-beds/hospital-beds-manual/",
+      },
     ],
   },
   {
-    id: "diagnostics",
-    name: "Patient Monitoring",
-    icon: Stethoscope,
+    id: "walking-aids",
+    name: "WALKING AIDS",
+    href: "/product-category/walking-aids/",
+    icon: Footprints,
+    subcategories: [
+      {
+        name: "WALKER",
+        href: "/product-category/walking-aids/walker/",
+      },
+      {
+        name: "WALKING STICK",
+        href: "/product-category/walking-aids/walking-stick/",
+      },
+    ],
+  },
+  {
+    id: "commode",
+    name: "COMMODE",
+    href: "/product-category/commode/",
+    icon: Armchair,
+    subcategories: [],
+  },
+  {
+    id: "wheel-chairs",
+    name: "WHEEL CHAIRS",
+    href: "/product-category/wheel-chairs/",
+    icon: CircleDot,
+    subcategories: [
+      {
+        name: "WHEEL CHAIRS MANUAL",
+        href: "/product-category/wheel-chairs/wheel-chairs-manual/",
+      },
+      {
+        name: "WHEEL CHAIRS MOTERISED",
+        href: "/product-category/wheel-chairs/wheel-chairs-moterised/",
+      },
+      {
+        name: "WHEEL CHAIR WITH COMMODE",
+        href: "/product-category/wheel-chairs/wheel-chair-with-commode/",
+      },
+    ],
+  },
+];
+
+// ── 3. PROMOTIONAL CARDS (Below Hero Section) ──
+const promoCards = [
+  {
+    id: "walkers",
+    title: "WALKERS",
+    tagline: "Lightweight & Wheeled Walkers for Easy Mobility",
+    badgeColor: "#e07b00",
+    image: "/assests/website-image/banner-walker.png",
+    href: "/product-category/walking-aids/walker/",
+    actionText: "Shop Walkers",
+  },
+  {
+    id: "electric-wheelchair",
+    title: "ELECTRIC WHEEL CHAIR",
+    tagline: "Motorised Convenience for Smooth Independence",
+    badgeColor: "#059669",
+    image: "/assests/website-image/banner-electric-wheelchair.png",
+    href: "/product-category/wheel-chairs/wheel-chairs-moterised/",
+    actionText: "Shop Wheelchairs",
+  },
+  {
+    id: "air-beds",
+    title: "MEDICAL AIR BEDS",
+    tagline: "Anti-Bedsore Alternating Pressure Mattresses",
+    badgeColor: "#2563eb",
+    image: "/assests/website-image/banner-medical-air-bed.png",
+    href: "/product-category/air-bed/",
+    actionText: "Shop Air Beds",
+  },
+];
+
+// ── 4. EXPLORE OUR MOST TRUSTED HEALTHCARE CATEGORIES ──
+const trustedCategories = [
+  {
+    id: "hospital-beds",
+    name: "HOSPITAL BEDS",
+    productCount: "11 Products",
+    image: "/assests/website-image/categories/SEMI-FOWLER-BED.jpg",
+    href: "/product-category/hospital-beds/",
+    badgeColor: "#5c2ba8",
+  },
+  {
+    id: "icu-setup",
+    name: "ICU SET UP",
+    productCount: "7 Products",
+    image: "/assests/website-image/categories/DVT-PUMP.jpg",
+    href: "/product-category/icu-set-up/",
+    badgeColor: "#e07b00",
+  },
+  {
+    id: "physio-therapy",
+    name: "PHYSIO THERAPHY",
+    productCount: "1 Product",
+    image: "/assests/website-image/categories/CPM.jpg",
+    href: "/product-category/physio-theraphy/",
+    badgeColor: "#059669",
+  },
+  {
+    id: "wheel-chairs",
+    name: "WHEEL CHAIRS",
+    productCount: "11 Products",
+    image: "/assests/website-image/categories/SLEEPING-WHEEL-CHAIR-WITH-COMMODEs.jpg",
+    href: "/product-category/wheel-chairs/",
+    badgeColor: "#2563eb",
+  },
+  {
+    id: "walking-aids",
+    name: "WALKING AIDS",
+    productCount: "9 Products",
+    image: "/assests/website-image/categories/WALKER-PLAIN-IMP.png",
+    href: "/product-category/walking-aids/",
+    badgeColor: "#dc2626",
+  },
+];
+
+// ── 5. BEST SELLING PRODUCTS (Top Performing Healthcare Gear) ──
+const bestSellingProducts = [
+  {
+    id: "over-bed-table-adjustable",
+    name: "OVER BED TABLE ADJUSTABLE",
+    category: "Hospital Furniture",
+    badge: "Popular",
+    image: "/assests/products/best-selling-products/OVER-BED-TABLE-ADJUSTABLE.jpg",
+    href: "/product/over-bed-table-adjustable/",
+  },
+  {
+    id: "food-table-full-ss",
+    name: "FOOD TABLE-FULL S.S",
+    category: "Stainless Steel",
+    badge: "Best Seller",
+    image: "/assests/products/best-selling-products/FOOD-TABLE-FULL-S.S.jpg",
+    href: "/product/food-table-full-s-s/",
+  },
+  {
+    id: "saline-stand-pc-plain",
+    name: "SALINE STAND P.C - PLAIN",
+    category: "Patient Support",
+    badge: "Essential",
+    image: "/assests/products/best-selling-products/SALINE-STAND-P.C-PLAIN.jpg",
+    href: "/product/saline-stand-p-c-plain/",
+  },
+  {
+    id: "electric-suction-machine-nl-7a-23b",
+    name: "ELECTRIC SUCTION MACHINE NL-7A-23B",
+    category: "ICU & Respiratory",
+    badge: "Top Rated",
+    image: "/assests/products/best-selling-products/ELECTRIC-SUCTION-MACHINE-NL-7A-23B.png",
+    href: "/product/electric-suction-machine-nl-7a-23b/",
+  },
+  {
+    id: "suction-machine-7a-23d",
+    name: "SUCTION MACHINE - 7A 23D",
+    category: "Medical Suction",
+    badge: "Hospital Grade",
+    image: "/assests/products/best-selling-products/SUCTION-MACHINE-7A-23D.png",
+    href: "/product/suction-machine-7a-23d/",
+  },
+];
+
+// ── 6. FEATURED PRODUCTS (Hospital Grade & Certified Gear) ──
+const featuredProducts = [
+  {
+    id: "anti-skid-mat",
+    name: "ANTI SKID MAT PER Sq. ft.",
+    category: "Safety & Flooring",
+    badge: "Featured",
+    image: "/assests/products/featured-products/ANTI-SKID-MAT-PER-Sq.-ft-300x300.jpg",
+    href: "/product/anti-skid-mat-per-sq-ft/",
+  },
+  {
+    id: "electric-bed-5-function",
+    name: "ELECTRIC BED ( 5 FUNCTION )",
+    category: "Motorised ICU Bed",
+    badge: "Hospital Grade",
+    image: "/assests/products/featured-products/ELECTRIC-BED-5-FUNCTION--300x300.jpg",
+    href: "/product/electric-bed-5-function/",
+  },
+  {
+    id: "electric-bed-3-function",
+    name: "ELECTRIC BED ( 3 FUNCTION )",
+    category: "Motorised Bed",
+    badge: "Popular Rental",
+    image: "/assests/products/featured-products/ELECTRIC-BED-3-FUNCTION-s-300x300.jpg",
+    href: "/product/electric-bed-3-function/",
+  },
+  {
+    id: "suction-machine-7a-23d-featured",
+    name: "SUCTION MACHINE - 7A 23D",
+    category: "Medical Suction",
     badge: "Certified",
-    color: "#2563eb",
-    subcategories: [
-      "Multipara Monitors",
-      "Digital BP Monitors",
-      "Pulse Oximeters",
-      "Suction Machines",
-    ],
+    image: "/assests/products/featured-products/SUCTION-MACHINE-7A-23D-300x300.png",
+    href: "/product/suction-machine-7a-23d/",
+  },
+];
+
+// ── 7. WHY CHOOSE NL HEALTHCARE ──
+const whyChooseReasons = [
+  {
+    num: "01",
+    title: "Trusted & Secure Services",
+    desc: "Your health and privacy are always protected with hospital-grade certified protocols.",
+    icon: Lock,
+    iconBg: "linear-gradient(135deg, #4c218d 0%, #6432af 100%)",
+    glowColor: "rgba(76, 33, 141, 0.32)",
+    tag: "100% Protected",
   },
   {
-    id: "ortho",
-    name: "Orthopaedic Supports",
-    icon: ShieldCheck,
-    badge: "Best Care",
-    color: "#dc2626",
-    subcategories: [
-      "Lumbar Belts",
-      "Knee Braces",
-      "Cervical Collars",
-      "Walking Crutches",
-    ],
+    num: "02",
+    title: "Personalized Support",
+    desc: "Dedicated healthcare guidance and equipment setup tailored to your specific recovery needs.",
+    icon: Stethoscope,
+    iconBg: "linear-gradient(135deg, #0d9488 0%, #14b8a6 100%)",
+    glowColor: "rgba(13, 148, 136, 0.32)",
+    tag: "Clinical Guidance",
+  },
+  {
+    num: "03",
+    title: "Healthcare Products",
+    desc: "From essential home supplies to advanced medical solutions, ICU beds, and respiratory gear.",
+    icon: Pill,
+    iconBg: "linear-gradient(135deg, #e07b00 0%, #f59e0b 100%)",
+    glowColor: "rgba(224, 123, 0, 0.32)",
+    tag: "Hospital Grade",
+  },
+  {
+    num: "04",
+    title: "Customer-Centric Approach",
+    desc: "Your satisfaction and well-being are our top priorities at every stage of patient care.",
+    icon: Star,
+    iconBg: "linear-gradient(135deg, #7b45cc 0%, #905fe6 100%)",
+    glowColor: "rgba(123, 69, 204, 0.32)",
+    tag: "Top Rated in Pune",
+  },
+];
+
+// ── 8. RENTAL PRODUCTS (Flexible & Sanitized Equipment for Rent) ──
+const rentalProducts = [
+  {
+    id: "rental-over-bed-table-adjustable",
+    name: "OVER BED TABLE ADJUSTABLE",
+    category: "Patient Furniture",
+    badge: "Flexible Rental",
+    image: "/assests/products/rental-roducts/OVER-BED-TABLE-ADJUSTABLE.jpg",
+    href: "/product/over-bed-table-adjustable/",
+  },
+  {
+    id: "rental-food-table-full-ss",
+    name: "FOOD TABLE-FULL S.S",
+    category: "Stainless Steel",
+    badge: "Sanitized",
+    image: "/assests/products/rental-roducts/FOOD-TABLE-FULL-S.S.jpg",
+    href: "/product/food-table-full-s-s/",
+  },
+  {
+    id: "rental-delivery-cot",
+    name: "DELIVERY COT",
+    category: "Maternity & Care",
+    badge: "Hospital Grade",
+    image: "/assests/products/rental-roducts/DELIVERY-COAT.jpg",
+    href: "/product/delivery-cot/",
+  },
+  {
+    id: "rental-hospital-plain-bed",
+    name: "HOSPITAL PLAIN BED",
+    category: "Patient Recovery",
+    badge: "Top Rental",
+    image: "/assests/products/rental-roducts/HOSPITAL-PLAIN-BED.jpg",
+    href: "/product/hospital-plain-bed/",
+  },
+  {
+    id: "rental-air-bed-nimbus-type",
+    name: "AIR BED NIMBUS TYPE",
+    category: "Anti-Bedsore Mattress",
+    badge: "Pressure Relief",
+    image: "/assests/products/rental-roducts/AIR-BED-NIMBUS-TYPE.jpg",
+    href: "/product/air-bed-nimbus-type/",
+  },
+];
+
+
+
+// ── 9. PREMIUM SELECTIONS (High-End Respiratory & Diagnostic Equipment) ──
+const premiumSelections = [
+  {
+    id: "nebulizer-403-m",
+    name: "NEBULIZER - 403 M",
+    category: "Respiratory Care",
+    badge: "Certified",
+    image: "/assests/products/premium-selections/NEBULIZER-403-M.jpg",
+    href: "/product/nebulizer-403-m/",
+  },
+  {
+    id: "pulse-oxymeter-finger",
+    name: "PULSE OXYMETER - FINGER",
+    category: "Diagnostic & Monitor",
+    badge: "Accurate",
+    image: "/assests/products/premium-selections/PULS-OXYMETER-FINGER.jpg",
+    href: "/product/pulse-oxymeter-finger/",
+  },
+  {
+    id: "pulse-oxymeter-cms-6000",
+    name: "PULSE OXYMETER - CMS 6000",
+    category: "Patient Monitoring",
+    badge: "Hospital Grade",
+    image: "/assests/products/premium-selections/PULS-OXYMETER-CMS-6000.jpg",
+    href: "/product/pulse-oxymeter-cms-6000/",
+  },
+  {
+    id: "c-pap-machine",
+    name: "C - PAP MACHINE",
+    category: "Sleep Therapy",
+    badge: "Premium Care",
+    image: "/assests/products/premium-selections/C – PAP MACHINE.jpg",
+    href: "/product/c-pap-machine/",
+  },
+  {
+    id: "bipap-machine",
+    name: "BIPAP MACHINE",
+    category: "Critical Respiratory",
+    badge: "Top Rated",
+    image: "/assests/products/premium-selections/BIPAP-MACHINE.jpg",
+    href: "/product/bipap-machine/",
   },
 ];
 
 export default function Hero() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const [activeCategory, setActiveCategory] = useState(0);
+  const [hoveredCategory, setHoveredCategory] = useState<number | null>(null);
+  const [mobileExpandedCat, setMobileExpandedCat] = useState<number | null>(null);
 
   const nextSlide = useCallback(() => {
     setCurrentSlide((prev) => (prev + 1) % slides.length);
@@ -124,190 +460,806 @@ export default function Hero() {
     setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
   }, []);
 
-  // Auto-slide effect (every 4.5 seconds)
-  useEffect(() => {
-    if (isPaused) return;
-    const interval = setInterval(nextSlide, 4500);
-    return () => clearInterval(interval);
-  }, [isPaused, nextSlide]);
+  // Automatic slide rotation stopped as requested — manual control via arrows and dots
 
   return (
-    <section className="hero-section">
-      {/* ── 1. TOP PANORAMIC BANNER (Compact & Slightly Reduced Size) ── */}
-      <div className="container top-banner-container">
-        <div className="top-banner-card">
-          <Image
-            src="/assests/website-image/nl_healthcare_cover-img.jpg"
-            alt="NL Healthcare - Heal in Utmost Comfort and Family Care"
-            width={1200}
-            height={50}
-            priority
-            className="top-banner-img"
-            sizes="(max-width: 1200px) 100vw, 1180px"
-          />
+    <>
+      {/* ========================================================
+          1. HERO SECTION
+          ======================================================== */}
+      <section className="hero-section">
+        {/* {/* ── TOP PANORAMIC BANNER ( * */}
+
+        <div className="top-banner-container">
+          <div className="top-banner-card">
+            <Image
+              src="/assests/website-image/nl_healthcare_cover-img.jpg"
+              alt="NL Healthcare - Heal in Utmost Comfort and Family Care"
+              width={2172}
+              height={380}
+              priority
+              className="top-banner-img"
+              sizes="(max-width: 1200px) 100vw, 1150px"
+            />
+          </div>
         </div>
-      </div>
-
-      {/* ── 2. TWO-COLUMN HERO (Left: Interactive Slider | Right: Categories & Subcategories) ── */}
-      <div className="container hero-main-container">
-        <div className="hero-split-grid">
-          {/* ── LEFT: SLIDER ── */}
-          <div
-            className="hero-slider-wrap"
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-          >
-            <div className="slider-viewport">
-              {slides.map((slide, idx) => (
-                <div
-                  key={slide.id}
-                  className={`slide-item ${idx === currentSlide ? "active-slide" : ""}`}
-                  aria-hidden={idx !== currentSlide}
-                >
-                  <Link href={slide.href} className="slide-link">
-                    <Image
-                      src={slide.image}
-                      alt={slide.title}
-                      width={1024}
-                      height={682}
-                      priority={idx === 0}
-                      className="slide-image"
-                      sizes="(max-width: 900px) 100vw, 60vw"
-                    />
-                  </Link>
+        {/* ── TWO-COLUMN HERO GRID (Sidebar Left | Slider Right) ── */}
+        <div className="hero-main-container">
+          <div className="hero-split-grid">
+            {/* ── LEFT: ALL PRODUCTS / CATEGORIES SIDEBAR ── */}
+            <aside
+              className="hero-categories-sidebar"
+              onMouseLeave={() => setHoveredCategory(null)}
+            >
+              {/* Sidebar Header */}
+              <div className="sidebar-header">
+                <div className="sidebar-header-title">
+                  <Menu size={18} className="sidebar-header-icon" />
+                  <span>All Products</span>
                 </div>
-              ))}
-            </div>
+                <span className="sidebar-badge">{categories.length} Depts</span>
+              </div>
 
-            {/* Slider Navigation Arrows */}
-            <button
-              type="button"
-              onClick={prevSlide}
-              className="slider-arrow prev"
-              aria-label="Previous slide"
-            >
-              <ChevronLeft size={22} />
-            </button>
-            <button
-              type="button"
-              onClick={nextSlide}
-              className="slider-arrow next"
-              aria-label="Next slide"
-            >
-              <ChevronRight size={22} />
-            </button>
+              {/* Category List */}
+              <nav className="sidebar-nav">
+                <ul className="sidebar-list">
+                  {categories.map((cat, idx) => {
+                    const IconComp = cat.icon;
+                    const hasSubmenu = cat.subcategories.length > 0;
+                    const isHovered = hoveredCategory === idx;
+                    const isMobileOpen = mobileExpandedCat === idx;
 
-            {/* Bottom Slider Controls */}
-            <div className="slider-controls-bar">
-              <div className="slider-dots">
-                {slides.map((_, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => setCurrentSlide(idx)}
-                    className={`slider-dot ${idx === currentSlide ? "active" : ""}`}
-                    aria-label={`Go to slide ${idx + 1}`}
-                  />
+                    return (
+                      <li
+                        key={cat.id}
+                        className={`sidebar-item ${hasSubmenu ? "has-children" : ""} ${
+                          isHovered ? "is-hovered" : ""
+                        }`}
+                        onMouseEnter={() => setHoveredCategory(idx)}
+                      >
+                        <div className="sidebar-item-row">
+                          <Link href={cat.href} className="sidebar-item-link">
+                            <span className="cat-icon-wrap">
+                              <IconComp size={15} />
+                            </span>
+                            <span className="cat-label">{cat.name}</span>
+                          </Link>
+
+                        
+                          {hasSubmenu && (
+                            <button
+                              type="button"
+                              className="submenu-trigger-btn"
+                              aria-label={`Toggle ${cat.name} subcategories`}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setMobileExpandedCat(isMobileOpen ? null : idx);
+                              }}
+                            >
+                              <ChevronRight
+                                size={14}
+                                className={`chevron-indicator ${
+                                  isMobileOpen ? "is-open" : ""
+                                }`}
+                              />
+                            </button>
+                          )}
+                        </div>
+
+                        {/* Desktop Hover Flyout Dropdown Menu */}
+                        {hasSubmenu && (
+                          <div className="sidebar-flyout-menu">
+                            <ul className="flyout-sublist">
+                              {cat.subcategories.map((sub) => (
+                                <li key={sub.name} className="flyout-subitem">
+                                  <Link href={sub.href} className="flyout-sublink">
+                                    {sub.name}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+
+                        {/* Mobile Expandable Accordion Submenu */}
+                        {hasSubmenu && isMobileOpen && (
+                          <div className="sidebar-mobile-sublist">
+                            {cat.subcategories.map((sub) => (
+                              <Link
+                                key={sub.name}
+                                href={sub.href}
+                                className="mobile-sublink"
+                              >
+                                <span>{sub.name}</span>
+                                <ArrowRight size={12} />
+                              </Link>
+                            ))}
+                          </div>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
+            </aside>
+
+            {/* ── RIGHT: MAIN BANNER SLIDER ── */}
+            <div className="hero-slider-wrap">
+              <div className="slider-viewport">
+                {slides.map((slide, idx) => (
+                  <div
+                    key={slide.id}
+                    className={`slide-item ${idx === currentSlide ? "active-slide" : ""}`}
+                    aria-hidden={idx !== currentSlide}
+                  >
+                    <Link href={slide.href} className="slide-link">
+                      <Image
+                        src={slide.image}
+                        alt={slide.title}
+                        width={1536}
+                        height={1024}
+                        priority={idx === 0}
+                        className="slide-image"
+                        sizes="(max-width: 1080px) 100vw, 80vw"
+                      />
+                    </Link>
+                  </div>
                 ))}
               </div>
-              <div className="slider-counter">
-                <span>0{currentSlide + 1}</span> / 0{slides.length}
-              </div>
-            </div>
-          </div>
 
-          {/* ── RIGHT: CATEGORIES & SUBCATEGORIES ── */}
-          <div className="hero-categories-wrap">
-            <div className="categories-card">
-              {/* Card Header */}
-              <div className="categories-header">
-                <div className="categories-title-wrap">
-                  <div className="cat-icon-badge">
-                    <Sparkles size={16} />
-                  </div>
-                  <div>
-                    <h3 className="categories-title">Medical Categories</h3>
-                    <p className="categories-subtitle">Buy or Rent Hospital-Grade Equipment</p>
-                  </div>
+              {/* Slider Arrows */}
+              <button
+                type="button"
+                onClick={prevSlide}
+                className="slider-arrow prev"
+                aria-label="Previous slide"
+              >
+                <ChevronLeft size={22} />
+              </button>
+              <button
+                type="button"
+                onClick={nextSlide}
+                className="slider-arrow next"
+                aria-label="Next slide"
+              >
+                <ChevronRight size={22} />
+              </button>
+
+              {/* Bottom Pagination & Counter */}
+              <div className="slider-controls-bar">
+                <div className="slider-dots">
+                  {slides.map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setCurrentSlide(idx)}
+                      className={`slider-dot ${idx === currentSlide ? "active" : ""}`}
+                      aria-label={`Go to slide ${idx + 1}`}
+                    />
+                  ))}
                 </div>
-                <Link href="#" className="categories-view-all">
-                  <span>View All</span>
-                  <ArrowRight size={13} />
-                </Link>
-              </div>
-
-              {/* Categories & Subcategories List */}
-              <div className="categories-accordion-list">
-                {categoriesData.map((cat, idx) => {
-                  const IconComp = cat.icon;
-                  const isSelected = activeCategory === idx;
-
-                  return (
-                    <div
-                      key={cat.id}
-                      className={`cat-accordion-item ${isSelected ? "is-open" : ""}`}
-                      onMouseEnter={() => setActiveCategory(idx)}
-                    >
-                      <div
-                        className="cat-item-header"
-                        onClick={() => setActiveCategory(idx)}
-                      >
-                        <div className="cat-header-left">
-                          <div
-                            className="cat-item-icon-box"
-                            style={{
-                              backgroundColor: isSelected
-                                ? cat.color
-                                : "rgba(92, 43, 168, 0.08)",
-                              color: isSelected ? "#ffffff" : cat.color,
-                            }}
-                          >
-                            <IconComp size={16} />
-                          </div>
-                          <span className="cat-item-name">{cat.name}</span>
-                        </div>
-                        <div className="cat-header-right">
-                          <span className="cat-item-badge">{cat.badge}</span>
-                          <ChevronRight
-                            size={14}
-                            className={`cat-arrow ${isSelected ? "rotated" : ""}`}
-                          />
-                        </div>
-                      </div>
-
-                      {/* Subcategories Tags */}
-                      <div className="cat-subcategories-body">
-                        <div className="subcat-tags-grid">
-                          {cat.subcategories.map((sub) => (
-                            <Link key={sub} href="#" className="subcat-pill">
-                              <span>{sub}</span>
-                              <ArrowRight size={11} className="subcat-arrow" />
-                            </Link>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Card Footer: Quick Booking Helpline */}
-              <div className="categories-footer-strip">
-                <div className="cat-footer-info">
-                  <PhoneCall size={14} className="cat-phone-icon" />
-                  <span>
-                    Need immediate equipment in Pune? Call:{" "}
-                    <strong>+91 83800 21469</strong>
-                  </span>
-                </div>
-                <Link href="#" className="cat-enquire-btn">
-                  Enquire Now
-                </Link>
+            
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* ========================================================
+          2. FEATURED PROMO BANNERS SECTION
+          (Walkers, Electric Wheelchair, Medical Air Beds)
+          ======================================================== */}
+      <section className="hero-promo-section">
+        <div className="promo-section-container">
+          {/* Section Eyebrow Header */}
+          <div className="promo-section-header">
+            <div className="promo-header-left">
+              <div className="promo-eyebrow-pill">
+                <Sparkles size={13} />
+                <span>Popular Solutions • Buy or Rent</span>
+              </div>
+              <h3 className="promo-main-heading">
+                Explore Essential Healthcare Equipment
+              </h3>
+            </div>
+            <div className="promo-header-right">
+              <span className="promo-highlight-tag">
+                <Clock size={13} />
+                Same-Day Delivery Available in Pune
+              </span>
+            </div>
+          </div>
+
+          {/* 3 Promo Banners Grid */}
+          <div className="promo-cards-grid">
+            {promoCards.map((card) => (
+              <div key={card.id} className="promo-banner-card">
+                <Link href={card.href} className="promo-card-link">
+                  {/* Banner Image Container */}
+                  <div className="promo-image-box">
+                    <Image
+                      src={card.image}
+                      alt={card.title}
+                      width={1536}
+                      height={1024}
+                      className="promo-banner-img"
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                    />
+
+                    
+                  </div>
+
+                  {/* Card Bottom Action Bar */}
+                  <div className="promo-card-footer">
+                    <div className="promo-footer-info">
+                      <h4 className="promo-footer-title">{card.title}</h4>
+                      <p className="promo-footer-subtitle">{card.tagline}</p>
+                    </div>
+                  </div>
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================
+          3. EXPLORE OUR MOST TRUSTED HEALTHCARE CATEGORIES
+          (Hospital Beds, ICU Setup, Physio Therapy, Wheelchairs, Walking Aids)
+          ======================================================== */}
+      <section className="trusted-categories-section">
+        <div className="trusted-categories-container">
+          {/* Section Header */}
+          <div className="trusted-categories-header">
+            <h2 className="trusted-categories-title">
+              Explore Our Most Trusted Healthcare Categories
+            </h2>
+            <p className="trusted-categories-subtitle">
+              From mobility aids to home care essentials, find the right products to care for your loved ones — all in one trusted place.
+            </p>
+          </div>
+
+          {/* 5-Column Categories Grid */}
+          <div className="trusted-categories-grid">
+            {trustedCategories.map((item) => (
+              <div key={item.id} className="trusted-cat-card">
+                <Link href={item.href} className="trusted-cat-link">
+                  {/* Category Image Box */}
+                  <div className="trusted-cat-img-wrap">
+                    <Image
+                      src={item.image}
+                      alt={item.name}
+                      width={420}
+                      height={420}
+                      className="trusted-cat-img"
+                      sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 20vw"
+                    />
+                  </div>
+
+                  {/* Category Info */}
+                  <div className="trusted-cat-info">
+                    <h3 className="trusted-cat-name">{item.name}</h3>
+                    <span className="trusted-cat-count">{item.productCount}</span>
+                  </div>
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================
+          4. EXPERIENCE TRUSTED COMFORT, EMBRACE COMPASSIONATE CARE
+          (Clean & Ultra-Professional Split Section with Rich Shapes)
+          ======================================================== */}
+      <section className="comfort-care-section">
+        {/* Rich & Professional Medical Background Shapes */}
+        <div className="comfort-care-bg-shapes" aria-hidden="true">
+          {/* Ambient Glow Orbs (Royal Purple & Subtle Cyan — Strictly NO Orange) */}
+          <div className="comfort-orb comfort-orb-left"></div>
+          <div className="comfort-orb comfort-orb-right"></div>
+          <div className="comfort-orb comfort-orb-center"></div>
+
+          {/* SVG Waves & Medical Tech Geometry */}
+          <svg
+            className="comfort-bg-svg-waves"
+            viewBox="0 0 1440 460"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            preserveAspectRatio="none"
+          >
+            <defs>
+              <linearGradient id="comfortWaveGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#4c218d" stopOpacity="0.045" />
+                <stop offset="50%" stopColor="#7b45cc" stopOpacity="0.065" />
+                <stop offset="100%" stopColor="#4c218d" stopOpacity="0.02" />
+              </linearGradient>
+              <linearGradient id="comfortWaveGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#6432af" stopOpacity="0.05" />
+                <stop offset="100%" stopColor="#0891b2" stopOpacity="0.035" />
+              </linearGradient>
+              <linearGradient id="comfortStrokeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#7b45cc" stopOpacity="0" />
+                <stop offset="30%" stopColor="#5c2ba8" stopOpacity="0.22" />
+                <stop offset="70%" stopColor="#6432af" stopOpacity="0.25" />
+                <stop offset="100%" stopColor="#7b45cc" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+
+            {/* Smooth Layered Wave Paths */}
+            <path
+              d="M0,75 C320,155 560,20 880,105 C1160,180 1320,60 1440,110 L1440,460 L0,460 Z"
+              fill="url(#comfortWaveGrad1)"
+            />
+            <path
+              d="M0,185 C280,95 620,230 980,135 C1220,65 1360,175 1440,140 L1440,460 L0,460 Z"
+              fill="url(#comfortWaveGrad2)"
+            />
+            {/* Elegant Dashed Dynamic Line */}
+            <path
+              d="M0,135 C340,45 680,205 1020,105 C1240,40 1380,125 1440,105"
+              stroke="url(#comfortStrokeGrad)"
+              strokeWidth="1.75"
+              strokeDasharray="6 8"
+            />
+          </svg>
+
+          {/* Architectural Geometry / Radar Precision Rings */}
+          <div className="comfort-geom-ring comfort-ring-left">
+            <span className="comfort-geom-cross">+</span>
+          </div>
+          <div className="comfort-geom-ring comfort-ring-right">
+            <span className="comfort-geom-cross">+</span>
+          </div>
+        </div>
+
+        <div className="comfort-care-container">
+          <div className="comfort-care-grid">
+            {/* Left Column: Heading, Description & Action Buttons */}
+            <div className="comfort-left-col">
+              <span className="comfort-eyebrow">OUR COMMITMENT TO YOUR CARE</span>
+
+              <h2 className="comfort-heading">
+                Experience Trusted Comfort, Embrace Compassionate Care
+              </h2>
+
+              <p className="comfort-description">
+                Whether you&apos;re looking for temporary support or long-term solutions, choose to rent or purchase with complete confidence.
+                Our hospital-grade equipment ensures your home becomes a true space for healing — safe, supportive, and serene.
+              </p>
+
+              {/* Action Buttons */}
+              <div className="comfort-actions-wrap">
+                <Link href="/product-category/sales/" className="comfort-btn purchase-btn">
+                  <ShoppingBag size={18} className="btn-icon" />
+                  <span className="btn-text">Purchase Equipments</span>
+                  <ArrowRight size={16} className="btn-arrow" />
+                </Link>
+
+                <Link href="/product-category/rentals/" className="comfort-btn rent-btn">
+                  <Package size={18} className="btn-icon" />
+                  <span className="btn-text">Rent Equipments</span>
+                  <ArrowRight size={16} className="btn-arrow" />
+                </Link>
+              </div>
+
+              {/* Specialist Assistance Line */}
+              <div className="comfort-helpline">
+                <PhoneCall size={14} className="helpline-icon" />
+                <span className="helpline-text">
+                  Need expert guidance choosing between buying or renting? Call our specialist:{" "}
+                  <a href="tel:+918380021469" className="helpline-link">+91 83800 21469</a>
+                </span>
+              </div>
+            </div>
+
+            {/* Right Column: Clean Architectural Features (01, 02, 03, 04 - Vivaanta Style) */}
+            <div className="comfort-right-col">
+              <div className="comfort-features-list">
+                {/* 01 */}
+                <div className="comfort-feature-item">
+                  <span className="comfort-feature-num">01</span>
+                  <div className="comfort-feature-icon-badge">
+                    <ShieldCheck size={20} />
+                  </div>
+                  <div className="comfort-feature-body">
+                    <h3 className="comfort-feature-title">100% Sanitized & Hospital-Tested</h3>
+                    <p className="comfort-feature-desc">
+                      Every bed, monitor, and respiratory unit undergoes clinical hygiene and safety verification before delivery.
+                    </p>
+                  </div>
+                </div>
+
+                {/* 02 - Featured Highlight */}
+                <div className="comfort-feature-item is-featured">
+                  <span className="comfort-feature-num">02</span>
+                  <div className="comfort-feature-icon-badge">
+                    <Truck size={20} />
+                  </div>
+                  <div className="comfort-feature-body">
+                    <h3 className="comfort-feature-title">Same-Day Pune & PCMC Delivery</h3>
+                    <p className="comfort-feature-desc">
+                      Prompt doorstep transport and on-site assembly handled by certified biomedical specialists across Pune.
+                    </p>
+                  </div>
+                </div>
+
+                {/* 03 */}
+                <div className="comfort-feature-item">
+                  <span className="comfort-feature-num">03</span>
+                  <div className="comfort-feature-icon-badge">
+                    <Sparkles size={20} />
+                  </div>
+                  <div className="comfort-feature-body">
+                    <h3 className="comfort-feature-title">Free In-Home Demo & Setup</h3>
+                    <p className="comfort-feature-desc">
+                      Hands-on walkthrough for patient families on equipment controls, ergonomics, and safety standards.
+                    </p>
+                  </div>
+                </div>
+
+                {/* 04 */}
+                <div className="comfort-feature-item">
+                  <span className="comfort-feature-num">04</span>
+                  <div className="comfort-feature-icon-badge">
+                    <RotateCcw size={20} />
+                  </div>
+                  <div className="comfort-feature-body">
+                    <h3 className="comfort-feature-title">Flexible Rentals & Instant Returns</h3>
+                    <p className="comfort-feature-desc">
+                      Transparent monthly extensions, zero hidden charges, and hassle-free pickup whenever care is complete.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================
+          5. BEST SELLING PRODUCTS SECTION
+          (Over Bed Table, Food Table SS, Saline Stand, Electric Suction Machine, Suction Machine 7A 23D)
+          ======================================================== */}
+      <section className="best-sellers-section">
+        <div className="best-sellers-container">
+          {/* Header Row */}
+          <div className="best-sellers-header">
+            <h2 className="best-sellers-title">
+              Best Selling Products
+            </h2>
+
+            <Link href="/product-category/sales/" className="best-sellers-view-all">
+              <span>View All Products</span>
+              <ArrowRight size={14} className="view-all-arrow" />
+            </Link>
+          </div>
+
+          {/* 5-Column Products Grid */}
+          <div className="best-sellers-grid">
+            {bestSellingProducts.map((product) => (
+              <div key={product.id} className="best-seller-card">
+                <Link href={product.href} className="best-seller-card-link">
+                  {/* Logo-Shaped Badge */}
+
+                  {/* Product Image Wrapper */}
+                  <div className="best-seller-img-wrap">
+                    <Image
+                      src={product.image}
+                      alt={product.name}
+                      width={400}
+                      height={400}
+                      className="best-seller-img"
+                      sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 20vw"
+                    />
+                  </div>
+
+                  {/* Product Info */}
+                  <div className="best-seller-info">
+                    <span className="best-seller-category">{product.category}</span>
+                    <h3 className="best-seller-name" title={product.name}>
+                      {product.name}
+                    </h3>
+
+                    {/* Attractive Action Button */}
+                    <div className="best-seller-action">
+                      <span className="best-seller-btn">
+                        READ MORE
+                        <ArrowRight size={14} className="btn-arrow" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================
+          6. FEATURED PRODUCTS SECTION
+          (Anti Skid Mat, Electric Bed 5 Function, Electric Bed 3 Function, Suction Machine 7A 23D)
+          ======================================================== */}
+      <section className="featured-products-section">
+        <div className="featured-products-container">
+          {/* Header Row */}
+          <div className="featured-products-header">
+            <h2 className="featured-products-title">
+              Featured Products
+            </h2>
+
+            <Link href="/product-category/sales/" className="featured-products-view-all">
+              <span>View All Products</span>
+              <ArrowRight size={14} className="view-all-arrow" />
+            </Link>
+          </div>
+
+          {/* 4-Column Horizontal Cards Grid */}
+          <div className="featured-products-grid">
+            {featuredProducts.map((product) => (
+              <div key={product.id} className="featured-product-card">
+                <Link href={product.href} className="featured-card-link">
+                  {/* Left Side: Product Image */}
+                  <div className="featured-card-img-wrap">
+                    <Image
+                      src={product.image}
+                      alt={product.name}
+                      width={320}
+                      height={320}
+                      className="featured-card-img"
+                      sizes="(max-width: 768px) 40vw, 25vw"
+                    />
+                  </div>
+
+                  {/* Right Side: Product Details */}
+                  <div className="featured-card-body">
+                    <h3 className="featured-card-name" title={product.name}>
+                      {product.name}
+                    </h3>
+                    <span className="featured-card-category">{product.category}</span>
+
+                    <span className="featured-card-action">
+                      READ MORE
+                      <ArrowRight size={12} className="card-arrow" />
+                    </span>
+                  </div>
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================
+          7. WHY CHOOSE NL HEALTHCARE SECTION
+          (Distinct Architectural Flow — Non-Card UI)
+          ======================================================== */}
+      <section className="why-choose-section">
+        <div className="why-choose-container">
+          {/* Header Row */}
+          <div className="why-choose-header">
+            <span className="why-choose-eyebrow">THE NL HEALTHCARE DIFFERENCE</span>
+            <h2 className="why-choose-title">WHY CHOOSE NL HEALTHCARE</h2>
+            <p className="why-choose-subtitle">
+              From hospital-grade equipment to compassionate in-home setup, discover what sets our patient care apart.
+            </p>
+          </div>
+
+          {/* 4 Architectural Feature Pillars (Unified Flow — NOT generic detached cards) */}
+          <div className="why-choose-pillars-wrap">
+            <div className="why-choose-pillars-grid">
+              {whyChooseReasons.map((item) => {
+                const IconComponent = item.icon;
+                return (
+                  <div key={item.num} className="why-choose-pillar">
+                    <span className="pillar-num">{item.num}</span>
+
+                    {/* Circular Icon Orb with Ambient Glow */}
+                    <div
+                      className="pillar-icon-pod"
+                      style={{
+                        background: item.iconBg,
+                        boxShadow: `0 8px 22px -4px ${item.glowColor}`,
+                      }}
+                    >
+                      <IconComponent size={26} className="pillar-icon" />
+                    </div>
+
+                    <h3 className="pillar-title">{item.title}</h3>
+                    <p className="pillar-desc">{item.desc}</p>
+                    <span className="pillar-tag">{item.tag}</span>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Bottom Trust Assurance Bar */}
+            <div className="why-choose-trust-bar">
+              <div className="trust-item">
+                <CheckCircle2 size={16} className="trust-icon" />
+                <span>100% Sanitized & Hospital-Tested</span>
+              </div>
+              <div className="trust-item">
+                <CheckCircle2 size={16} className="trust-icon" />
+                <span>Same-Day Express Pune Delivery</span>
+              </div>
+              <div className="trust-item">
+                <CheckCircle2 size={16} className="trust-icon" />
+                <span>Free In-Home Demo & Training</span>
+              </div>
+              <div className="trust-item">
+                <CheckCircle2 size={16} className="trust-icon" />
+                <span>Zero-Hassle Rentals & Pickup</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================
+          8. RENTAL PRODUCTS SECTION
+          (Over Bed Table, Food Table SS, Delivery Cot, Hospital Plain Bed, Air Bed Nimbus Type)
+          ======================================================== */}
+      <section className="rental-products-section">
+        <div className="rental-products-container">
+          {/* Header Row */}
+          <div className="rental-products-header">
+            <div className="rental-header-left">
+              <h2 className="rental-products-title">Rental Products</h2>
+              <div className="rental-decor-bar"></div>
+            </div>
+
+            <Link href="/product-category/rentals/" className="rental-products-view-all">
+              <span>View All Rentals</span>
+              <ArrowRight size={14} className="view-all-arrow" />
+            </Link>
+          </div>
+
+          {/* 5-Column Products Grid */}
+          <div className="rental-products-grid">
+            {rentalProducts.map((product) => (
+              <div key={product.id} className="rental-product-card">
+                <Link href={product.href} className="rental-card-link">
+                  {/* Badge in light logo theme */}
+                  <span className="rental-card-badge">{product.badge}</span>
+
+                  {/* Product Image Wrapper */}
+                  <div className="rental-card-img-wrap">
+                    <Image
+                      src={product.image}
+                      alt={product.name}
+                      width={400}
+                      height={400}
+                      className="rental-card-img"
+                      sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 20vw"
+                    />
+                  </div>
+
+                  {/* Product Info */}
+                  <div className="rental-card-info">
+                    <span className="rental-card-category">{product.category}</span>
+                    <h3 className="rental-card-name" title={product.name}>
+                      {product.name}
+                    </h3>
+
+                    {/* Action Button */}
+                    <div className="rental-card-action">
+                      <span className="rental-card-btn">
+                        READ MORE
+                        <ArrowRight size={14} className="btn-arrow" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================
+          9. PREMIUM SELECTIONS SECTION
+          (Nebulizer 403 M, Pulse Ox Finger, Pulse Ox CMS 6000, C-PAP, BiPAP)
+          ======================================================== */}
+      <section className="premium-selections-section">
+        <div className="premium-selections-container">
+          {/* Header Row */}
+          <div className="premium-selections-header">
+            <div className="premium-header-left">
+              <h2 className="premium-selections-title">Premium Selections</h2>
+              <div className="premium-decor-bar"></div>
+            </div>
+
+            <Link href="/product-category/premium-selections/" className="premium-selections-view-all">
+              <span>View All Selections</span>
+              <ArrowRight size={14} className="view-all-arrow" />
+            </Link>
+          </div>
+
+          {/* 5-Column Products Grid */}
+          <div className="premium-selections-grid">
+            {premiumSelections.map((product) => (
+              <div key={product.id} className="premium-product-card">
+                <Link href={product.href} className="premium-card-link">
+                  {/* Badge */}
+                  <span className="premium-card-badge">{product.badge}</span>
+
+                  {/* Product Image Wrapper */}
+                  <div className="premium-card-img-wrap">
+                    <Image
+                      src={product.image}
+                      alt={product.name}
+                      width={400}
+                      height={400}
+                      className="premium-card-img"
+                      sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 20vw"
+                    />
+                  </div>
+
+                  {/* Product Info */}
+                  <div className="premium-card-info">
+                    <span className="premium-card-category">{product.category}</span>
+                    <h3 className="premium-card-name" title={product.name}>
+                      {product.name}
+                    </h3>
+
+                    {/* Action Button */}
+                    <div className="premium-card-action">
+                      <span className="premium-card-btn">
+                        READ MORE
+                        <ArrowRight size={14} className="btn-arrow" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================
+          10. CARING FOR A LOVED ONE? (Expert Guidance & WhatsApp Consultation)
+          ======================================================== */}
+      <section className="caring-banner-section">
+        <div className="caring-banner-container">
+          <div className="caring-banner-card">
+            {/* Subtle ambient light glow orbs */}
+            <div className="caring-glow-orb-orange" aria-hidden="true" />
+            <div className="caring-glow-orb-purple" aria-hidden="true" />
+
+            <div className="caring-banner-content">
+              {/* Left Content Area */}
+              <div className="caring-text-group">
+                <div className="caring-title-row">
+                  <span className="caring-heart-pod">
+                    <Heart className="caring-heart-icon" size={22} fill="#22c55e" color="#16a34a" />
+                  </span>
+                  <h2 className="caring-title">Caring for a Loved One?</h2>
+                </div>
+                <p className="caring-subtitle">
+                  Get expert advice on choosing the right medical equipment for home recovery or senior care. We&apos;re here to guide you with comfort and care.
+                </p>
+              </div>
+
+              {/* Right Action Area */}
+              <div className="caring-actions">
+                <a
+                  href="https://wa.me/918380021469?text=Hello%20NL%20Healthcare%2C%20I%20need%20expert%20guidance%20on%20medical%20equipment."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="caring-whatsapp-btn"
+                >
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" className="whatsapp-svg" aria-hidden="true">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                  </svg>
+                  <span>Chat with Us</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
