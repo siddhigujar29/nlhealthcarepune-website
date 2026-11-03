@@ -8,3 +8,4 @@ export default function imageLoader({ src }: { src: string; width?: number; qual
   }
   return `${basePath}${src.startsWith("/") ? "" : "/"}${src}`;
 }
+
