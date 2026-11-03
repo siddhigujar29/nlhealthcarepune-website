@@ -1,0 +1,1573 @@
+/* ===================================================
+   NL HEALTHCARE PUNE — ABOUT US STYLES
+   Logo Brand Palette:
+   • Royal Purple: #1f0b3e, #4c218d, #5c2ba8
+   • Warm Amber / Gold: #e07b00, #f59e0b, #fbbf24
+   • Soft Tints: #fcfbfe, #faf8fd, #f5f3ff, #fffbeb
+   • Crisp Typography (Font Weight <= 700)
+   =================================================== */
+
+.about-page-wrap {
+  width: 100%;
+  background: #ffffff;
+  color: #1f0b3e;
+  font-family: var(--font-jakarta), var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+.about-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   1. HERO / BANNER SECTION
+   Decreased overlay transparency to display hospital room image clearly.
+   Crisp logo-themed typography.
+───────────────────────────────────────────────────────────── */
+.about-hero-section {
+  position: relative;
+  min-height: 450px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 68px 0 72px;
+  overflow: hidden;
+}
+
+.about-hero-bg-wrapper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.about-hero-bg-image {
+  object-fit: cover;
+  object-position: center 38%;
+}
+
+/* Transparent overlay so the room background is clearly visible */
+.about-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom,
+      rgba(15, 11, 35, 0.35) 0%,
+      rgba(31, 11, 62, 0.46) 60%,
+      rgba(31, 11, 62, 0.58) 100%);
+}
+
+.about-hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.about-hero-title {
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+  color: #ffffff;
+  margin: 0;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.about-hero-subtitle {
+  font-size: 16px;
+  color: #ffffff;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 740px;
+  font-weight: 500;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   2. STORY & ALLIANCE SECTION
+   Logo color theme: Royal purple & Amber accents
+───────────────────────────────────────────────────────────── */
+.about-story-section {
+  padding: 56px 0 52px;
+  background: #ffffff;
+}
+
+.about-story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.story-lead-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #4c218d;
+  background: #f5f3ff;
+  border: 1px solid #ddd6fe;
+  border-radius: 9999px;
+  padding: 5px 15px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.story-heading {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1f0b3e;
+  line-height: 1.3;
+  margin: 0 0 16px;
+  letter-spacing: -0.3px;
+}
+
+.story-heading span {
+  color: #e07b00;
+}
+
+.story-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.story-p {
+  font-size: 14.5px;
+  color: #4b5563;
+  line-height: 1.68;
+  margin: 0;
+}
+
+.story-p strong {
+  color: #1f0b3e;
+  font-weight: 600;
+}
+
+/* Right Side Image Column (Adjusted down to align with heading) */
+.story-right-col {
+  display: flex;
+  align-items: flex-start;
+  padding-top: 36px;
+}
+
+/* Right Side Image Column (Adjusted down to align with heading) */
+.story-right-col {
+  display: flex;
+  align-items: flex-start;
+  padding-top: 36px;
+}
+
+/* Right Side Full Image Showcase (Full Uncut Image, Border-Radius = 0) */
+.story-image-card {
+  position: relative;
+  width: 100%;
+  border-radius: 0 !important;
+}
+
+.story-image-frame {
+  position: relative;
+  width: 100%;
+  border-radius: 0 !important;
+  overflow: hidden;
+  background: transparent;
+  border: 1px solid #ede9f6;
+  box-shadow: 0 4px 20px -3px rgba(31, 11, 62, 0.08);
+}
+
+.story-main-img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 0 !important;
+}
+
+/* Full-width 3rd Paragraph spanning under left text & image */
+.story-bottom-fullwidth {
+  width: 100%;
+  margin-top: 24px;
+  padding-top: 4px;
+}
+
+.story-p-fullwidth {
+  font-size: 14.5px;
+  color: #4b5563;
+  line-height: 1.7;
+  margin: 0;
+  width: 100%;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   COMMON SECTION HEADERS
+   Decreased padding-top across sections.
+   Full-width subtitle support for complete readability.
+───────────────────────────────────────────────────────────── */
+.section-header-center {
+  text-align: center;
+  max-width: 100%;
+  width: 100%;
+  margin: 0 auto 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  color: #4c218d;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  background: #f5f3ff;
+  border: 1px solid #ddd6fe;
+  border-radius: 9999px;
+  padding: 4px 14px;
+}
+
+.section-title {
+  font-size: 30px;
+  font-weight: 700;
+  color: #1f0b3e;
+  margin: 0;
+  letter-spacing: -0.3px;
+  line-height: 1.25;
+}
+
+.section-subtitle {
+  font-size: 14.5px;
+  color: #6b7280;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Full width subtitle class requested by user */
+.fullwidth-subtitle {
+  max-width: 100% !important;
+  width: 100%;
+  text-align: center;
+  padding: 0 8px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   3. OUR FOUNDING GROUPS (DECREASED PADDING-TOP + FULL WIDTH SUBTITLE)
+   Logo Color Theme: Royal Purple (#4c218d) & Warm Amber (#e07b00)
+   Strictly Authentic Text from live site (Image 3), No extra chips.
+   Non-Card, Editorial Dual-Pillar Layout.
+───────────────────────────────────────────────────────────── */
+.founding-heritage-section {
+  padding: 34px 0 48px;
+  background: #faf8fd;
+  border-top: 1px solid #ede9f6;
+  border-bottom: 1px solid #ede9f6;
+  position: relative;
+}
+
+.heritage-stream-wrapper {
+  width: 100%;
+  position: relative;
+  box-shadow: 0 4px 20px -3px rgba(31, 11, 62, 0.05);
+}
+
+.heritage-stream-grid {
+  display: grid;
+  grid-template-columns: 1fr 32px 1fr;
+  align-items: stretch;
+  background: #ffffff;
+}
+
+/* Pillar Columns */
+.heritage-stream-col {
+  position: relative;
+  padding: 30px 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #ffffff;
+}
+
+/* Nyati Pillar (Royal Purple Accent) */
+.nyati-stream {
+  border-top: 3.5px solid #4c218d;
+  border-left: 1px solid #e2dfea;
+  border-bottom: 1px solid #e2dfea;
+  border-top-left-radius: 14px;
+}
+
+/* Lahoti Pillar (Warm Amber Accent) */
+.lahoti-stream {
+  border-top: 3.5px solid #e07b00;
+  border-right: 1px solid #e2dfea;
+  border-bottom: 1px solid #e2dfea;
+  border-top-right-radius: 14px;
+}
+
+.heritage-watermark-num {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 56px;
+  font-weight: 700;
+  color: rgba(31, 11, 62, 0.035);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.heritage-col-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.heritage-icon-disc {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.nyati-stream .heritage-icon-disc {
+  background: #f5f3ff;
+  border: 1px solid #ddd6fe;
+  color: #4c218d;
+}
+
+.lahoti-stream .heritage-icon-disc {
+  background: #fffbeb;
+  border: 1px solid #fef3c7;
+  color: #e07b00;
+}
+
+.heritage-title-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nyati-stream .heritage-domain-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #4c218d;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+}
+
+.lahoti-stream .heritage-domain-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #e07b00;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+}
+
+.heritage-group-heading {
+  font-size: 21px;
+  font-weight: 700;
+  color: #1f0b3e;
+  margin: 0;
+  letter-spacing: -0.2px;
+}
+
+.heritage-leader-line {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 0;
+  font-weight: 500;
+}
+
+.heritage-leader-line strong {
+  color: #1f0b3e;
+  font-weight: 700;
+}
+
+.heritage-col-body {
+  position: relative;
+  z-index: 2;
+}
+
+.heritage-narrative {
+  font-size: 13.8px;
+  color: #4b5563;
+  line-height: 1.68;
+  margin: 0;
+}
+
+.heritage-narrative strong {
+  color: #1f0b3e;
+  font-weight: 600;
+}
+
+/* Center Architectural Divider */
+.heritage-center-junction {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border-top: 3.5px solid #4c218d;
+  border-bottom: 1px solid #e2dfea;
+  position: relative;
+}
+
+.junction-line-top,
+.junction-line-bottom {
+  width: 1px;
+  flex: 1;
+  background: #e2dfea;
+}
+
+.junction-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e07b00;
+  box-shadow: 0 0 0 3px #fef3c7;
+  margin: 6px 0;
+}
+
+/* Bottom Convergence Strip in Logo Theme */
+.heritage-convergence-strip {
+  position: relative;
+  background: linear-gradient(135deg, #fcfbfe 0%, #fffdfa 100%);
+  color: #1f0b3e;
+  border-bottom-left-radius: 14px;
+  border-bottom-right-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #ede9f6;
+  border-top: none;
+}
+
+.convergence-accent-bar {
+  height: 3px;
+  background: linear-gradient(90deg, #4c218d 0%, #7c3aed 50%, #e07b00 100%);
+}
+
+.convergence-inner {
+  padding: 18px 28px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.convergence-lead-icon {
+  color: #e07b00;
+  flex-shrink: 0;
+}
+
+.convergence-text-block {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.convergence-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1f0b3e;
+  margin: 0;
+  letter-spacing: -0.2px;
+}
+
+.convergence-desc {
+  font-size: 13.5px;
+  color: #374151;
+  margin: 0;
+  line-height: 1.55;
+}
+
+.convergence-desc strong {
+  color: #4c218d;
+  font-weight: 600;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   4. OUR CORE SOLUTIONS (COMPACT ACCORDION: DECREASED PADDING & GAPS)
+   Gap decreased to 8px.
+   Trigger padding decreased to 12px 18px.
+   Content padding decreased.
+───────────────────────────────────────────────────────────── */
+.core-solutions-section {
+  padding: 34px 0 46px;
+  background: #ffffff;
+}
+
+.solutions-accordion-wrapper {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  /* Decreased gap */
+}
+
+.solution-accordion-item {
+  background: #ffffff;
+  border: 1px solid #e2dfea;
+  border-radius: 11px;
+  overflow: hidden;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 4px rgba(31, 11, 62, 0.02);
+}
+
+.solution-accordion-item:hover {
+  border-color: #c4b5fd;
+  box-shadow: 0 3px 12px rgba(76, 33, 141, 0.06);
+}
+
+.solution-accordion-item.is-open {
+  border-color: #4c218d;
+  box-shadow: 0 4px 16px -2px rgba(76, 33, 141, 0.1);
+}
+
+/* Decreased trigger padding */
+.solution-accordion-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  /* Compact padding */
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.18s ease;
+  font-family: inherit;
+}
+
+.solution-accordion-trigger:hover {
+  background: #fbf9fe;
+}
+
+.solution-accordion-item.is-open .solution-accordion-trigger {
+  background: linear-gradient(90deg, #faf5ff 0%, #fffdfa 100%);
+}
+
+.trigger-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+.trigger-icon-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: #f5f3ff;
+  border: 1px solid #ede9f6;
+  color: #4c218d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(76, 33, 141, 0.05);
+  transition: all 0.2s ease;
+}
+
+.solution-accordion-item.is-open .trigger-icon-wrap {
+  background: linear-gradient(135deg, #4c218d 0%, #5c2ba8 100%);
+  color: #ffffff;
+  border-color: #4c218d;
+  box-shadow: 0 3px 10px rgba(76, 33, 141, 0.22);
+}
+
+.trigger-num {
+  font-size: 13px;
+  font-weight: 700;
+  color: #e07b00;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.trigger-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #1f0b3e;
+  margin: 0;
+  line-height: 1.35;
+  letter-spacing: -0.2px;
+}
+
+.trigger-toggle-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #f5f3ff;
+  color: #4c218d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+  margin-left: 12px;
+}
+
+.solution-accordion-item.is-open .trigger-toggle-btn {
+  background: linear-gradient(135deg, #e07b00 0%, #f59e0b 100%);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(224, 123, 0, 0.28);
+}
+
+.solution-accordion-content {
+  border-top: 1px solid #ede9f6;
+  background: #ffffff;
+  animation: accordionFadeIn 0.18s ease;
+}
+
+@keyframes accordionFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Decreased content-inner padding */
+.content-inner {
+  padding: 12px 20px 14px 68px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.content-desc {
+  font-size: 13.5px;
+  color: #4b5563;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.content-points-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.content-point-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #374151;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.point-bullet {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e07b00;
+  flex-shrink: 0;
+}
+
+.content-note {
+  font-size: 12.5px;
+  color: #6b7280;
+  margin: 2px 0 0;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   5. GOVERNMENT PROJECTS & COLLABORATIONS (UNIQUE EDITORIAL MILESTONE STREAM)
+   Completely non-card, open architectural layout with flowing timelines,
+   crisp typography, logo color accents, and full breathing room.
+───────────────────────────────────────────────────────────── */
+.gov-projects-section {
+  padding: 38px 0 52px;
+  background: #fbf9fe;
+  border-top: 1px solid #ede9f6;
+  border-bottom: 1px solid #ede9f6;
+  position: relative;
+}
+
+.civic-milestone-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 52px;
+  width: 100%;
+  margin-top: 28px;
+}
+
+/* Stream Columns */
+.civic-stream {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.civic-stream-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 14px;
+  border-bottom: 2px solid #ede9f6;
+}
+
+.civic-stream-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.stream-purple .civic-stream-icon {
+  background: #f5f3ff;
+  border: 1.5px solid #ddd6fe;
+  color: #4c218d;
+}
+
+.stream-amber .civic-stream-icon {
+  background: #fffbeb;
+  border: 1.5px solid #fef3c7;
+  color: #e07b00;
+}
+
+.civic-stream-kicker {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.stream-purple .civic-stream-kicker {
+  color: #4c218d;
+}
+
+.stream-amber .civic-stream-kicker {
+  color: #e07b00;
+}
+
+.civic-stream-title {
+  font-size: 19px;
+  font-weight: 700;
+  color: #1f0b3e;
+  margin: 5px 0 0;
+
+}
+
+/* Open Vertical Milestone Stream (NO CARDS, NO BORDER BOXES) */
+.civic-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding-left: 20px;
+}
+
+.civic-timeline-track {
+  position: absolute;
+  top: 14px;
+  bottom: 24px;
+  left: 36px;
+  width: 2px;
+}
+
+.stream-purple .civic-timeline-track {
+  background: linear-gradient(to bottom, #4c218d 0%, #c4b5fd 100%);
+}
+
+.stream-amber .civic-timeline-track {
+  background: linear-gradient(to bottom, #e07b00 0%, #fde68a 100%);
+}
+
+.civic-timeline-node {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  transition: transform 0.2s ease;
+}
+
+.civic-timeline-node:hover {
+  transform: translateX(4px);
+}
+
+.timeline-marker {
+  position: relative;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  transition: all 0.2s ease;
+}
+
+.stream-purple .timeline-marker {
+  background: #4c218d;
+  color: #ffffff;
+  border: 3px solid #ffffff;
+}
+
+.stream-purple .civic-timeline-node:hover .timeline-marker {
+  background: #5c2ba8;
+  box-shadow: 0 0 0 4px #ddd6fe;
+}
+
+.stream-amber .timeline-marker {
+  background: #e07b00;
+  color: #ffffff;
+  border: 3px solid #ffffff;
+}
+
+.stream-amber .civic-timeline-node:hover .timeline-marker {
+  background: #f59e0b;
+  box-shadow: 0 0 0 4px #fef3c7;
+}
+
+.marker-num {
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.timeline-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+  padding-top: 4px;
+}
+
+.timeline-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.timeline-authority {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #1f0b3e;
+  margin: 0;
+  line-height: 1.35;
+  letter-spacing: -0.2px;
+}
+
+.timeline-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+}
+
+.stream-purple .timeline-badge {
+  background: #f5f3ff;
+  color: #4c218d;
+  border: 1px solid #ddd6fe;
+}
+
+.stream-amber .timeline-badge {
+  background: #fffbeb;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.timeline-badge.badge-upcoming {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  color: #78350f;
+  border: 1px solid #f59e0b;
+  font-weight: 700;
+}
+
+.timeline-desc {
+  font-size: 13.5px;
+  color: #4b5563;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   6. DUAL HEALTHCARE GATEWAY (UNIQUE INTERACTIVE LAUNCHPAD UI)
+   Luminous architectural pavilion with dual inquiry pathways:
+   Hospitals (Turnkey) and Home Care (Equipment & Rentals).
+───────────────────────────────────────────────────────────── */
+.unique-cta-gateway-section {
+  position: relative;
+  padding: 30px 0 34px;
+  background: linear-gradient(180deg, #fcfbfe 0%, #ffffff 45%, #f6f3fb 100%);
+  border-top: 1px solid #ede9f6;
+ 
+  overflow: hidden;
+}
+
+/* Ambient subtle backdrop glow orbs */
+.gateway-ambient-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(40px);
+}
+
+.glow-left {
+  top: -40px;
+  left: -80px;
+  width: 440px;
+  height: 440px;
+  background: radial-gradient(circle, rgba(76, 33, 141, 0.08) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+.glow-right {
+  bottom: -60px;
+  right: -80px;
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(circle, rgba(224, 123, 0, 0.09) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+/* Header */
+.gateway-header {
+  text-align: center;
+  max-width: 860px;
+  margin: 0 auto 38px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  z-index: 2;
+}
+
+.gateway-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #4c218d;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  background: #f5f3ff;
+  border: 1px solid #ddd6fe;
+  border-radius: 9999px;
+  padding: 5px 16px;
+}
+
+.gateway-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1f0b3e;
+  margin: 0;
+  line-height: 1.25;
+  letter-spacing: -0.4px;
+  max-width: 1000px;
+}
+
+.gateway-subtitle {
+  font-size: 15px;
+  color: #6b7280;
+  margin: 0;
+  line-height: 1.6;
+  max-width: 1400px;
+}
+
+/* Dual Interactive Launchpad Grid */
+.gateway-dual-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  width: 100%;
+  margin-bottom: 26px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Gateway Portals */
+.gateway-portal {
+  position: relative;
+  border-radius: 18px;
+  padding: 34px 30px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow: hidden;
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Portal 1: Institutional (Royal Purple) */
+.portal-institutional {
+  background: linear-gradient(155deg, #ffffff 0%, #faf8fe 100%);
+  border: 1.5px solid #ede8f8;
+  border-top: 4px solid #4c218d;
+  box-shadow: 0 4px 20px -2px rgba(76, 33, 141, 0.06);
+}
+
+.portal-institutional:hover {
+  transform: translateY(-4px);
+  border-color: #c4b5fd;
+  box-shadow: 0 14px 36px -4px rgba(76, 33, 141, 0.16);
+}
+
+/* Portal 2: Home Care (Warm Amber) */
+.portal-homecare {
+  background: linear-gradient(155deg, #ffffff 0%, #fffdf8 100%);
+  border: 1.5px solid #f6ebd8;
+  border-top: 4px solid #e07b00;
+  box-shadow: 0 4px 20px -2px rgba(224, 123, 0, 0.06);
+}
+
+.portal-homecare:hover {
+  transform: translateY(-4px);
+  border-color: #fde68a;
+  box-shadow: 0 14px 36px -4px rgba(224, 123, 0, 0.16);
+}
+
+.portal-watermark {
+  position: absolute;
+  top: 10px;
+  right: 22px;
+  font-size: 68px;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.portal-institutional .portal-watermark {
+  color: rgba(76, 33, 141, 0.045);
+}
+
+.portal-homecare .portal-watermark {
+  color: rgba(224, 123, 0, 0.05);
+}
+
+.portal-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  position: relative;
+  z-index: 2;
+}
+
+.portal-icon-box {
+  width: 50px;
+  height: 50px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.icon-purple {
+  background: #f5f3ff;
+  border: 1.5px solid #ddd6fe;
+  color: #4c218d;
+}
+
+.icon-amber {
+  background: #fffbeb;
+  border: 1.5px solid #fef3c7;
+  color: #e07b00;
+}
+
+.portal-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.portal-institutional .portal-kicker {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #4c218d;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.portal-homecare .portal-kicker {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #e07b00;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.portal-heading {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1f0b3e;
+  margin: 0;
+  line-height: 1.3;
+  letter-spacing: -0.3px;
+}
+
+.portal-desc {
+  font-size: 13.8px;
+  color: #4b5563;
+  line-height: 1.65;
+  margin: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.portal-feature-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 6px;
+  position: relative;
+  z-index: 2;
+}
+
+.portal-pill {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+.portal-institutional .portal-pill {
+  background: #f7f5fc;
+  color: #3b2268;
+  border: 1px solid #e7e2f3;
+}
+
+.portal-homecare .portal-pill {
+  background: #fffdf7;
+  color: #854d0e;
+  border: 1px solid #fae8b4;
+}
+
+.portal-cta-wrap {
+  margin-top: 6px;
+  position: relative;
+  z-index: 2;
+}
+
+.portal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 13px 22px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.22s ease;
+  cursor: pointer;
+}
+
+.btn-institutional {
+  background: linear-gradient(135deg, #4c218d 0%, #35135e 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(76, 33, 141, 0.24);
+}
+
+.btn-institutional:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(76, 33, 141, 0.36);
+  color: #ffffff;
+}
+
+.btn-homecare {
+  background: linear-gradient(135deg, #e07b00 0%, #c46600 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(224, 123, 0, 0.26);
+}
+
+.btn-homecare:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(224, 123, 0, 0.38);
+  color: #ffffff;
+}
+
+/* Unifying Central Hotline Strip */
+.gateway-hotline-bar {
+  background: #1f0b3e;
+  border-radius: 16px;
+  padding: 22px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 26px -4px rgba(31, 11, 62, 0.2);
+  z-index: 2;
+}
+
+.gateway-hotline-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+
+.hotline-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.hotline-icon-disc {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(224, 123, 0, 0.16);
+  border: 1.5px solid #e07b00;
+  color: #fbbf24;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hotline-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 3px;
+  line-height: 1.35;
+}
+
+.hotline-subtitle {
+  font-size: 12.5px;
+  color: #cbd5e1;
+  margin: 0;
+  font-weight: 500;
+}
+
+.hotline-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.hotline-call-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  color: #1f0b3e;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  white-space: nowrap;
+}
+
+.hotline-call-btn:hover {
+  transform: translateY(-2px);
+  background: #fef08a;
+  color: #1f0b3e;
+}
+
+.hotline-landline-btn {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 9px 18px;
+  border-radius: 9999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.hotline-landline-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   7. RESPONSIVE DESIGN (TABLET & MOBILE)
+───────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .about-story-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-hero-section {
+    min-height: 320px;
+    padding: 44px 0 50px;
+  }
+
+  .about-hero-title {
+    font-size: 27px;
+  }
+
+  .about-hero-subtitle {
+    font-size: 14px;
+  }
+
+  .story-heading {
+    font-size: 24px;
+  }
+
+  /* Story Image Showcase Mobile */
+  .story-right-col {
+    padding-top: 0;
+  }
+
+  .story-image-card {
+    margin-top: 20px;
+    border-radius: 0 !important;
+  }
+
+  .section-title {
+    font-size: 23px;
+  }
+
+  /* Founding Heritage Stack */
+  .heritage-stream-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nyati-stream {
+    border-radius: 14px 14px 0 0;
+    border-right: 1px solid #e2dfea;
+  }
+
+  .lahoti-stream {
+    border-radius: 0;
+    border-left: 1px solid #e2dfea;
+    border-top: none;
+  }
+
+  .heritage-center-junction {
+    display: none;
+  }
+
+  .heritage-stream-col {
+    padding: 24px 18px 20px;
+  }
+
+  .heritage-convergence-strip {
+    border-radius: 0 0 14px 14px;
+  }
+
+  .convergence-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 18px;
+    gap: 10px;
+  }
+
+  /* Accordion mobile */
+  .solution-accordion-trigger {
+    padding: 11px 14px;
+  }
+
+  .trigger-left {
+    gap: 10px;
+  }
+
+  .trigger-icon-wrap {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+
+  .trigger-title {
+    font-size: 14.5px;
+  }
+
+  .content-inner {
+    padding: 10px 14px 14px 56px;
+  }
+
+  /* Civic Government Showcase Stack */
+  .civic-milestone-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .civic-timeline {
+    padding-left: 0;
+  }
+
+  .civic-timeline-track {
+    left: 16px;
+  }
+
+  /* Dual Gateway CTA Mobile */
+  .unique-cta-gateway-section {
+    padding: 44px 0 52px;
+  }
+
+  .gateway-header {
+    margin-bottom: 28px;
+  }
+
+  .gateway-title {
+    font-size: 24px;
+  }
+
+  .gateway-subtitle {
+    font-size: 14px;
+  }
+
+  .gateway-dual-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .gateway-portal {
+    padding: 26px 20px 22px;
+  }
+
+  .gateway-hotline-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 18px;
+    gap: 16px;
+  }
+
+  .hotline-actions {
+    width: 100%;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .hotline-call-btn,
+  .hotline-landline-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-container {
+    padding: 0 16px;
+  }
+
+  .about-hero-section {
+    min-height: 270px;
+    padding: 38px 0 42px;
+  }
+
+  .about-hero-title {
+    font-size: 23px;
+  }
+
+  .about-hero-subtitle {
+    font-size: 13px;
+  }
+
+  .story-floating-card {
+    position: static;
+    margin-top: 12px;
+    max-width: 100%;
+  }
+
+  .section-title {
+    font-size: 21px;
+  }
+
+  .heritage-group-heading {
+    font-size: 18px;
+  }
+
+  .solution-accordion-trigger {
+    padding: 10px 12px;
+  }
+
+  .trigger-num {
+    display: none;
+  }
+
+  .trigger-title {
+    font-size: 13.5px;
+  }
+
+  .content-inner {
+    padding: 10px 12px 14px;
+  }
+
+  .civic-stream-title {
+    font-size: 17px;
+  }
+
+  .timeline-authority {
+    font-size: 14.5px;
+  }
+
+  .timeline-desc {
+    font-size: 13px;
+  }
+
+  .gateway-title {
+    font-size: 21px;
+  }
+
+  .portal-heading {
+    font-size: 18px;
+  }
+
+  .portal-top {
+    gap: 12px;
+  }
+
+  .portal-icon-box {
+    width: 44px;
+    height: 44px;
+  }
+
+  .hotline-title {
+    font-size: 14px;
+  }
+}

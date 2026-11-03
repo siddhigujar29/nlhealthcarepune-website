@@ -55,7 +55,7 @@ const navLinks: NavItem[] = [
   },
   {
     label: "About Us",
-    href: "#",
+    href: "/about-us/",
     icon: Info,
   },
   {
@@ -116,7 +116,7 @@ const navLinks: NavItem[] = [
   
   {
     label: "Contact Us",
-    href: "#",
+    href: "/contact-us/",
     icon: Headphones,
   },
 ];

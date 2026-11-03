@@ -33,7 +33,7 @@ import {
 } from "lucide-react";
 import "../css/hero.css";
 
-// ── 1. MAIN BANNER SLIDES (Center Showcase) ──
+// â”€â”€ 1. MAIN BANNER SLIDES (Center Showcase) â”€â”€
 const slides = [
   {
     id: 1,
@@ -58,7 +58,7 @@ const slides = [
   },
 ];
 
-// ── 2. ALL PRODUCTS CATEGORIES (Left Catalog Sidebar) ──
+// â”€â”€ 2. ALL PRODUCTS CATEGORIES (Left Catalog Sidebar) â”€â”€
 const categories = [
   {
     id: "fall-prevention",
@@ -162,7 +162,7 @@ const categories = [
   },
 ];
 
-// ── 3. PROMOTIONAL CARDS (Below Hero Section) ──
+// â”€â”€ 3. PROMOTIONAL CARDS (Below Hero Section) â”€â”€
 const promoCards = [
   {
     id: "walkers",
@@ -193,7 +193,7 @@ const promoCards = [
   },
 ];
 
-// ── 4. EXPLORE OUR MOST TRUSTED HEALTHCARE CATEGORIES ──
+// â”€â”€ 4. EXPLORE OUR MOST TRUSTED HEALTHCARE CATEGORIES â”€â”€
 const trustedCategories = [
   {
     id: "hospital-beds",
@@ -237,7 +237,7 @@ const trustedCategories = [
   },
 ];
 
-// ── 5. BEST SELLING PRODUCTS (Top Performing Healthcare Gear) ──
+// â”€â”€ 5. BEST SELLING PRODUCTS (Top Performing Healthcare Gear) â”€â”€
 const bestSellingProducts = [
   {
     id: "over-bed-table-adjustable",
@@ -281,7 +281,7 @@ const bestSellingProducts = [
   },
 ];
 
-// ── 6. FEATURED PRODUCTS (Hospital Grade & Certified Gear) ──
+// â”€â”€ 6. FEATURED PRODUCTS (Hospital Grade & Certified Gear) â”€â”€
 const featuredProducts = [
   {
     id: "anti-skid-mat",
@@ -317,7 +317,7 @@ const featuredProducts = [
   },
 ];
 
-// ── 7. WHY CHOOSE NL HEALTHCARE ──
+// â”€â”€ 7. WHY CHOOSE NL HEALTHCARE â”€â”€
 const whyChooseReasons = [
   {
     num: "01",
@@ -357,7 +357,7 @@ const whyChooseReasons = [
   },
 ];
 
-// ── 8. RENTAL PRODUCTS (Flexible & Sanitized Equipment for Rent) ──
+// â”€â”€ 8. RENTAL PRODUCTS (Flexible & Sanitized Equipment for Rent) â”€â”€
 const rentalProducts = [
   {
     id: "rental-over-bed-table-adjustable",
@@ -403,7 +403,7 @@ const rentalProducts = [
 
 
 
-// ── 9. PREMIUM SELECTIONS (High-End Respiratory & Diagnostic Equipment) ──
+// â”€â”€ 9. PREMIUM SELECTIONS (High-End Respiratory & Diagnostic Equipment) â”€â”€
 const premiumSelections = [
   {
     id: "nebulizer-403-m",
@@ -434,7 +434,7 @@ const premiumSelections = [
     name: "C - PAP MACHINE",
     category: "Sleep Therapy",
     badge: "Premium Care",
-    image: "/assests/products/premium-selections/C – PAP MACHINE.jpg",
+    image: "/assests/products/premium-selections/C â€“ PAP MACHINE.jpg",
     href: "/product/c-pap-machine/",
   },
   {
@@ -444,6 +444,121 @@ const premiumSelections = [
     badge: "Top Rated",
     image: "/assests/products/premium-selections/BIPAP-MACHINE.jpg",
     href: "/product/bipap-machine/",
+  },
+];
+
+// ── 11. CATALOG SHOWCASE (Featured, On Sale & All Products - Tri-Column) ──
+const featuredShowcase = [
+  {
+    id: "fs-1",
+    name: "ELECTRIC BED ( 5 FUNCTION )",
+    category: "Motorised ICU Bed",
+    image: "/assests/products/featured-products/ELECTRIC-BED-5-FUNCTION--300x300.jpg",
+    href: "/product/electric-bed-5-function/",
+  },
+  {
+    id: "fs-2",
+    name: "SUCTION MACHINE - 7A 23D",
+    category: "Medical Suction",
+    image: "/assests/products/featured-products/SUCTION-MACHINE-7A-23D-300x300.png",
+    href: "/product/suction-machine-7a-23d/",
+  },
+  {
+    id: "fs-3",
+    name: "OXYGEN MACHINE / CONCENTRATER 5 LTR",
+    category: "Oxygen Therapy",
+    image: "/assests/products/featured-products/OXYGEN-CONCENTRATER1.jpg",
+    href: "/product/oxygen-concentrator-5-ltr/",
+  },
+  {
+    id: "fs-4",
+    name: "ANTI SKID MAT PER Sq. ft.",
+    category: "Safety & Fall Prevention",
+    image: "/assests/products/featured-products/ANTI-SKID-MAT-PER-Sq.-ft-300x300.jpg",
+    href: "/product/anti-skid-mat/",
+  },
+  {
+    id: "fs-5",
+    name: "ELECTRIC BED ( 3 FUNCTION )",
+    category: "Motorised Bed",
+    image: "/assests/products/featured-products/ELECTRIC-BED-3-FUNCTION-s-300x300.jpg",
+    href: "/product/electric-bed-3-function/",
+  },
+];
+
+const onSaleShowcase = [
+  {
+    id: "os-1",
+    name: "WHEEL CHAIR COMMODE - 692",
+    category: "Commode Wheelchairs",
+    image: "/assests/products/sale-products/WHEEL-CHAIR-COMMODE-692-300x300.jpg",
+    href: "/product/wheel-chair-commode-692/",
+  },
+  {
+    id: "os-2",
+    name: "AIR BED BUBBLE TYPE",
+    category: "Anti-Bedsore Mattress",
+    image: "/assests/products/sale-products/AIR-BED-BUBBLE-TYPE-300x300.jpg",
+    href: "/product/air-bed-bubble-type/",
+  },
+  {
+    id: "os-3",
+    name: "TOILET SAFETY RAILLING",
+    category: "Bathroom Fall Safety",
+    image: "/assests/products/sale-products/TOILET-SAFETY-RAILLINGS-1-300x300.jpg",
+    href: "/product/toilet-safety-raillings/",
+  },
+  {
+    id: "os-4",
+    name: "WHEEL CHAIR SLEEPING ALLUMINIUM",
+    category: "Reclining Wheelchair",
+    image: "/assests/products/sale-products/WHEEL-CHAIR-SLEEPING-ALLUMINIUM-1-300x300.jpg",
+    href: "/product/wheel-chair-sleeping-alluminium/",
+  },
+  {
+    id: "os-5",
+    name: "WALKER PLAIN - IMP",
+    category: "Mobility & Walking",
+    image: "/assests/products/sale-products/WALKER-PLAIN-IMP-300x300.jpg",
+    href: "/product/walker-plain-imp/",
+  },
+];
+
+const allProductsShowcase = [
+  {
+    id: "ap-1",
+    name: "AIR BED NIMBUS TYPE",
+    category: "Pressure Relief Mattress",
+    image: "/assests/products/rental-roducts/AIR-BED-NIMBUS-TYPE.jpg",
+    href: "/product/air-bed-nimbus-type/",
+  },
+  {
+    id: "ap-2",
+    name: "DVT PUMP SLEEVES ONLY ( NEW )",
+    category: "Circulation & DVT Therapy",
+    image: "/assests/products/DVT-PUMP-SLEEVES-ONLY-NEW-.jpg",
+    href: "/product/dvt-pump-sleeves-only/",
+  },
+  {
+    id: "ap-3",
+    name: "QUADRIPOD STICK - IMP",
+    category: "Walking & Stability Aids",
+    image: "/assests/products/QUADRIPOD-STICK-IMP-300x300.jpg",
+    href: "/product/quadripod-stick-imp/",
+  },
+  {
+    id: "ap-4",
+    name: "SHOWER STOOL WITH BACKREST",
+    category: "Patient Hygiene & Bath",
+    image: "/assests/products/SHOWER-STOOL-WITH-BACKREST-e1754976792375-300x300.jpg",
+    href: "/product/shower-stool-with-backrest/",
+  },
+  {
+    id: "ap-5",
+    name: "PULSE OXYMETER - FINGER",
+    category: "Diagnostic & Vital Check",
+    image: "/assests/products/premium-selections/PULS-OXYMETER-FINGER.jpg",
+    href: "/product/pulse-oxymeter-finger/",
   },
 ];
 
@@ -460,7 +575,7 @@ export default function Hero() {
     setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
   }, []);
 
-  // Automatic slide rotation stopped as requested — manual control via arrows and dots
+  // Automatic slide rotation stopped as requested â€” manual control via arrows and dots
 
   return (
     <>
@@ -468,7 +583,7 @@ export default function Hero() {
           1. HERO SECTION
           ======================================================== */}
       <section className="hero-section">
-        {/* {/* ── TOP PANORAMIC BANNER ( * */}
+        {/* {/* â”€â”€ TOP PANORAMIC BANNER ( * */}
 
         <div className="top-banner-container">
           <div className="top-banner-card">
@@ -483,10 +598,10 @@ export default function Hero() {
             />
           </div>
         </div>
-        {/* ── TWO-COLUMN HERO GRID (Sidebar Left | Slider Right) ── */}
+        {/* â”€â”€ TWO-COLUMN HERO GRID (Sidebar Left | Slider Right) â”€â”€ */}
         <div className="hero-main-container">
           <div className="hero-split-grid">
-            {/* ── LEFT: ALL PRODUCTS / CATEGORIES SIDEBAR ── */}
+            {/* â”€â”€ LEFT: ALL PRODUCTS / CATEGORIES SIDEBAR â”€â”€ */}
             <aside
               className="hero-categories-sidebar"
               onMouseLeave={() => setHoveredCategory(null)}
@@ -583,7 +698,7 @@ export default function Hero() {
               </nav>
             </aside>
 
-            {/* ── RIGHT: MAIN BANNER SLIDER ── */}
+            {/* â”€â”€ RIGHT: MAIN BANNER SLIDER â”€â”€ */}
             <div className="hero-slider-wrap">
               <div className="slider-viewport">
                 {slides.map((slide, idx) => (
@@ -656,7 +771,7 @@ export default function Hero() {
             <div className="promo-header-left">
               <div className="promo-eyebrow-pill">
                 <Sparkles size={13} />
-                <span>Popular Solutions • Buy or Rent</span>
+                <span>Popular Solutions â€¢ Buy or Rent</span>
               </div>
               <h3 className="promo-main-heading">
                 Explore Essential Healthcare Equipment
@@ -715,7 +830,7 @@ export default function Hero() {
               Explore Our Most Trusted Healthcare Categories
             </h2>
             <p className="trusted-categories-subtitle">
-              From mobility aids to home care essentials, find the right products to care for your loved ones — all in one trusted place.
+              From mobility aids to home care essentials, find the right products to care for your loved ones â€” all in one trusted place.
             </p>
           </div>
 
@@ -755,7 +870,7 @@ export default function Hero() {
       <section className="comfort-care-section">
         {/* Rich & Professional Medical Background Shapes */}
         <div className="comfort-care-bg-shapes" aria-hidden="true">
-          {/* Ambient Glow Orbs (Royal Purple & Subtle Cyan — Strictly NO Orange) */}
+          {/* Ambient Glow Orbs (Royal Purple & Subtle Cyan â€” Strictly NO Orange) */}
           <div className="comfort-orb comfort-orb-left"></div>
           <div className="comfort-orb comfort-orb-right"></div>
           <div className="comfort-orb comfort-orb-center"></div>
@@ -825,7 +940,7 @@ export default function Hero() {
 
               <p className="comfort-description">
                 Whether you&apos;re looking for temporary support or long-term solutions, choose to rent or purchase with complete confidence.
-                Our hospital-grade equipment ensures your home becomes a true space for healing — safe, supportive, and serene.
+                Our hospital-grade equipment ensures your home becomes a true space for healing â€” safe, supportive, and serene.
               </p>
 
               {/* Action Buttons */}
@@ -1032,7 +1147,7 @@ export default function Hero() {
 
       {/* ========================================================
           7. WHY CHOOSE NL HEALTHCARE SECTION
-          (Distinct Architectural Flow — Non-Card UI)
+          (Distinct Architectural Flow â€” Non-Card UI)
           ======================================================== */}
       <section className="why-choose-section">
         <div className="why-choose-container">
@@ -1045,7 +1160,7 @@ export default function Hero() {
             </p>
           </div>
 
-          {/* 4 Architectural Feature Pillars (Unified Flow — NOT generic detached cards) */}
+          {/* 4 Architectural Feature Pillars (Unified Flow â€” NOT generic detached cards) */}
           <div className="why-choose-pillars-wrap">
             <div className="why-choose-pillars-grid">
               {whyChooseReasons.map((item) => {
@@ -1219,42 +1334,188 @@ export default function Hero() {
       </section>
 
       {/* ========================================================
-          10. CARING FOR A LOVED ONE? (Expert Guidance & WhatsApp Consultation)
+          10. CARING FOR A LOVED ONE? (Expert Guidance & Direct Consultation - Architectural Strip)
           ======================================================== */}
-      <section className="caring-banner-section">
-        <div className="caring-banner-container">
-          <div className="caring-banner-card">
-            {/* Subtle ambient light glow orbs */}
-            <div className="caring-glow-orb-orange" aria-hidden="true" />
-            <div className="caring-glow-orb-purple" aria-hidden="true" />
+      <section className="caring-banner-section" aria-label="Caring for a Loved One Consultation">
+        {/* Top Decorative Gradient Accent Line */}
+        <div className="caring-top-accent" aria-hidden="true" />
 
-            <div className="caring-banner-content">
-              {/* Left Content Area */}
-              <div className="caring-text-group">
-                <div className="caring-title-row">
-                  <span className="caring-heart-pod">
-                    <Heart className="caring-heart-icon" size={22} fill="#22c55e" color="#16a34a" />
-                  </span>
-                  <h2 className="caring-title">Caring for a Loved One?</h2>
+        <div className="caring-banner-container">
+          <div className="caring-banner-layout">
+            {/* Left Narrative & Trust Pillars */}
+            <div className="caring-narrative-col">
+              <h2 className="caring-title">
+                Caring for a <span className="caring-title-accent">Loved One?</span>
+              </h2>
+
+              <p className="caring-subtitle">
+                Choosing the right medical equipment for home recovery or senior care can feel overwhelming.
+                Our Pune healthcare specialists provide one-on-one compassionate guidance to match your doctor&apos;s recommendations with comfort, safety, and care.
+              </p>
+            </div>
+
+            {/* Right Action & Direct Contact Column */}
+            <div className="caring-actions-col">
+              <div className="caring-action-header">
+                <div className="caring-status-indicator">
+                  <span className="caring-pulse-dot" />
+                  <span className="caring-status-text">Specialists Online • Quick Response</span>
                 </div>
-                <p className="caring-subtitle">
-                  Get expert advice on choosing the right medical equipment for home recovery or senior care. We&apos;re here to guide you with comfort and care.
-                </p>
+                <span className="caring-prompt-text">
+                  Need help deciding between renting or buying?
+                </span>
               </div>
 
-              {/* Right Action Area */}
-              <div className="caring-actions">
+              <div className="caring-actions-group">
                 <a
                   href="https://wa.me/918380021469?text=Hello%20NL%20Healthcare%2C%20I%20need%20expert%20guidance%20on%20medical%20equipment."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="caring-whatsapp-btn"
+                  title="Chat with our specialist on WhatsApp"
                 >
-                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" className="whatsapp-svg" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" className="whatsapp-svg" aria-hidden="true">
                     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
                   </svg>
-                  <span>Chat with Us</span>
+                  <span>Chat on WhatsApp</span>
                 </a>
+
+                <a
+                  href="tel:+918380021469"
+                  className="caring-phone-btn"
+                  title="Call NL Healthcare Pune"
+                >
+                  <PhoneCall size={16} className="phone-svg" />
+                  <span>+91 83800 21469</span>
+                </a>
+              </div>
+
+              <div className="caring-reassurance-note">
+                <ShieldCheck size={14} className="reassurance-icon" />
+                <span>100% Free Guidance • Serving Pune &amp; PCMC • Zero Obligation</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      
+
+      {/* ========================================================
+          11. TRI-COLUMN CATALOG SHOWCASE SECTION
+          (Featured Products | On Sale Products | All Products)
+          ======================================================== */}
+      <section className="catalog-showcase-section" aria-label="Product Catalog Highlights">
+        <div className="catalog-showcase-container">
+          <div className="catalog-showcase-grid">
+            {/* Column 1: Featured Products */}
+            <div className="catalog-showcase-col">
+              <div className="showcase-col-header">
+                <div className="showcase-col-title-wrap">
+                  <h3 className="showcase-col-title">Featured Products</h3>
+                  <span className="showcase-col-bar purple-bar" />
+                </div>
+                <Link href="/product-category/sales/" className="showcase-view-more">
+                  <span>View All</span>
+                  <ArrowRight size={12} className="showcase-view-arrow" />
+                </Link>
+              </div>
+
+              <div className="showcase-items-list">
+                {featuredShowcase.map((item) => (
+                  <Link key={item.id} href={item.href} className="showcase-item-row">
+                    <div className="showcase-thumb-wrap">
+                      <Image
+                        src={item.image}
+                        alt={item.name}
+                        width={60}
+                        height={60}
+                        className="showcase-thumb-img"
+                      />
+                    </div>
+                    <div className="showcase-item-details">
+                      <h4 className="showcase-item-name" title={item.name}>
+                        {item.name}
+                      </h4>
+                      <span className="showcase-item-cat">{item.category}</span>
+                    </div>
+                    <ChevronRight size={14} className="showcase-item-arrow" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {/* Column 2: On Sale Products */}
+            <div className="catalog-showcase-col">
+              <div className="showcase-col-header">
+                <div className="showcase-col-title-wrap">
+                  <h3 className="showcase-col-title">On Sale Products</h3>
+                  <span className="showcase-col-bar orange-bar" />
+                </div>
+                <Link href="/product-category/sales/" className="showcase-view-more">
+                  <span>View All</span>
+                  <ArrowRight size={12} className="showcase-view-arrow" />
+                </Link>
+              </div>
+
+              <div className="showcase-items-list">
+                {onSaleShowcase.map((item) => (
+                  <Link key={item.id} href={item.href} className="showcase-item-row">
+                    <div className="showcase-thumb-wrap">
+                      <Image
+                        src={item.image}
+                        alt={item.name}
+                        width={60}
+                        height={60}
+                        className="showcase-thumb-img"
+                      />
+                    </div>
+                    <div className="showcase-item-details">
+                      <h4 className="showcase-item-name" title={item.name}>
+                        {item.name}
+                      </h4>
+                      <span className="showcase-item-cat">{item.category}</span>
+                    </div>
+                    <ChevronRight size={14} className="showcase-item-arrow" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {/* Column 3: All Products */}
+            <div className="catalog-showcase-col">
+              <div className="showcase-col-header">
+                <div className="showcase-col-title-wrap">
+                  <h3 className="showcase-col-title">All Products</h3>
+                  <span className="showcase-col-bar amber-bar" />
+                </div>
+                <Link href="/product-category/icu-set-up/" className="showcase-view-more">
+                  <span>View All</span>
+                  <ArrowRight size={12} className="showcase-view-arrow" />
+                </Link>
+              </div>
+
+              <div className="showcase-items-list">
+                {allProductsShowcase.map((item) => (
+                  <Link key={item.id} href={item.href} className="showcase-item-row">
+                    <div className="showcase-thumb-wrap">
+                      <Image
+                        src={item.image}
+                        alt={item.name}
+                        width={60}
+                        height={60}
+                        className="showcase-thumb-img"
+                      />
+                    </div>
+                    <div className="showcase-item-details">
+                      <h4 className="showcase-item-name" title={item.name}>
+                        {item.name}
+                      </h4>
+                      <span className="showcase-item-cat">{item.category}</span>
+                    </div>
+                    <ChevronRight size={14} className="showcase-item-arrow" />
+                  </Link>
+                ))}
               </div>
             </div>
           </div>

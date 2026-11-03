@@ -13,11 +13,11 @@ import "../css/footer.css";
 const footerNav = {
   "Quick Links": [
     { name: "Home", href: "/" },
-    { name: "About Us", href: "#" },
+    { name: "About Us", href: "/about-us/" },
     { name: "Rental Services", href: "#" },
     { name: "All Products", href: "#" },
     { name: "Customer Testimonials", href: "#" },
-    { name: "Contact & Support", href: "#" },
+    { name: "Contact & Support", href: "/contact-us/" },
   ],
   "Medical Categories": [
     { name: "Hospital Beds (Manual & Motorized)", href: "#" },
