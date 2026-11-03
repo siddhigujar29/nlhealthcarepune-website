@@ -888,9 +888,22 @@
   transition: background var(--nav-ease);
 }
 
-.mobile-nav-row:hover,
-.mobile-nav-row.is-active {
+.mobile-nav-row:hover {
   background: rgba(76, 33, 141, 0.06);
+}
+
+.mobile-nav-row.is-active {
+  background: linear-gradient(135deg, rgba(224, 123, 0, 0.1) 0%, rgba(245, 158, 11, 0.16) 100%);
+  border-left: 3.5px solid var(--nav-amber);
+}
+
+.mobile-nav-row.is-active .mobile-link-text-wrap {
+  color: #c96a00;
+  font-weight: 700;
+}
+
+.mobile-nav-row.is-active .mobile-item-icon {
+  color: var(--nav-amber);
 }
 
 .mobile-link-text-wrap {

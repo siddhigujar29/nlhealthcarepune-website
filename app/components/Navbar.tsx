@@ -2,6 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import {
   MapPin,
   PhoneCall,
@@ -51,7 +52,6 @@ const navLinks: NavItem[] = [
     label: "Home",
     href: "/",
     icon: Home,
-    active: true,
   },
   {
     label: "About Us",
@@ -122,10 +122,31 @@ const navLinks: NavItem[] = [
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [isScrolled, setIsScrolled] = useState(false);
+
+  const isLinkActive = (href: string) => {
+    if (!pathname || href === "#") return false;
+
+    // Normalize paths by removing trailing slashes and lowercase
+    const normPath = (pathname.replace(/\/$/, "") || "/").toLowerCase();
+    const normHref = (href.replace(/\/$/, "") || "/").toLowerCase();
+
+    // Home link check
+    if (normHref === "/" || normHref === "/nlhealthcarepune") {
+      return normPath === "/" || normPath === "/nlhealthcarepune";
+    }
+
+    return (
+      normPath === normHref ||
+      normPath === `/nlhealthcarepune${normHref}` ||
+      normPath.startsWith(`${normHref}/`) ||
+      normPath.endsWith(normHref)
+    );
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -241,11 +262,12 @@ export default function Navbar() {
             <ul className="navbar-nav-list">
               {navLinks.map((item) => {
                 const IconComponent = item.icon;
+                const isActive = isLinkActive(item.href);
                 return (
                   <li key={item.label} className="navbar-nav-item">
                     <Link
                       href={item.href}
-                      className={`navbar-nav-link ${item.active ? "is-active" : ""}`}
+                      className={`navbar-nav-link ${isActive ? "is-active" : ""}`}
                     >
                       <IconComponent size={16} className="nav-item-icon" />
                       <span className="nav-item-text">{item.label}</span>
@@ -381,11 +403,12 @@ export default function Navbar() {
               {navLinks.map((item) => {
                 const IconComponent = item.icon;
                 const isExpanded = mobileExpanded === item.label;
+                const isActive = isLinkActive(item.href);
 
                 return (
                   <li key={item.label} className="mobile-nav-item">
                     <div
-                      className={`mobile-nav-row ${item.active ? "is-active" : ""}`}
+                      className={`mobile-nav-row ${isActive ? "is-active" : ""}`}
                       onClick={() => {
                         if (item.dropdown) {
                           toggleMobileDropdown(item.label);
