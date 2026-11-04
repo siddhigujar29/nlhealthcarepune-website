@@ -60,7 +60,7 @@ const navLinks: NavItem[] = [
   },
   {
     label: "Store",
-    href: "#",
+    href: "/store/",
     icon: ShoppingBag,
   },
   {
@@ -70,46 +70,59 @@ const navLinks: NavItem[] = [
   
   },
   {
-    label: "Categories",
-    href: "#",
+    label: "Product Category",
+    href: "/product-category/air-bed/",
     icon: LayoutGrid,
     dropdown: [
       {
+        name: "Air Beds",
+        desc: "Bubble, Strips & Nimbus Mattresses",
+        href: "/product-category/air-bed/",
+        icon: Bed,
+        badge: "Popular",
+      },
+      {
         name: "Hospital Beds",
-        desc: "Manual & Motorized Beds",
-        href: "#",
+        desc: "Manual & Motorized ICU Beds",
+        href: "/product-category/hospital-beds/",
         icon: Bed,
         badge: "Rent / Buy",
       },
       {
         name: "Wheelchairs",
         desc: "Folding, Commode & Electric",
-        href: "#",
+        href: "/product-category/wheel-chairs/",
         icon: Activity,
       },
       {
-        name: "Walkers & Crutches",
-        desc: "Adult Walkers, Rollators & Sticks",
-        href: "#",
+        name: "Commode Chairs",
+        desc: "Commode Chairs & Toilet Raisers",
+        href: "/product-category/commode/",
         icon: ShieldCheck,
       },
       {
-        name: "BP Monitors",
-        desc: "Digital Blood Pressure Kits",
-        href: "#",
-        icon: Stethoscope,
+        name: "Fall Prevention",
+        desc: "Grab Bars, Mats & Shower Chairs",
+        href: "/product-category/fall-prevention/",
+        icon: ShieldCheck,
       },
       {
-        name: "Nebulizers",
-        desc: "Piston & Mesh Compressor Kits",
-        href: "#",
+        name: "Oxygen & Respiratory",
+        desc: "BiPAP, CPAP & Concentrators",
+        href: "/product-category/oxygen-theraphy-respiratory/",
         icon: Wind,
       },
       {
-        name: "Pulse Oximeters",
-        desc: "Fingertip SpO2 & PR Monitors",
-        href: "#",
+        name: "ICU Setup",
+        desc: "DVT Pumps, Suction & Tables",
+        href: "/product-category/icu-set-up/",
         icon: Activity,
+      },
+      {
+        name: "Walkers & Walking Sticks",
+        desc: "Adult Walkers, Rollators & Sticks",
+        href: "/product-category/walking-aids/",
+        icon: ShieldCheck,
       },
     ],
   },
@@ -138,6 +151,11 @@ export default function Navbar() {
     // Home link check
     if (normHref === "/" || normHref === "/nlhealthcarepune") {
       return normPath === "/" || normPath === "/nlhealthcarepune";
+    }
+
+    // Product Category link check (active when on any product-category or category page)
+    if (normHref.includes("product-category") || normHref.includes("category")) {
+      return normPath.includes("product-category") || normPath.includes("category");
     }
 
     return (

@@ -14,8 +14,8 @@ const footerNav = {
   "Quick Links": [
     { name: "Home", href: "/" },
     { name: "About Us", href: "/about-us/" },
-    { name: "Rental Services", href: "#" },
-    { name: "All Products", href: "#" },
+    { name: "Rental Services", href: "/store/" },
+    { name: "All Products", href: "/store/" },
     { name: "Customer Testimonials", href: "#" },
     { name: "Contact & Support", href: "/contact-us/" },
   ],
