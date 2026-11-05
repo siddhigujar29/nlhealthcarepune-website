@@ -32,7 +32,7 @@ export const oxygenTheraphyRespiratoryProducts: Product[] = [
       "RENTALS",
       "SALES"
     ],
-    "image": "/assests/products/oxygen-theraphy-respiratory/C – PAP MACHINE.jpg",
+    "image": "/assests/products/oxygen-theraphy-respiratory/C-PAP-MACHINE.jpg",
     "shortDesc": "Hospital-grade c – pap machine with high durability and safety certification. Available for Pune & PCMC delivery.",
     "spec": "Hospital & Home Care Certified • Genuine NL Healthcare Quality",
     "isRental": true,

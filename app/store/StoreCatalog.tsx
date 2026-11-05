@@ -3,6 +3,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   Search,
   Filter,
@@ -39,11 +40,55 @@ import {
 import { FaWhatsapp } from "react-icons/fa6";
 import {
   allProducts,
+  salesProducts,
+  rentalsProducts,
+  airBedProducts,
+  commodeProducts,
+  electricWheelChairProducts,
+  fallPreventionProducts,
+  hospitalBedsProducts,
+  hospitalBedsManualProducts,
+  hospitalBedsMoterisedProducts,
+  icuSetUpProducts,
+  oxygenTheraphyRespiratoryProducts,
+  physioTheraphyProducts,
+  walkerProducts,
+  walkingAidsProducts,
+  walkingStickProducts,
+  wheelChairWithCommodeProducts,
+  wheelChairsProducts,
+  wheelChairsManualProducts,
+  wheelChairsMoterisedProducts,
   productCategories,
   sidebarFeaturedProducts,
   productTags,
   Product,
+  getProductSlug,
 } from "./productsData";
+
+// Direct mapping of categories to their exact folder products
+const categoryProductsMap: Record<string, Product[]> = {
+  all: salesProducts,
+  sales: salesProducts,
+  rentals: rentalsProducts,
+  "air-bed": airBedProducts,
+  commode: commodeProducts,
+  "electric-wheel-chair": electricWheelChairProducts,
+  "fall-prevention": fallPreventionProducts,
+  "hospital-beds": hospitalBedsProducts,
+  "hospital-beds-manual": hospitalBedsManualProducts,
+  "hospital-beds-moterised": hospitalBedsMoterisedProducts,
+  "icu-set-up": icuSetUpProducts,
+  "oxygen-theraphy-respiratory": oxygenTheraphyRespiratoryProducts,
+  "physio-theraphy": physioTheraphyProducts,
+  walker: walkerProducts,
+  "walking-aids": walkingAidsProducts,
+  "walking-stick": walkingStickProducts,
+  "wheel-chair-with-commode": wheelChairWithCommodeProducts,
+  "wheel-chairs": wheelChairsProducts,
+  "wheel-chairs-manual": wheelChairsManualProducts,
+  "wheel-chairs-moterised": wheelChairsMoterisedProducts,
+};
 
 // Helper: Icon for each category item
 const getCategoryIcon = (id: string) => {
@@ -86,13 +131,41 @@ const getCategoryIcon = (id: string) => {
   }
 };
 
-export default function StoreCatalog() {
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
-  const [selectedTag, setSelectedTag] = useState<string | null>(null);
-  const [searchQuery, setSearchQuery] = useState<string>("");
+export interface StoreCatalogProps {
+  initialCategory?: string;
+  initialTag?: string;
+}
+
+export default function StoreCatalog({ initialCategory, initialTag }: StoreCatalogProps = {}) {
+  const searchParams = useSearchParams();
+  const [selectedCategory, setSelectedCategory] = useState<string>(
+    () => searchParams.get("category") || initialCategory || "all"
+  );
+  const [selectedTag, setSelectedTag] = useState<string | null>(
+    () => searchParams.get("tag") || initialTag || null
+  );
+  const [searchQuery, setSearchQuery] = useState<string>(() => searchParams.get("q") || "");
   const [sortBy, setSortBy] = useState<string>("default");
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [itemsPerPage] = useState<number>(20);
+
+  // Sync with URL query parameters or prop changes
+  useEffect(() => {
+    const cat = searchParams.get("category") || initialCategory;
+    const tag = searchParams.get("tag") || initialTag;
+    const q = searchParams.get("q");
+
+    if (cat) {
+      setSelectedCategory(cat);
+      setSelectedTag(null);
+    } else if (tag) {
+      setSelectedTag(tag);
+      setSelectedCategory("all");
+    }
+    if (q) {
+      setSearchQuery(q);
+    }
+  }, [searchParams, initialCategory, initialTag]);
 
   // Toggle State for Sidebar Accordions (Categories, Products, Tags)
   const [openSections, setOpenSections] = useState({
@@ -107,16 +180,45 @@ export default function StoreCatalog() {
 
   // Enquiry Basket (Stores product IDs)
   const [enquiryList, setEnquiryList] = useState<string[]>([]);
-  const [isEnquiryDrawerOpen, setIsEnquiryDrawerOpen] = useState<boolean>(false);
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState<boolean>(false);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  // Sync Enquiry Basket from localStorage
+  useEffect(() => {
+    const syncEnquiry = () => {
+      try {
+        const stored = localStorage.getItem("nl_enquiry_list");
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed)) setEnquiryList(parsed);
+        } else {
+          setEnquiryList([]);
+        }
+      } catch {
+        // ignore
+      }
+    };
+    syncEnquiry();
+    window.addEventListener("nl_enquiry_updated", syncEnquiry);
+    window.addEventListener("storage", syncEnquiry);
+    return () => {
+      window.removeEventListener("nl_enquiry_updated", syncEnquiry);
+      window.removeEventListener("storage", syncEnquiry);
+    };
+  }, []);
 
   // Handle Enquiry Toggle
   const toggleEnquiry = (productId: string) => {
     setEnquiryList((prev) => {
       const exists = prev.includes(productId);
       const updated = exists ? prev.filter((id) => id !== productId) : [...prev, productId];
+      try {
+        localStorage.setItem("nl_enquiry_list", JSON.stringify(updated));
+      } catch {
+        // ignore
+      }
+      window.dispatchEvent(new Event("nl_enquiry_updated"));
       const prod = allProducts.find((p) => p.id === productId);
       if (!exists && prod) {
         showToast(`Added "${prod.name}" to Enquiry List`);
@@ -136,28 +238,26 @@ export default function StoreCatalog() {
 
   // Filter & Sort Logic
   const filteredProducts = useMemo(() => {
-    let result = [...allProducts];
+    let result: Product[] = [];
 
-    // Filter by Category
-    if (selectedCategory && selectedCategory !== "all") {
-      if (selectedCategory === "rentals") {
-        result = result.filter((p) => p.isRental);
-      } else if (selectedCategory === "sales") {
-        result = result.filter((p) => p.isSale);
-      } else {
-        result = result.filter((p) => p.category === selectedCategory);
-      }
+    // Use exact category products map (default "all" -> 51 sale products)
+    if (selectedCategory && categoryProductsMap[selectedCategory]) {
+      result = [...categoryProductsMap[selectedCategory]];
+    } else {
+      result = [...salesProducts];
     }
 
     // Filter by Tag
     if (selectedTag) {
-      result = result.filter((p) => p.tags.includes(selectedTag));
+      const tagSource = selectedCategory === "all" ? allProducts : result;
+      result = tagSource.filter((p) => p.tags.includes(selectedTag));
     }
 
     // Filter by Search Query
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase().trim();
-      result = result.filter(
+      const searchSource = selectedCategory === "all" ? allProducts : result;
+      result = searchSource.filter(
         (p) =>
           p.name.toLowerCase().includes(q) ||
           p.categoryLabel.toLowerCase().includes(q) ||
@@ -191,7 +291,7 @@ export default function StoreCatalog() {
 
   // Lock body scroll when mobile drawers or modal are open
   useEffect(() => {
-    if (isMobileFilterOpen || isEnquiryDrawerOpen || quickViewProduct) {
+    if (isMobileFilterOpen || quickViewProduct) {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "";
@@ -199,7 +299,7 @@ export default function StoreCatalog() {
     return () => {
       document.body.style.overflow = "";
     };
-  }, [isMobileFilterOpen, isEnquiryDrawerOpen, quickViewProduct]);
+  }, [isMobileFilterOpen, quickViewProduct]);
 
   const displayedProducts = useMemo(() => {
     const start = (currentPage - 1) * itemsPerPage;
@@ -231,6 +331,58 @@ export default function StoreCatalog() {
     );
   }, [enquiryProducts]);
 
+  // ── Dynamic Title & Category UI Determination ──
+  const activeCategoryObj = useMemo(() => {
+    if (!selectedCategory || selectedCategory === "all") return null;
+    return productCategories.find((c) => c.id === selectedCategory) || null;
+  }, [selectedCategory]);
+
+  const activeTitle = useMemo(() => {
+    if (searchQuery.trim()) {
+      return `Search: "${searchQuery.trim()}"`;
+    }
+    if (selectedTag) {
+      return selectedTag;
+    }
+    if (activeCategoryObj) {
+      return activeCategoryObj.name;
+    }
+    return "Sale Products";
+  }, [searchQuery, selectedTag, activeCategoryObj]);
+
+  const activeSubtitle = useMemo(() => {
+    if (searchQuery.trim()) {
+      return `Showing ${filteredProducts.length} product${filteredProducts.length === 1 ? "" : "s"} matching your search query across all healthcare departments.`;
+    }
+    if (selectedTag) {
+      return `Showing ${filteredProducts.length} product${filteredProducts.length === 1 ? "" : "s"} tagged under "${selectedTag}". Available for immediate purchase and flexible rental in Pune & PCMC.`;
+    }
+    if (activeCategoryObj) {
+      return `Explore certified, hospital-grade ${activeCategoryObj.name.toLowerCase()} equipment with sanitized quality, available for purchase and flexible rental across Pune & PCMC.`;
+    }
+    return "Explore 50+ hospital beds, patient monitors, oxygen devices, and mobility aids available for immediate purchase or flexible monthly rental across Pune & PCMC.";
+  }, [searchQuery, selectedTag, activeCategoryObj, filteredProducts.length]);
+
+  const activeBadgeLabel = useMemo(() => {
+    if (searchQuery.trim()) return "SEARCH RESULTS";
+    if (selectedTag) return `TAG: ${selectedTag}`;
+    if (activeCategoryObj) return `CATEGORY: ${activeCategoryObj.name}`;
+    return "HEALTHCARE STORE";
+  }, [searchQuery, selectedTag, activeCategoryObj]);
+
+  const ActiveIcon = useMemo(() => {
+    if (activeCategoryObj) {
+      return getCategoryIcon(activeCategoryObj.id);
+    }
+    if (selectedTag) {
+      return Tag;
+    }
+    if (searchQuery.trim()) {
+      return Search;
+    }
+    return Layers;
+  }, [activeCategoryObj, selectedTag, searchQuery]);
+
   return (
     <div className="store-catalog-root">
       {/* ── TOAST NOTIFICATION ── */}
@@ -241,21 +393,45 @@ export default function StoreCatalog() {
         </div>
       )}
 
-      {/* ── CLEAN HERO STRIP: ONLY TITLE "Sale Products" & SUBTITLE ── */}
+      {/* ── DYNAMIC HERO STRIP: DISPLAYS SELECTED TITLE & PROPER UI ── */}
       <section className="store-hero-strip">
         <div className="store-container">
           <div className="store-breadcrumb">
-            <Link href="/">Home</Link>
-            <span>›</span>
-            <span className="current">Sale Products</span>
+            <Link href="/" className="crumb-link">Home</Link>
+            <span className="crumb-sep">›</span>
+            {selectedCategory === "rentals" ? (
+              <span className="current">Rentals</span>
+            ) : activeCategoryObj || selectedTag || searchQuery.trim() ? (
+              <>
+                <Link href="/store/" className="crumb-btn" title="View Store">
+                  Store
+                </Link>
+                <span className="crumb-sep">›</span>
+                <span className="current">{activeTitle}</span>
+              </>
+            ) : (
+              <span className="current">Store</span>
+            )}
           </div>
 
           <div className="store-title-row">
             <div className="store-title-left">
-              <h1 className="store-page-heading">Sale Products</h1>
-              <p className="store-page-sub">
-                Explore 50+ hospital beds, patient monitors, oxygen devices, and mobility aids available for immediate purchase or flexible monthly rental across Pune &amp; PCMC.
-              </p>
+              {/* Category Name Heading with Badges next to it in the same row */}
+              <div className="store-heading-group">
+                <h1 className="store-page-heading">{activeTitle}</h1>
+                <div className="store-title-badge-wrap">
+                  <span className="store-title-pill">
+                    <ActiveIcon size={13} className="pill-icon" />
+                    <span>{activeBadgeLabel}</span>
+                  </span>
+                  <span className="store-count-pill">
+                    {filteredProducts.length} {filteredProducts.length === 1 ? "Item" : "Items"} Available
+                  </span>
+                </div>
+              </div>
+
+              <div className="store-title-bar"></div>
+              <p className="store-page-sub">{activeSubtitle}</p>
             </div>
           </div>
         </div>
@@ -276,15 +452,16 @@ export default function StoreCatalog() {
             <div className="sidebar-mobile-header">
               <div className="mobile-header-title">
                 <Filter size={18} />
-                <span>Filter &amp; Categories</span>
+                <span>Categories &amp; Filters</span>
               </div>
               <button
                 type="button"
                 className="sidebar-close-btn"
                 onClick={() => setIsMobileFilterOpen(false)}
-                aria-label="Close filters"
+                aria-label="Close categories"
+                title="Close"
               >
-                <X size={18} />
+                <X size={20} />
               </button>
             </div>
 
@@ -633,7 +810,7 @@ export default function StoreCatalog() {
                     <div key={product.id} className="store-product-card">
                       {/* Card Top Image Wrap */}
                       <div className="product-image-wrap">
-                        <div className="image-inner">
+                        <Link href={`/product/${getProductSlug(product)}/`} className="image-inner">
                           <Image
                             src={product.image}
                             alt={product.name}
@@ -642,7 +819,7 @@ export default function StoreCatalog() {
                             className="product-img"
                             loading="lazy"
                           />
-                        </div>
+                        </Link>
 
                         {/* Quick View Floating Action */}
                         <button
@@ -663,19 +840,20 @@ export default function StoreCatalog() {
                         </span>
 
                         <h3 className="product-title" title={product.name}>
-                          {product.name}
+                          <Link href={`/product/${getProductSlug(product)}/`}>
+                            {product.name}
+                          </Link>
                         </h3>
 
 
                         {/* Dual Action Buttons (Side by Side in ONE ROW - Requested by User) */}
                         <div className="product-card-actions">
-                          <button
-                            type="button"
-                            onClick={() => setQuickViewProduct(product)}
+                          <Link
+                            href={`/product/${getProductSlug(product)}/`}
                             className="btn-read-more"
                           >
                             Read more
-                          </button>
+                          </Link>
 
                           <button
                             type="button"
@@ -758,7 +936,7 @@ export default function StoreCatalog() {
             <div className="enquiry-bar-actions">
               <button
                 type="button"
-                onClick={() => setIsEnquiryDrawerOpen(true)}
+                onClick={() => window.dispatchEvent(new Event("open_enquiry_drawer"))}
                 className="btn-view-enquiry"
               >
                 <span>Review Items</span>
@@ -776,90 +954,6 @@ export default function StoreCatalog() {
             </div>
           </div>
         </aside>
-      )}
-
-      {/* ── ENQUIRY DRAWER MODAL ── */}
-      {isEnquiryDrawerOpen && (
-        <div className="modal-backdrop" onClick={() => setIsEnquiryDrawerOpen(false)}>
-          <div
-            className="enquiry-drawer-panel"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="drawer-header">
-              <div className="drawer-title-group">
-                <ShoppingBag size={20} className="text-purple" />
-                <h3>Your Enquiry List ({enquiryList.length})</h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsEnquiryDrawerOpen(false)}
-                className="drawer-close-btn"
-              >
-                <X size={18} />
-              </button>
-            </div>
-
-            <div className="drawer-body">
-              {enquiryProducts.length === 0 ? (
-                <p className="drawer-empty-text">No items in your enquiry list yet.</p>
-              ) : (
-                <ul className="drawer-items-list">
-                  {enquiryProducts.map((item) => (
-                    <li key={item.id} className="drawer-item-row">
-                      <Image
-                        src={item.image}
-                        alt={item.name}
-                        width={50}
-                        height={50}
-                        className="drawer-thumb"
-                      />
-                      <div className="drawer-item-meta">
-                        <span className="drawer-item-cat">{item.categoryLabel}</span>
-                        <h4 className="drawer-item-title">{item.name}</h4>
-                        <span className="drawer-item-status">
-                          {item.isRental && item.isSale
-                            ? "Available on Rent & Sale"
-                            : item.isRental
-                            ? "Available on Rent"
-                            : "Available for Purchase"}
-                        </span>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => toggleEnquiry(item.id)}
-                        className="drawer-item-remove"
-                        title="Remove from Enquiry"
-                      >
-                        <X size={16} />
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-
-            <div className="drawer-footer">
-              <a
-                href={`https://wa.me/918380021916?text=${waEnquiryText}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="drawer-wa-btn"
-              >
-                <FaWhatsapp size={17} />
-                <span>Submit Enquiry via WhatsApp</span>
-              </a>
-
-              <Link
-                href="/contact-us/"
-                onClick={() => setIsEnquiryDrawerOpen(false)}
-                className="drawer-form-btn"
-              >
-                <span>Submit via Contact Form</span>
-                <ArrowRight size={14} />
-              </Link>
-            </div>
-          </div>
-        </div>
       )}
 
       {/* ── QUICK VIEW PRODUCT MODAL ── */}

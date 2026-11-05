@@ -1,18 +1,95 @@
-<IfModule mod_rewrite.c>
-  RewriteEngine On
-  RewriteBase /nlhealthcarepune/
-  DirectoryIndex index.html
+# ══════════════════════════════════════════════════════════════════════════════
+# NL HEALTHCARE PUNE — PRODUCTION APACHE .HTACCESS
+# Domain: https://nlhealthcarepune.com/
+# Deployment Root: public_html/
+# ══════════════════════════════════════════════════════════════════════════════
 
-  # Serve existing files and directories directly
-  RewriteCond %{REQUEST_FILENAME} -f [OR]
-  RewriteCond %{REQUEST_FILENAME} -d
-  RewriteRule ^ - [L]
+# ── 1. GENERAL SERVER SETTINGS ──
+Options -Indexes +FollowSymLinks
+DirectoryIndex index.html index.php
 
-  # Rewrite /page to /page.html or /page/index.html if exists
-  RewriteCond %{REQUEST_FILENAME}.html -f
-  RewriteRule ^(.*)$ $1.html [L]
-
-  # Fallback to 404.html
-  RewriteRule ^.*$ 404.html [L]
+# ── 2. SECURITY HEADERS ──
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
 
+# ── 3. BLOCK SENSITIVE & SYSTEM FILES ──
+<FilesMatch "(^\.env|\.git|\.log$|\.sql$|composer\.json|package\.json)">
+    Require all denied
+</FilesMatch>
+
+# ── 4. ALLOW PHP EXECUTION FOR ENQUIRY DISPATCH ──
+<Files "send-enquiry.php">
+    Require all granted
+</Files>
+
+# ── 5. REWRITE ENGINE & URL ROUTING ──
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # 5.1 Force HTTPS
+    RewriteCond %{HTTPS} off
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # 5.2 Redirect direct requests to /index.html to root /
+    RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /index\.html\ HTTP/
+    RewriteRule ^index\.html$ https://%{HTTP_HOST}/ [L,R=301]
+
+    # 5.3 Serve existing physical files & directories directly
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # 5.4 Ensure trailing slash for directory index (e.g. /about-us -> /about-us/)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
+    RewriteRule ^(.*[^/])$ https://%{HTTP_HOST}/$1/ [L,R=301]
+
+    # 5.5 Serve .html extension if URL matches a static file without extension
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME}.html -f
+    RewriteRule ^(.*)$ $1.html [L]
+
+    # 5.6 Fallback to Next.js 404 page
+    ErrorDocument 404 /_not-found/index.html
+</IfModule>
+
+# ── 6. GZIP / BROTLI COMPRESSION ──
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/xml
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE text/javascript
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/x-javascript
+    AddOutputFilterByType DEFLATE application/json
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# ── 7. BROWSER CACHING ──
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault "access plus 1 month"
+
+    # HTML files — no cache so users always get fresh content
+    ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType application/json "access plus 0 seconds"
+
+    # Static Assets (Images, Fonts, CSS, JS) — Cache for 1 year
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/jpg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType font/woff "access plus 1 year"
+</IfModule>

@@ -46,7 +46,7 @@ export const allCategoryDefinitions: CategoryItem[] = [
   {
     id: "electric-wheel-chair",
     slug: "electric-wheel-chair",
-    name: "electric wheel chair",
+    name: "ELECTRIC WHEEL CHAIR",
     count: 1,
     aliases: [],
     metaTitle: "Product categories: Electric Wheel Chair - NL Healthcare Pune",

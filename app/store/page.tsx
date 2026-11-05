@@ -1,3 +1,4 @@
+import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import StoreCatalog from "./StoreCatalog";
 import "../css/store.css";
@@ -20,7 +21,24 @@ export const metadata: Metadata = {
 export default function StorePage() {
   return (
     <div className="store-page-wrapper">
-      <StoreCatalog />
+      <Suspense
+        fallback={
+          <div
+            style={{
+              minHeight: "60vh",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              color: "#4c218d",
+              fontWeight: 600,
+            }}
+          >
+            Loading Healthcare Catalog...
+          </div>
+        }
+      >
+        <StoreCatalog />
+      </Suspense>
     </div>
   );
 }

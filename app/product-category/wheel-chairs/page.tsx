@@ -32,16 +32,7 @@ export const wheelChairsProductsList: CategoryProduct[] = [
     "isRental": true,
     "isSale": true
   },
-  {
-    "id": "wheel-chairs-3-wheel-chair-908-alluminium-300x300-jpg",
-    "name": "WHEEL CHAIR 908 ALLUMINIUM",
-    "category": "wheel-chairs",
-    "categoryName": "WHEEL CHAIRS",
-    "image": "/assests/products/wheel-chairs-c/wheel-chairs/WHEEL-CHAIR-908-ALLUMINIUM-300x300.jpg",
-    "shortDesc": "Hospital-grade wheel chair 908 alluminium with high durability and safety certification. Available for Pune & PCMC delivery.",
-    "isRental": true,
-    "isSale": true
-  },
+  
   {
     "id": "wheel-chairs-4-wheel-chair-908-alluminium-600x600-jpg",
     "name": "WHEEL CHAIR 908 ALLUMINIUM",

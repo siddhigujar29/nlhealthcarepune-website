@@ -2456,12 +2456,11 @@
   display: flex;
   gap: 14px;
   overflow-x: auto;
-  scroll-behavior: smooth;
-  scroll-snap-type: x mandatory;
   padding: 8px 4px 16px;
   scrollbar-width: thin;
   scrollbar-color: #fdba74 #fff7ed;
   -webkit-overflow-scrolling: touch;
+  will-change: scroll-position;
 }
 
 .rental-products-scroller::-webkit-scrollbar {
@@ -2485,7 +2484,6 @@
 .rental-products-scroller .rental-product-card {
   flex: 0 0 215px;
   width: 215px;
-  scroll-snap-align: start;
 }
 
 /* 5-Column Grid Fallback */

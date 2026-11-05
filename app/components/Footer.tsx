@@ -16,24 +16,15 @@ const footerNav = {
     { name: "About Us", href: "/about-us/" },
     { name: "Rental Services", href: "/store/" },
     { name: "All Products", href: "/store/" },
-    { name: "Customer Testimonials", href: "#" },
     { name: "Contact & Support", href: "/contact-us/" },
   ],
   "Medical Categories": [
-    { name: "Hospital Beds (Manual & Motorized)", href: "#" },
-    { name: "Wheelchairs & Mobility Aids", href: "#" },
-    { name: "Oxygen Concentrators & BiPAP", href: "#" },
-    { name: "Digital BP & Pulse Monitors", href: "#" },
-    { name: "Compressor & Mesh Nebulizers", href: "#" },
-    { name: "Orthopaedic Belts & Supports", href: "#" },
-  ],
-  "Customer Support": [
-    { name: "Rental Agreement Guide", href: "#" },
-    { name: "Doorstep Setup & Demonstration", href: "#" },
-    { name: "Fast Shipping & Returns", href: "#" },
-    { name: "Frequently Asked Questions", href: "#" },
-    { name: "Privacy Policy", href: "#" },
-    { name: "Terms & Conditions", href: "#" },
+    { name: "Hospital Beds (Manual & Motorized)", href: "/product-category/hospital-beds/" },
+    { name: "Wheelchairs & Mobility Aids", href: "/product-category/wheel-chairs/" },
+    { name: "Oxygen Concentrators & BiPAP", href: "/product-category/oxygen-theraphy-respiratory/" },
+    { name: "Digital BP & Pulse Monitors", href: "/store/" },
+    { name: "Compressor & Mesh Nebulizers", href: "/store/" },
+    { name: "Orthopaedic Belts & Supports", href: "/store/" },
   ],
 };
 
@@ -121,7 +112,7 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Navigation Columns */}
+            {/* Navigation Columns (Quick Links & Medical Categories) */}
             {Object.entries(footerNav).map(([heading, items]) => (
               <div key={heading} className="footer-links-col">
                 <h4 className="footer-col-heading">
@@ -139,6 +130,38 @@ export default function Footer() {
                 </ul>
               </div>
             ))}
+
+            {/* 4th Column: Location Map */}
+            <div className="footer-links-col footer-map-col">
+              <h4 className="footer-col-heading">
+                <span>Location Map</span>
+              </h4>
+              <div className="footer-map-card">
+                <div className="footer-map-iframe-wrap">
+                  <iframe
+                    title="NL Healthcare Pune Swargate Location"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d121059.04360395356!2d73.79292671561578!3d18.524616452286915!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c069415777bd%3A0xb35a0f8eb28cf33!2sSwargate%2C%20Pune%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="footer-map-iframe"
+                  />
+                </div>
+                <div className="footer-map-info">
+                  <p className="footer-map-addr">
+                    📍 Survey No. 30, Laxmi Narayan Apartment, Swargate, Pune - 411037
+                  </p>
+                  <a
+                    href="https://maps.google.com/?q=Survey+No.+30,+Laxmi+Narayan+Apartment,+Swargate,+Pune"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="footer-map-directions-btn"
+                  >
+                    <span>View on Google Maps</span>
+                    <ChevronRight size={13} />
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

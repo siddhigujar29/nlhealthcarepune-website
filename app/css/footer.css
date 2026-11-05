@@ -101,14 +101,14 @@
    2. MAIN FOOTER CONTENT AREA
 ───────────────────────────────────────────────────────────── */
 .footer-main-area {
-  padding: 56px 0 40px;
+  padding: 30px 0 0px;
 }
 
 .footer-columns-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1.15fr 1fr;
-  gap: 44px;
-  padding-bottom: 44px;
+  grid-template-columns: 1.35fr 1fr 1.15fr 1.1fr;
+  gap: 28px;
+  padding-bottom: 12px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -122,11 +122,11 @@
   display: inline-flex;
   align-items: center;
   background: #ffffff;
-  border-radius: 12px;
-  padding: 8px 16px;
+  border-radius: 10px;
+  padding: 6px 14px;
   width: fit-content;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
-  margin-bottom: 18px;
+  margin-bottom: 12px;
   transition: transform 0.25s ease;
 }
 
@@ -135,16 +135,16 @@
 }
 
 .footer-brand-logo {
-  height: 52px;
+  height: 44px;
   width: auto;
   object-fit: contain;
 }
 
 .footer-about-text {
-  font-size: 13.5px;
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.72);
-  line-height: 1.75;
-  margin-bottom: 22px;
+  line-height: 1.55;
+  margin-bottom: 14px;
 }
 
 .footer-about-text strong {
@@ -323,12 +323,12 @@
 }
 
 .footer-col-heading {
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 700;
   color: #ffffff;
-  margin-bottom: 20px;
+  margin-bottom: 12px;
   position: relative;
-  padding-bottom: 10px;
+  padding-bottom: 6px;
   letter-spacing: -0.1px;
 }
 
@@ -337,8 +337,8 @@
   position: absolute;
   bottom: 0;
   left: 0;
-  width: 34px;
-  height: 2.5px;
+  width: 32px;
+  height: 2px;
   background: linear-gradient(90deg, #e07b00, #ffb74d);
   border-radius: 2px;
 }
@@ -349,19 +349,19 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 7px;
 }
 
 .footer-nav-link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   color: rgba(255, 255, 255, 0.7);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 500;
   text-decoration: none;
   transition: color 0.2s, transform 0.2s;
-  line-height: 1.4;
+  line-height: 1.35;
 }
 
 .link-chevron {
@@ -485,7 +485,7 @@
 .footer-bottom-bar {
   background: rgba(8, 2, 18, 0.95);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 20px 0;
+  padding: 12px 0;
   width: 100%;
 }
 
@@ -498,13 +498,13 @@
 }
 
 .footer-copyright-text {
-  font-size: 13px;
+  font-size: 12.5px;
   color: rgba(255, 255, 255, 0.75);
   display: block;
   text-align: center;
   margin: 0 auto;
   width: 100%;
-  line-height: 1.6;
+  line-height: 1.5;
   letter-spacing: 0.1px;
 }
 
@@ -564,6 +564,71 @@
   transform: translateY(-2px);
 }
 
+
+/* ─────────────────────────────────────────────────────────────
+   LOCATION MAP COLUMN IN FOOTER
+───────────────────────────────────────────────────────────── */
+.footer-map-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-map-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.footer-map-iframe-wrap {
+  width: 100%;
+  height: 140px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0f172a;
+}
+
+.footer-map-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.footer-map-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.footer-map-addr {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.footer-map-directions-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ea580c;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  width: fit-content;
+}
+
+.footer-map-directions-btn:hover {
+  color: #f97316;
+  transform: translateX(2px);
+}
 
 /* ─────────────────────────────────────────────────────────────
    5. RESPONSIVE BREAKPOINTS

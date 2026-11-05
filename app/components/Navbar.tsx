@@ -65,9 +65,8 @@ const navLinks: NavItem[] = [
   },
   {
     label: "Rentals",
-    href: "#",
+    href: "/product-category/rentals/",
     icon: CalendarClock,
-  
   },
   {
     label: "Product Category",
@@ -148,14 +147,32 @@ export default function Navbar() {
     const normPath = (pathname.replace(/\/$/, "") || "/").toLowerCase();
     const normHref = (href.replace(/\/$/, "") || "/").toLowerCase();
 
-    // Home link check
+    // 1. Home link check
     if (normHref === "/" || normHref === "/nlhealthcarepune") {
       return normPath === "/" || normPath === "/nlhealthcarepune";
     }
 
-    // Product Category link check (active when on any product-category or category page)
+    // 2. Rentals tab check: ONLY active if pathname specifically has "rentals"
+    if (normHref.includes("rentals")) {
+      return normPath.includes("rentals");
+    }
+
+    // 3. If currently on Rentals page, "Product Category" or other tabs MUST NOT be active
+    if (normPath.includes("rentals")) {
+      return false;
+    }
+
+    // 4. Product Category link check (active when on any product-category or category page, except rentals)
     if (normHref.includes("product-category") || normHref.includes("category")) {
-      return normPath.includes("product-category") || normPath.includes("category");
+      return (
+        (normPath.includes("product-category") || normPath.includes("category")) &&
+        !normPath.includes("rentals")
+      );
+    }
+
+    // 5. Store link check
+    if (normHref.includes("store")) {
+      return normPath.includes("store") && !normPath.includes("rentals");
     }
 
     return (
@@ -179,8 +196,8 @@ export default function Navbar() {
   };
 
   return (
-    <header className={`site-header ${isScrolled ? "is-scrolled" : ""}`}>
-      {/* ── TOPBAR ── */}
+    <>
+      {/* ── TOPBAR (Static at top, scrolls away smoothly without header jumping) ── */}
       <div className="topbar">
         <div className="container topbar-container">
           <div className="topbar-left">
@@ -207,9 +224,6 @@ export default function Navbar() {
               <Mail size={13} className="topbar-info-icon" />
               <span>satararoad.nl@gmail.com</span>
             </a>
-
-
-            
           </div>
 
           <div className="topbar-right">
@@ -259,8 +273,10 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* ── MAIN NAVBAR ── */}
-      <nav className="main-navbar">
+      {/* ── STICKY MAIN NAVBAR (Solidly fixed at top: 0 with zero jitter) ── */}
+      <header className={`site-header ${isScrolled ? "is-scrolled" : ""}`}>
+        {/* ── MAIN NAVBAR ── */}
+        <nav className="main-navbar">
         <div className="container navbar-container">
           {/* Brand Logo */}
           <Link href="/" className="navbar-brand" title="NL Healthcare Pune">
@@ -406,6 +422,32 @@ export default function Navbar() {
             className="mobile-drawer-sheet"
             onClick={(e) => e.stopPropagation()}
           >
+            {/* Mobile Drawer Header: Logo + Close Cross Icon */}
+            <div className="mobile-drawer-header">
+              <Link
+                href="/"
+                className="mobile-drawer-logo"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <Image
+                  src="/assests/logo.png"
+                  alt="NL Healthcare Logo"
+                  width={54}
+                  height={50}
+                  className="mobile-header-logo-img"
+                />
+              </Link>
+
+              <button
+                type="button"
+                className="mobile-drawer-close-btn"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Close mobile navigation menu"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
             {/* Mobile Search */}
             <div className="mobile-search-wrapper">
               <Search size={16} className="mobile-search-icon" />
@@ -502,22 +544,24 @@ export default function Navbar() {
               })}
             </ul>
 
-            {/* Mobile Contacts & WhatsApp */}
+            {/* Mobile Contacts & WhatsApp (In One Row) */}
             <div className="mobile-drawer-footer">
-              <a
-                href="https://wa.me/918380021916"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mobile-footer-wa-btn"
-              >
-                <FaWhatsapp size={17} />
-                <span>Chat on WhatsApp</span>
-              </a>
+              <div className="mobile-footer-actions-row">
+                <a
+                  href="https://wa.me/918380021916"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mobile-footer-wa-btn"
+                >
+                  <FaWhatsapp size={16} />
+                  <span>WhatsApp</span>
+                </a>
 
-              <a href="tel:8380021916" className="mobile-footer-call-btn">
-                <PhoneCall size={16} />
-                <span>Call Helpline: 8380-021916</span>
-              </a>
+                <a href="tel:8380021916" className="mobile-footer-call-btn">
+                  <PhoneCall size={15} />
+                  <span>Call Helpline</span>
+                </a>
+              </div>
 
               <div className="mobile-address-note">
                 <MapPin size={14} />
@@ -528,5 +572,6 @@ export default function Navbar() {
         </div>
       )}
     </header>
+  </>
   );
 }

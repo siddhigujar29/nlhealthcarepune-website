@@ -2,8 +2,6 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "export",
-  basePath: "/nlhealthcarepune",
-  assetPrefix: "/nlhealthcarepune",
   trailingSlash: true,
   images: {
     loader: "custom",

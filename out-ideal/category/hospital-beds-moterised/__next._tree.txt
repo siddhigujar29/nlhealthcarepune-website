@@ -1,0 +1,8 @@
+:HL["/nlhealthcarepune/_next/static/chunks/2q3s112zelkjk.css","style"]
+:HL["/nlhealthcarepune/_next/static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/nlhealthcarepune/_next/static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/nlhealthcarepune/_next/static/chunks/3ihvjo66mq09q.css","style"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"category","t":"d","k":"hospital-beds-moterised","s":[]},"h":96,"c":"$Q3"}]]
+1:[["children",{"s":"category","h":64,"c":"$Q2"}]]
+0:{"b":"RY55CdjXr7uebOKfzLUex","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

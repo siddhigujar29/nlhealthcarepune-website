@@ -19,6 +19,8 @@ import { wheelChairWithCommodeProducts } from "./data/wheel-chair-with-commode";
 import { wheelChairsProducts } from "./data/wheel-chairs";
 import { wheelChairsManualProducts } from "./data/wheel-chairs-manual";
 import { wheelChairsMoterisedProducts } from "./data/wheel-chairs-moterised";
+import { salesProducts } from "./data/sales";
+import { rentalsProducts } from "./data/rentals";
 
 export interface Product {
   id: string;
@@ -34,6 +36,20 @@ export interface Product {
   shortDesc: string;
   inStock: boolean;
   spec?: string;
+  slug?: string;
+}
+
+export function slugifyProductName(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[–—]/g, "-")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+export function getProductSlug(product: { name: string; slug?: string }): string {
+  if (product.slug) return product.slug;
+  return slugifyProductName(product.name);
 }
 
 export interface ProductCategory {
@@ -52,6 +68,8 @@ export interface FeaturedSidebarProduct {
 
 // ── Export Individual Category Lists ──
 export {
+  salesProducts,
+  rentalsProducts,
   airBedProducts,
   commodeProducts,
   electricWheelChairProducts,
@@ -73,6 +91,8 @@ export {
 
 // ── Complete Catalog (Combined from separate category files) ──
 export const allProducts: Product[] = [
+  ...salesProducts,
+  ...rentalsProducts,
   ...airBedProducts,
   ...commodeProducts,
   ...electricWheelChairProducts,
@@ -94,7 +114,7 @@ export const allProducts: Product[] = [
 
 // ── Categories List with Dynamic Counts ──
 export const productCategories: ProductCategory[] = [
-  { id: "all", name: "All Products", count: allProducts.length },
+  { id: "all", name: "ALL PRODUCTS", count: salesProducts.length },
   { id: "air-bed", name: "AIR BED", count: airBedProducts.length },
   { id: "commode", name: "COMMODE", count: commodeProducts.length },
   { id: "electric-wheel-chair", name: "ELECTRIC WHEEL CHAIR", count: electricWheelChairProducts.length },
@@ -105,8 +125,8 @@ export const productCategories: ProductCategory[] = [
   { id: "icu-set-up", name: "ICU SET UP", count: icuSetUpProducts.length },
   { id: "oxygen-theraphy-respiratory", name: "OXYGEN THERAPY & RESPIRATORY", count: oxygenTheraphyRespiratoryProducts.length },
   { id: "physio-theraphy", name: "PHYSIO THERAPY", count: physioTheraphyProducts.length },
-  { id: "rentals", name: "RENTALS", count: allProducts.filter(p => p.isRental).length },
-  { id: "sales", name: "SALES", count: allProducts.filter(p => p.isSale).length },
+  { id: "rentals", name: "RENTALS", count: rentalsProducts.length },
+  { id: "sales", name: "SALES", count: salesProducts.length },
   { id: "walker", name: "WALKER", count: walkerProducts.length },
   { id: "walking-aids", name: "WALKING AIDS", count: walkingAidsProducts.length },
   { id: "walking-stick", name: "WALKING STICK", count: walkingStickProducts.length },

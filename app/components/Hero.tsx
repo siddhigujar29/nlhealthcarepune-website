@@ -3,6 +3,10 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { rentalsProducts } from "@/app/store/data/rentals";
+import { getProductSlug } from "@/app/store/productsData";
+
+// Infinite seamless loop clone of 43 rental products
+const infiniteRentalProducts = [...rentalsProducts, ...rentalsProducts];
 import {
   ChevronLeft,
   ChevronRight,
@@ -394,7 +398,7 @@ const premiumSelections = [
     name: "C - PAP MACHINE",
     category: "Sleep Therapy",
     badge: "Premium Care",
-    image: "/assests/products/premium-selections/C â€“ PAP MACHINE.jpg",
+    image: "/assests/products/premium-selections/C-PAP-MACHINE.jpg",
     href: "/product/c-pap-machine/",
   },
   {
@@ -528,11 +532,64 @@ export default function Hero() {
   const [mobileExpandedCat, setMobileExpandedCat] = useState<number | null>(null);
 
   const rentalScrollRef = useRef<HTMLDivElement>(null);
+  const [isRentalHovered, setIsRentalHovered] = useState(false);
+  const isRentalHoveredRef = useRef(false);
+
+  useEffect(() => {
+    isRentalHoveredRef.current = isRentalHovered;
+  }, [isRentalHovered]);
+
+  // Continuous smooth auto-scrolling (infinite marquee glide)
+  useEffect(() => {
+    const el = rentalScrollRef.current;
+    if (!el) return;
+
+    let animationFrameId: number;
+    let lastTime = performance.now();
+    const speed = 40; // 40 pixels per second (smooth, comfortable gliding speed)
+
+    const animate = (now: number) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
+
+      if (!isRentalHoveredRef.current && el) {
+        const half = el.scrollWidth / 2;
+        if (half > 0) {
+          if (el.scrollLeft >= half) {
+            el.scrollLeft -= half;
+          } else {
+            el.scrollLeft += speed * dt;
+          }
+        }
+      }
+
+      animationFrameId = requestAnimationFrame(animate);
+    };
+
+    animationFrameId = requestAnimationFrame(animate);
+
+    return () => {
+      cancelAnimationFrame(animationFrameId);
+    };
+  }, []);
 
   const scrollRental = (direction: "left" | "right") => {
-    if (rentalScrollRef.current) {
-      const scrollAmount = direction === "left" ? -460 : 460;
-      rentalScrollRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
+    const el = rentalScrollRef.current;
+    if (!el) return;
+    const card = el.querySelector<HTMLElement>(".rental-product-card");
+    const step = card ? (card.offsetWidth + 14) * 2 : 460;
+    const half = el.scrollWidth / 2;
+
+    if (direction === "left") {
+      if (el.scrollLeft <= 20 && half > 0) {
+        el.scrollLeft += half;
+      }
+      el.scrollBy({ left: -step, behavior: "smooth" });
+    } else {
+      if (half > 0 && el.scrollLeft >= half - 20) {
+        el.scrollLeft -= half;
+      }
+      el.scrollBy({ left: step, behavior: "smooth" });
     }
   };
 
@@ -740,27 +797,7 @@ export default function Hero() {
             </div>
 
             <div className="rental-header-right">
-              {/* Previous / Next Scroll Buttons */}
-              <div className="rental-scroller-controls">
-                <button
-                  type="button"
-                  onClick={() => scrollRental("left")}
-                  className="rental-nav-btn rental-nav-prev"
-                  aria-label="Previous rental products"
-                  title="Scroll Left"
-                >
-                  <ChevronLeft size={18} />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollRental("right")}
-                  className="rental-nav-btn rental-nav-next"
-                  aria-label="Next rental products"
-                  title="Scroll Right"
-                >
-                  <ChevronRight size={18} />
-                </button>
-              </div>
+             
 
               <Link href="/product-category/rentals/" className="rental-products-view-all">
                 <span>View All Rentals</span>
@@ -769,21 +806,32 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Interactive Products Scroller Track */}
+          {/* Interactive Products Scroller Track with Seamless Infinite Auto-scrolling */}
           <div className="rental-scroller-track-wrapper">
             <button
               type="button"
               onClick={() => scrollRental("left")}
+              onMouseEnter={() => setIsRentalHovered(true)}
+              onMouseLeave={() => setIsRentalHovered(false)}
               className="rental-floating-arrow rental-floating-prev"
               aria-label="Previous products"
             >
               <ChevronLeft size={22} />
             </button>
 
-            <div className="rental-products-scroller" ref={rentalScrollRef}>
-              {rentalsProducts.map((product) => (
-                <div key={product.id} className="rental-product-card">
-                  <Link href="/product-category/rentals/" className="rental-card-link">
+            <div
+              className="rental-products-scroller"
+              ref={rentalScrollRef}
+              onMouseEnter={() => setIsRentalHovered(true)}
+              onMouseLeave={() => setIsRentalHovered(false)}
+              onTouchStart={() => setIsRentalHovered(true)}
+              onTouchEnd={() => {
+                setTimeout(() => setIsRentalHovered(false), 1500);
+              }}
+            >
+              {infiniteRentalProducts.map((product, idx) => (
+                <div key={`${product.id}-slide-${idx}`} className="rental-product-card">
+                  <Link href={`/product/${getProductSlug(product)}/`} className="rental-card-link">
                     {/* Product Image Wrapper - No badge per requirements */}
                     <div className="rental-card-img-wrap">
                       <Image
@@ -819,6 +867,8 @@ export default function Hero() {
             <button
               type="button"
               onClick={() => scrollRental("right")}
+              onMouseEnter={() => setIsRentalHovered(true)}
+              onMouseLeave={() => setIsRentalHovered(false)}
               className="rental-floating-arrow rental-floating-next"
               aria-label="Next products"
             >
@@ -838,7 +888,7 @@ export default function Hero() {
             <div className="promo-header-left">
               <div className="promo-eyebrow-pill">
                 <Sparkles size={13} />
-                <span>Popular Solutions â€¢ Buy or Rent</span>
+                <span>Popular Solutions • Buy or Rent</span>
               </div>
               <h3 className="promo-main-heading">
                 Explore Essential Healthcare Equipment
@@ -897,7 +947,7 @@ export default function Hero() {
               Explore Our Most Trusted Healthcare Categories
             </h2>
             <p className="trusted-categories-subtitle">
-              From mobility aids to home care essentials, find the right products to care for your loved ones â€” all in one trusted place.
+              From mobility aids to home care essentials, find the right products to care for your loved ones &mdash; all in one trusted place.
             </p>
           </div>
 
@@ -1007,7 +1057,7 @@ export default function Hero() {
 
               <p className="comfort-description">
                 Whether you&apos;re looking for temporary support or long-term solutions, choose to rent or purchase with complete confidence.
-                Our hospital-grade equipment ensures your home becomes a true space for healing â€” safe, supportive, and serene.
+                Our hospital-grade equipment ensures your home becomes a true space for healing &mdash; safe, supportive, and serene.
               </p>
 
               {/* Action Buttons */}

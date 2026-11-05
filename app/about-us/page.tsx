@@ -6,7 +6,6 @@ import {
   Stethoscope,
   ShieldCheck,
   CheckCircle2,
-  PhoneCall,
   MapPin,
   HeartPulse,
   ArrowRight,
@@ -337,41 +336,7 @@ export default function AboutPage() {
           </div>
         </div>
       </div>
-      </section >
-
-    {/* ── 6. DUAL HEALTHCARE GATEWAY (UNIQUE INTERACTIVE LAUNCHPAD UI) ── */ }
-    < section className = "unique-cta-gateway-section" >
-      {/* Subtle architectural ambient glows */ }
-      < div className = "gateway-ambient-glow glow-left" />
-        <div className="gateway-ambient-glow glow-right" />
-
-        <div className="about-container">
-          
-
-          {/* Unifying Central Hotline Strip */}
-          <div className="gateway-hotline-bar">
-            <div className="hotline-left">
-              <div className="hotline-icon-disc">
-                <PhoneCall size={18} />
-              </div>
-              <div>
-                <h4 className="hotline-title">Need Immediate Assistance or Emergency Equipment Dispatch?</h4>
-                <p className="hotline-subtitle">Direct Pune Coordination Helpline • Available 7 Days a Week</p>
-              </div>
-            </div>
-
-            <div className="hotline-actions">
-              <a href="tel:+918380021469" className="hotline-call-btn">
-                <PhoneCall size={15} />
-                <span>+91 83800 21469</span>
-              </a>
-              <a href="tel:02024420606" className="hotline-landline-btn">
-                <span>020 24420606</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section >
-    </div >
+      </section>
+    </div>
   );
 }

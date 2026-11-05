@@ -86,7 +86,7 @@ export const rentalsProducts: Product[] = [
     "tags": [
       "RENTALS"
     ],
-    "image": "/assests/products/rental-roducts/C – PAP MACHINE.jpg",
+    "image": "/assests/products/rental-roducts/C-PAP-MACHINE.jpg",
     "shortDesc": "Hospital-grade c – pap machine with high durability and safety certification. Available for Pune & PCMC delivery.",
     "spec": "Hospital & Home Care Certified • Genuine NL Healthcare Quality",
     "isRental": true,
@@ -223,6 +223,23 @@ export const rentalsProducts: Product[] = [
     ],
     "image": "/assests/products/rental-roducts/ELECTRIC-BED-3-FUNCTION-s-300x300.jpg",
     "shortDesc": "Hospital-grade electric bed 3 function  with high durability and safety certification. Available for Pune & PCMC delivery.",
+    "spec": "Hospital & Home Care Certified • Genuine NL Healthcare Quality",
+    "isRental": true,
+    "isSale": true,
+    "inStock": true
+  },
+  {
+    "id": "rentals-44-electric-bed-5-function-300x300-jpg",
+    "name": "ELECTRIC BED 5 FUNCTION",
+    "category": "rentals",
+    "categoryLabel": "RENTALS",
+    "tags": [
+      "RENTALS",
+      "HOSPITAL BEDS",
+      "ELECTRIC BEDS"
+    ],
+    "image": "/assests/products/rental-roducts/ELECTRIC-BED-5-FUNCTION--300x300.jpg",
+    "shortDesc": "Hospital-grade motorized 5-function electric ICU hospital bed with remote control and high safety certification. Available for rent in Pune & PCMC.",
     "spec": "Hospital & Home Care Certified • Genuine NL Healthcare Quality",
     "isRental": true,
     "isSale": true,
