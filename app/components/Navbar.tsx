@@ -208,9 +208,9 @@ export default function Navbar() {
               <MapPin size={13} className="topbar-info-icon" />
               <span>Survey No. 30, Laxmi Narayan Apartment, Velenkar Colony, Behind Laxmi Narayan Theatre, Swargate</span>
             </span>
+          </div>
 
-            <span className="topbar-divider" />
-
+          <div className="topbar-right">
             <a href="tel:8380021916" className="topbar-info-item topbar-phone-link">
               <PhoneCall size={13} className="topbar-info-icon" />
               <span>
@@ -224,51 +224,6 @@ export default function Navbar() {
               <Mail size={13} className="topbar-info-icon" />
               <span>satararoad.nl@gmail.com</span>
             </a>
-          </div>
-
-          <div className="topbar-right">
-            <div className="topbar-socials">
-              <a
-                href="https://wa.me/918380021916?text=Hello%20NL%20Healthcare,%20I%20would%20like%20to%20enquire%20about%20medical%20equipment"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="topbar-social-btn wp"
-                title="WhatsApp"
-                aria-label="WhatsApp"
-              >
-                <FaWhatsapp size={13} />
-              </a>
-              <a
-                href="https://facebook.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="topbar-social-btn fb"
-                title="Facebook"
-                aria-label="Facebook"
-              >
-                <FaFacebookF size={12} />
-              </a>
-              <a
-                href="https://twitter.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="topbar-social-btn tw"
-                title="Twitter / X"
-                aria-label="Twitter / X"
-              >
-                <FaXTwitter size={12} />
-              </a>
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="topbar-social-btn ig"
-                title="Instagram"
-                aria-label="Instagram"
-              >
-                <FaInstagram size={12} />
-              </a>
-            </div>
           </div>
         </div>
       </div>

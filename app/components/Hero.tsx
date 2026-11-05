@@ -611,7 +611,7 @@ export default function Hero() {
       <section className="hero-section">
         {/* {/* â”€â”€ TOP PANORAMIC BANNER ( * */}
 
-        <div className="top-banner-container">
+        {/* <div className="top-banner-container">
           <div className="top-banner-card">
             <Image
               src="/assests/website-image/nl_healthcare_cover-img.jpg"
@@ -623,7 +623,7 @@ export default function Hero() {
               sizes="(max-width: 1200px) 100vw, 1150px"
             />
           </div>
-        </div>
+        </div> */}
         {/* â”€â”€ TWO-COLUMN HERO GRID (Sidebar Left | Slider Right) â”€â”€ */}
         <div className="hero-main-container">
           <div className="hero-split-grid">

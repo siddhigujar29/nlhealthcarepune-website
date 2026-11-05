@@ -54,62 +54,7 @@ export default function Footer() {
                 we’ve got the latest equipment to support every step of your health journey.
               </p>
 
-              {/* Social Icons */}
-              <div className="footer-social-wrapper">
-                <span className="footer-social-label">FOLLOW US:</span>
-                <div className="footer-social-links">
-                  <a
-                    href="https://wa.me/918380021916"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="footer-social-circle wa"
-                    title="WhatsApp"
-                    aria-label="WhatsApp"
-                  >
-                    <FaWhatsapp size={15} />
-                  </a>
-                  <a
-                    href="https://facebook.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="footer-social-circle fb"
-                    title="Facebook"
-                    aria-label="Facebook"
-                  >
-                    <FaFacebookF size={14} />
-                  </a>
-                  <a
-                    href="https://twitter.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="footer-social-circle tw"
-                    title="Twitter / X"
-                    aria-label="Twitter / X"
-                  >
-                    <FaXTwitter size={14} />
-                  </a>
-                  <a
-                    href="https://instagram.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="footer-social-circle ig"
-                    title="Instagram"
-                    aria-label="Instagram"
-                  >
-                    <FaInstagram size={14} />
-                  </a>
-                  <a
-                    href="https://youtube.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="footer-social-circle yt"
-                    title="YouTube"
-                    aria-label="YouTube"
-                  >
-                    <FaYoutube size={14} />
-                  </a>
-                </div>
-              </div>
+              
             </div>
 
             {/* Navigation Columns (Quick Links & Medical Categories) */}
