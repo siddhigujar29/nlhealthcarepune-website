@@ -5,6 +5,7 @@ import {
   getProductBySlug,
   getAllProductSlugs,
 } from "@/app/store/productDetailsData";
+import { getProductSeoMetadata } from "@/app/seo/seoKeywords";
 import ProductDetailClient from "./ProductDetailClient";
 
 interface PageProps {
@@ -28,21 +29,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  const title = `${product.title} - NL Healthcare Pune`;
-  const desc =
-    product.features && product.features.length > 0
-      ? product.features.join(" ")
-      : `Buy or rent ${product.title} in Pune & PCMC. Certified hospital-grade quality with doorstep delivery.`;
-
-  return {
-    title,
-    description: desc,
-    openGraph: {
-      title,
-      description: desc,
-      images: [product.image],
-    },
-  };
+  return getProductSeoMetadata(product);
 }
 
 export default async function ProductPage({ params }: PageProps) {
@@ -53,6 +40,47 @@ export default async function ProductPage({ params }: PageProps) {
     notFound();
   }
 
-  return <ProductDetailClient product={product} />;
+  const productJsonLd = {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "name": product.title,
+    "image": product.image.startsWith("http")
+      ? product.image
+      : `https://nlhealthcarepune.com${product.image.startsWith("/") ? "" : "/"}${product.image}`,
+    "description":
+      product.features && product.features.length > 0
+        ? product.features.join(". ")
+        : `Buy or rent ${product.title} in Pune & PCMC. Certified hospital-grade quality with same-day doorstep delivery by NL Healthcare Pune.`,
+    "brand": {
+      "@type": "Brand",
+      "name": "NL Healthcare Pune",
+    },
+    "offers": {
+      "@type": "Offer",
+      "url": `https://nlhealthcarepune.com/product/${product.slug}/`,
+      "priceCurrency": "INR",
+      "price": product.displayPrice
+        ? product.displayPrice.replace(/[^0-9]/g, "") || "999"
+        : "999",
+      "availability": "https://schema.org/InStock",
+      "itemCondition": "https://schema.org/NewCondition",
+      "seller": {
+        "@type": "Organization",
+        "name": "NL Healthcare Pune",
+      },
+    },
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(productJsonLd),
+        }}
+      />
+      <ProductDetailClient product={product} />
+    </>
+  );
 }
 

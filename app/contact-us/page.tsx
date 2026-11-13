@@ -18,12 +18,9 @@ import {
 } from "lucide-react";
 import ContactForm from "./ContactForm";
 import "../css/contact.css";
+import { getSeoMetadata } from "@/app/seo/seoKeywords";
 
-export const metadata: Metadata = {
-  title: "Contact Us | NL Healthcare Pune - Branches & Support Locations",
-  description:
-    "Get in touch with NL Healthcare Pune. Visit our 4 branch locations across Pune: Swargate (Regd Office), Aundh, Satara Road, and Ruby Hall Main. Call +91 83800 21469.",
-};
+export const metadata: Metadata = getSeoMetadata("contactUs");
 
 interface BranchDetail {
   num: string;

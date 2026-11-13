@@ -2,11 +2,9 @@ import React from "react";
 import type { Metadata } from "next";
 import CategoryPageClient from "@/app/product-category/CategoryPageClient";
 import type { CategoryProduct } from "@/app/store/categoryData";
+import { getSeoMetadata } from "@/app/seo/seoKeywords";
 
-export const metadata: Metadata = {
-  title: "Product categories: SALES - NL Healthcare Pune",
-  description: "Brand new certified medical equipment, hospital beds, and patient recovery supplies for purchase in Pune.",
-};
+export const metadata: Metadata = getSeoMetadata("sales");
 
 // ══════════════════════════════════════════════════════════════════════════
 // SALES PRODUCTS & IMAGES (Folder: public/assests/products/sale-products/)

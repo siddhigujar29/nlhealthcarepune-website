@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -155,15 +155,17 @@ export default function StoreCatalog({ initialCategory, initialTag }: StoreCatal
     const tag = searchParams.get("tag") || initialTag;
     const q = searchParams.get("q");
 
-    if (cat) {
+    if (q) {
+      setSearchQuery(q);
+      setSelectedCategory("all");
+      setSelectedTag(null);
+      setCurrentPage(1);
+    } else if (cat) {
       setSelectedCategory(cat);
       setSelectedTag(null);
     } else if (tag) {
       setSelectedTag(tag);
       setSelectedCategory("all");
-    }
-    if (q) {
-      setSearchQuery(q);
     }
   }, [searchParams, initialCategory, initialTag]);
 
@@ -183,6 +185,25 @@ export default function StoreCatalog({ initialCategory, initialTag }: StoreCatal
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState<boolean>(false);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [showEnquiryBar, setShowEnquiryBar] = useState<boolean>(true);
+  const enquiryBarTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Auto-hide floating enquiry bar after 5 seconds on page load/visit or refresh
+  useEffect(() => {
+    setShowEnquiryBar(true);
+    if (enquiryBarTimerRef.current) {
+      clearTimeout(enquiryBarTimerRef.current);
+    }
+    enquiryBarTimerRef.current = setTimeout(() => {
+      setShowEnquiryBar(false);
+    }, 5000);
+
+    return () => {
+      if (enquiryBarTimerRef.current) {
+        clearTimeout(enquiryBarTimerRef.current);
+      }
+    };
+  }, []);
 
   // Sync Enquiry Basket from localStorage
   useEffect(() => {
@@ -222,6 +243,14 @@ export default function StoreCatalog({ initialCategory, initialTag }: StoreCatal
       const prod = allProducts.find((p) => p.id === productId);
       if (!exists && prod) {
         showToast(`Added "${prod.name}" to Enquiry List`);
+        // Show enquiry bar again for 5 seconds when item is added
+        setShowEnquiryBar(true);
+        if (enquiryBarTimerRef.current) {
+          clearTimeout(enquiryBarTimerRef.current);
+        }
+        enquiryBarTimerRef.current = setTimeout(() => {
+          setShowEnquiryBar(false);
+        }, 5000);
       } else if (exists && prod) {
         showToast(`Removed "${prod.name}" from Enquiry List`);
       }
@@ -922,7 +951,7 @@ export default function StoreCatalog({ initialCategory, initialTag }: StoreCatal
       </div>
 
       {/* ── FLOATING ENQUIRY BAR (When 1+ items added) ── */}
-      {enquiryList.length > 0 && (
+      {enquiryList.length > 0 && showEnquiryBar && (
         <aside className="floating-enquiry-bar" aria-label="Enquiry summary bar">
           <div className="enquiry-bar-container">
             <div className="enquiry-bar-left">

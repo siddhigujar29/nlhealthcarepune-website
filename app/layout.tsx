@@ -4,6 +4,11 @@ import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import FloatingEnquiryWidget from "./components/FloatingEnquiryWidget";
+import {
+  ALL_COMBINED_SEO_KEYWORDS,
+  LOCAL_BUSINESS_JSON_LD,
+  getSeoMetadata,
+} from "@/app/seo/seoKeywords";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -18,21 +23,9 @@ const inter = Inter({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "NL Healthcare Pune – Hospital Equipment, Accessories & More",
-  description:
-    "NL Healthcare Pune is your trusted source for hospital-grade medical equipment, mobility aids, patient care products, and healthcare accessories. Buy or rent today.",
-  keywords:
-    "medical equipment pune, hospital beds pune, wheelchairs pune, BP monitors, nebulizers, patient care, healthcare pune",
-  openGraph: {
-    title: "NL Healthcare Pune – Hospital Equipment, Accessories & More",
-    description:
-      "Buy or rent premium medical equipment and healthcare accessories in Pune. Trusted by 10,000+ families.",
-    siteName: "NL Healthcare Pune",
-    locale: "en_IN",
-    type: "website",
-  },
-};
+export const metadata: Metadata = getSeoMetadata("home", {
+  keywords: ALL_COMBINED_SEO_KEYWORDS.join(", "),
+});
 
 export default function RootLayout({
   children,
@@ -41,6 +34,15 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${jakarta.variable} ${inter.variable}`}>
+      <head>
+        {/* Google Schema.org Structured Data for LocalBusiness & MedicalBusiness */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(LOCAL_BUSINESS_JSON_LD),
+          }}
+        />
+      </head>
       <body>
         <Navbar />
         <main>{children}</main>

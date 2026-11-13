@@ -643,7 +643,171 @@
   background: #ffffff;
   border-color: var(--nav-purple);
   box-shadow: 0 0 0 3px rgba(76, 33, 141, 0.14);
-  width: 290px;
+  width: 350px;
+}
+
+.search-clear-inline-btn {
+  background: transparent;
+  border: none;
+  color: #9f96b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  cursor: pointer;
+  margin-right: 4px;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.search-clear-inline-btn:hover {
+  background: #ede9f6;
+  color: #1f0b3e;
+}
+
+/* ── Live Search Autocomplete Dropdown ── */
+.navbar-search-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 16px 40px -6px rgba(31, 11, 62, 0.22), 0 0 0 1px rgba(76, 33, 141, 0.1);
+  overflow: hidden;
+  z-index: 99999;
+  animation: navDropdownFade 0.18s ease-out;
+}
+
+@keyframes navDropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.navbar-search-dropdown-header {
+  padding: 8px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #736c85;
+  background: #faf8fd;
+  border-bottom: 1px solid #f1eff7;
+}
+
+.navbar-search-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  text-decoration: none;
+  transition: background 0.15s ease;
+  border-bottom: 1px solid #f5f3fa;
+}
+
+.navbar-search-dropdown-item:last-of-type {
+  border-bottom: none;
+}
+
+.navbar-search-dropdown-item:hover {
+  background: #f5f2fb;
+}
+
+.navbar-search-item-thumb {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  object-fit: contain;
+  background: #ffffff;
+  border: 1px solid #e9e5f2;
+  flex-shrink: 0;
+  padding: 2px;
+}
+
+.navbar-search-item-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+}
+
+.navbar-search-item-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1f0b3e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+
+.navbar-search-item-cat {
+  font-size: 10.5px;
+  color: #7b45cc;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.navbar-search-item-arrow {
+  color: #9f96b8;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.navbar-search-dropdown-item:hover .navbar-search-item-arrow {
+  color: #ea580c;
+  transform: translateX(2px);
+}
+
+.navbar-search-all-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 10px 14px;
+  background: #1f0b3e;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.navbar-search-all-btn:hover {
+  background: #ea580c;
+}
+
+.navbar-search-no-results {
+  padding: 14px;
+  text-align: center;
+  font-size: 12.5px;
+  color: #64748b;
+}
+
+/* Mobile search submit button */
+.mobile-search-submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #ea580c;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
 .search-inline-icon {

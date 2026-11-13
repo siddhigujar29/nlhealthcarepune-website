@@ -13,12 +13,9 @@ import {
 } from "lucide-react";
 import CoreSolutionsAccordion from "../components/FaqAboutUs";
 import "../css/about.css";
+import { getSeoMetadata } from "@/app/seo/seoKeywords";
 
-export const metadata: Metadata = {
-  title: "About Us | NL Healthcare Pune - Healthcare Solutions & Infrastructure",
-  description:
-    "Founded in 2012, NL Healthcare is a pioneering joint venture between the Nyati Group and the Lahoti Group, delivering advanced healthcare infrastructure, medical equipment, and turnkey hospital solutions in Pune and across India.",
-};
+export const metadata: Metadata = getSeoMetadata("aboutUs");
 
 const keyCollaborations = [
   {

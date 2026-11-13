@@ -1,8 +1,9 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useEffect } from "react";
-import { usePathname } from "next/navigation";
+import { useState, useEffect, useRef, useMemo } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { allProducts } from "@/app/store/productsData";
 import {
   MapPin,
   PhoneCall,
@@ -135,10 +136,52 @@ const navLinks: NavItem[] = [
 
 export default function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const searchBoxRef = useRef<HTMLFormElement>(null);
+
+  // Live matching products for autocomplete search dropdown
+  const matchingProducts = useMemo(() => {
+    const q = searchQuery.toLowerCase().trim();
+    if (!q || q.length < 2) return [];
+    return allProducts
+      .filter(
+        (p) =>
+          p.name.toLowerCase().includes(q) ||
+          p.categoryLabel.toLowerCase().includes(q) ||
+          (p.shortDesc && p.shortDesc.toLowerCase().includes(q)) ||
+          p.tags.some((t) => t.toLowerCase().includes(q))
+      )
+      .slice(0, 5);
+  }, [searchQuery]);
+
+  // Handle Search Submission (Navigates to /store/?q=...)
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const query = searchQuery.trim();
+    if (!query) return;
+    setIsSearchFocused(false);
+    setMobileMenuOpen(false);
+    router.push(`/store/?q=${encodeURIComponent(query)}`);
+  };
+
+  // Close search dropdown on click outside
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        searchBoxRef.current &&
+        !searchBoxRef.current.contains(e.target as Node)
+      ) {
+        setIsSearchFocused(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   const isLinkActive = (href: string) => {
     if (!pathname || href === "#") return false;
@@ -330,12 +373,11 @@ export default function Navbar() {
 
           {/* Right Action Area: Search + Wishlist + Cart + Enquiry CTA */}
           <div className="navbar-actions-group">
-            {/* Search Input */}
+            {/* Search Input with Live Autocomplete & Submit Handler */}
             <form
+              ref={searchBoxRef}
               className="navbar-search-box"
-              onSubmit={(e) => {
-                e.preventDefault();
-              }}
+              onSubmit={handleSearchSubmit}
             >
               <Search size={16} className="search-inline-icon" />
               <input
@@ -343,16 +385,90 @@ export default function Navbar() {
                 placeholder="Search equipment, beds, monitors..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
+                onFocus={() => setIsSearchFocused(true)}
                 className="search-inline-input"
                 aria-label="Search medical products"
               />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  className="search-clear-inline-btn"
+                  title="Clear search"
+                  aria-label="Clear search"
+                >
+                  <X size={13} />
+                </button>
+              )}
               <button
                 type="submit"
                 className="search-inline-btn"
+                title="Search"
                 aria-label="Submit search"
               >
                 <Search size={15} />
               </button>
+
+              {/* Live Search Autocomplete Dropdown */}
+              {isSearchFocused && searchQuery.trim().length >= 2 && (
+                <div className="navbar-search-dropdown">
+                  {matchingProducts.length > 0 ? (
+                    <>
+                      <div className="navbar-search-dropdown-header">
+                        <span>Matching Products ({matchingProducts.length})</span>
+                      </div>
+                      {matchingProducts.map((p) => (
+                        <Link
+                          key={p.id}
+                          href={`/product/${p.slug || p.id}/`}
+                          onClick={() => {
+                            setIsSearchFocused(false);
+                            setSearchQuery("");
+                          }}
+                          className="navbar-search-dropdown-item"
+                        >
+                          <Image
+                            src={p.image.startsWith("http") ? p.image : encodeURI(p.image)}
+                            alt={p.name}
+                            width={36}
+                            height={36}
+                            className="navbar-search-item-thumb"
+                          />
+                          <div className="navbar-search-item-info">
+                            <span className="navbar-search-item-title">
+                              {p.name}
+                            </span>
+                            <span className="navbar-search-item-cat">
+                              {p.categoryLabel}
+                            </span>
+                          </div>
+                          <ArrowRight size={13} className="navbar-search-item-arrow" />
+                        </Link>
+                      ))}
+
+                      <button
+                        type="button"
+                        onClick={handleSearchSubmit}
+                        className="navbar-search-all-btn"
+                      >
+                        <span>View all results for &ldquo;{searchQuery}&rdquo; in Store</span>
+                        <ArrowRight size={13} />
+                      </button>
+                    </>
+                  ) : (
+                    <div className="navbar-search-no-results">
+                      <p>No products matching &ldquo;{searchQuery}&rdquo;</p>
+                      <button
+                        type="button"
+                        onClick={handleSearchSubmit}
+                        className="navbar-search-all-btn"
+                      >
+                        Search across all catalog
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
             </form>
 
             
@@ -404,14 +520,23 @@ export default function Navbar() {
             </div>
 
             {/* Mobile Search */}
-            <div className="mobile-search-wrapper">
+            <form onSubmit={handleSearchSubmit} className="mobile-search-wrapper">
               <Search size={16} className="mobile-search-icon" />
               <input
                 type="text"
                 placeholder="Search products, equipment..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
                 className="mobile-search-input"
               />
-            </div>
+              <button
+                type="submit"
+                className="mobile-search-submit-btn"
+                aria-label="Search"
+              >
+                <Search size={15} />
+              </button>
+            </form>
 
             {/* Mobile Links */}
             <ul className="mobile-nav-list">
