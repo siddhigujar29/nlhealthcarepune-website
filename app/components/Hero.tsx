@@ -476,7 +476,7 @@ const onSaleShowcase = [
     id: "os-4",
     name: "WHEEL CHAIR SLEEPING ALLUMINIUM",
     category: "Reclining Wheelchair",
-    image: "/assests/products/sale-products/WHEEL-CHAIR-SLEEPING-ALLUMINIUM-1-300x300.jpg",
+    image: "/assests/products/wheel-chairs-c/wheel-chairs/WHEEL-CHAIR-SLEEPING-ALLUMINIUM-1-300x300.jpg",
     href: "/product/wheel-chair-sleeping-alluminium/",
   },
   {
