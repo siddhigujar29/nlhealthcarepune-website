@@ -88,8 +88,8 @@ $productCount = count($products);
 if ($productCount > 0) {
     $productsHtml .= '<table style="width: 100%; border-collapse: collapse; margin-top: 14px; font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Arial, sans-serif;">';
     $productsHtml .= '<thead><tr style="background-color: #1f0b3e; color: #ffffff; text-align: left;">';
-    $productsHtml .= '<th style="padding: 10px 12px; font-size: 13px; text-transform: uppercase;">Product</th>';
-    $productsHtml .= '<th style="padding: 10px 12px; font-size: 13px; text-transform: uppercase;">Availability &amp; Price</th>';
+    $productsHtml .= '<th style="padding: 10px 14px; font-size: 13px; text-transform: uppercase;">Product Details</th>';
+    $productsHtml .= '<th style="padding: 10px 14px; font-size: 13px; text-transform: uppercase; text-align: right;">Availability / Price</th>';
     $productsHtml .= '</tr></thead><tbody>';
 
     $i = 0;
@@ -97,23 +97,21 @@ if ($productCount > 0) {
         $pTitle = isset($prod['title']) ? htmlspecialchars($prod['title'], ENT_QUOTES, 'UTF-8') : (isset($prod['name']) ? htmlspecialchars($prod['name'], ENT_QUOTES, 'UTF-8') : 'Equipment Item');
         $pPrice = isset($prod['price']) && !empty($prod['price']) ? htmlspecialchars($prod['price'], ENT_QUOTES, 'UTF-8') : (isset($prod['displayPrice']) && !empty($prod['displayPrice']) ? htmlspecialchars($prod['displayPrice'], ENT_QUOTES, 'UTF-8') : 'Contact for Quote');
         $pCat   = isset($prod['category']) ? htmlspecialchars($prod['category'], ENT_QUOTES, 'UTF-8') : (isset($prod['categoryLabel']) ? htmlspecialchars($prod['categoryLabel'], ENT_QUOTES, 'UTF-8') : 'Medical Equipment');
-        $pImg   = isset($prod['image']) ? $prod['image'] : '';
-
-        if (!empty($pImg) && strpos($pImg, 'http') !== 0) {
-            $pImg = 'https://nlhealthcarepune.com' . (strpos($pImg, '/') === 0 ? '' : '/') . $pImg;
-        }
+        $pNote  = isset($prod['note']) && !empty(trim($prod['note'])) ? htmlspecialchars(trim($prod['note']), ENT_QUOTES, 'UTF-8') : '';
 
         $rowBg = ($i % 2 === 0) ? '#ffffff' : '#f8fafc';
         $productsHtml .= '<tr style="background-color: ' . $rowBg . '; border-bottom: 1px solid #e2e8f0;">';
-        $productsHtml .= '<td style="padding: 10px 12px; vertical-align: middle;">';
-        $productsHtml .= '<div style="display: flex; align-items: center; gap: 10px;">';
-        if (!empty($pImg)) {
-            $productsHtml .= '<img src="' . htmlspecialchars($pImg, ENT_QUOTES, 'UTF-8') . '" alt="' . $pTitle . '" style="width: 44px; height: 44px; object-fit: contain; border-radius: 6px; border: 1px solid #e2e8f0; background: #ffffff; padding: 2px;" />';
+        $productsHtml .= '<td style="padding: 12px 14px; vertical-align: top;">';
+        $productsHtml .= '<strong style="color: #1f0b3e; font-size: 14px;">' . $pTitle . '</strong>';
+        if (!empty($pCat)) {
+            $productsHtml .= '<br><span style="color: #64748b; font-size: 12px;">Category: ' . $pCat . '</span>';
         }
-        $productsHtml .= '<div><strong style="color: #1f0b3e; font-size: 13.5px;">' . $pTitle . '</strong><br><span style="color: #64748b; font-size: 11px;">' . $pCat . '</span></div>';
-        $productsHtml .= '</div></td>';
-        $productsHtml .= '<td style="padding: 10px 12px; vertical-align: middle;">';
-        $productsHtml .= '<strong style="color: #ea580c; font-size: 13px;">' . $pPrice . '</strong>';
+        if (!empty($pNote)) {
+            $productsHtml .= '<br><span style="color: #ea580c; font-size: 12px; font-weight: 600;">Note: ' . $pNote . '</span>';
+        }
+        $productsHtml .= '</td>';
+        $productsHtml .= '<td style="padding: 12px 14px; vertical-align: top; text-align: right;">';
+        $productsHtml .= '<strong style="color: #ea580c; font-size: 13.5px;">' . $pPrice . '</strong>';
         $productsHtml .= '</td>';
         $productsHtml .= '</tr>';
         $i++;
@@ -166,8 +164,8 @@ $htmlBody = <<<HTML
               <table width="100%" cellspacing="0" cellpadding="0">
                 <tr>
                   <td>
-                    <div style="background: #ffffff; padding: 5px 10px; border-radius: 6px; display: inline-block; margin-bottom: 8px;">
-                      <img src="https://nlhealthcarepune.com/wp-content/uploads/2025/08/logo_n.png" alt="NL Healthcare" style="height: 34px; width: auto; display: block; border: 0;" />
+                    <div style="background: #ffffff; padding: 6px 12px; border-radius: 8px; display: inline-block; margin-bottom: 8px;">
+                      <img src="https://nlhealthcarepune.com/assests/logo.png" alt="NL Healthcare" style="height: 38px; width: auto; display: block; border: 0;" />
                     </div>
                     <h1 style="color: #ffffff; margin: 0; font-size: 19px; font-weight: 700; letter-spacing: 0.5px;">
                       NL HEALTHCARE PUNE
@@ -186,14 +184,7 @@ $htmlBody = <<<HTML
             </td>
           </tr>
 
-          <!-- NOTICE BANNER -->
-          <tr>
-            <td style="background-color: #fff7ed; border-bottom: 2px solid #ffedd5; padding: 12px 28px;">
-              <p style="margin: 0; color: #9a3412; font-size: 13px; font-weight: 600;">
-                🔔 You received a new customer lead from idealocean.tech/nlhealthcarepune. Please respond promptly.
-              </p>
-            </td>
-          </tr>
+          
 
           <!-- CONTENT BODY -->
           <tr>
@@ -277,12 +268,17 @@ $recipients = [
     'gujarsiddhi2003@gmail.com'
 ];
 
-// If customer typed an email other than above (e.g. gujarsiddhi21@gmail.com), also send them a copy!
-if (!empty($safeEmail) && !in_array($safeEmail, $recipients)) {
-    $recipients[] = $safeEmail;
+// If customer typed a valid email, also send them a confirmation copy
+if (!empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    if (!in_array($email, $recipients)) {
+        $recipients[] = $email;
+    }
 }
 
-$emailSubj = 'NL Healthcare Enquiry: ' . $safeName . ' (' . $safePhone . ')';
+// Subject: if custom subject provided, include it clearly
+$emailSubj = !empty($safeSubject) && $safeSubject !== 'New Equipment Enquiry from Website'
+    ? 'NL Healthcare: ' . $safeSubject . ' - ' . $safeName . ' (' . $safePhone . ')'
+    : 'NL Healthcare Enquiry: ' . $safeName . ' (' . $safePhone . ')';
 
 // Detect domain dynamically from host (nlhealthcarepune.com)
 $hostDomain = !empty($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : (!empty($_SERVER['SERVER_NAME']) ? $_SERVER['SERVER_NAME'] : 'nlhealthcarepune.com');
@@ -292,26 +288,33 @@ if ($hostDomain === 'localhost' || $hostDomain === '127.0.0.1' || empty($hostDom
 }
 
 $fromEmail = 'info@' . $hostDomain;
-$messageId = '<' . time() . '.' . md5(uniqid(rand(), true)) . '@' . $hostDomain . '>';
 
-$headers = [];
-$headers[] = 'MIME-Version: 1.0';
-$headers[] = 'Content-Type: text/html; charset=UTF-8';
-$headers[] = 'From: NL Healthcare Pune <' . $fromEmail . '>';
-$headers[] = 'Reply-To: ' . $safeName . ' <' . $safeEmail . '>';
-$headers[] = 'Return-Path: <' . $fromEmail . '>';
-$headers[] = 'Message-ID: ' . $messageId;
-$headers[] = 'X-Mailer: PHP/' . phpversion();
-
-$headersStr = implode("\r\n", $headers);
+$baseHeaders = [];
+$baseHeaders[] = 'MIME-Version: 1.0';
+$baseHeaders[] = 'Content-Type: text/html; charset=UTF-8';
+$baseHeaders[] = 'From: NL Healthcare Pune <' . $fromEmail . '>';
+if (!empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $baseHeaders[] = 'Reply-To: ' . $safeName . ' <' . $email . '>';
+} else {
+    $baseHeaders[] = 'Reply-To: satararoad.nl@gmail.com';
+}
+$baseHeaders[] = 'Return-Path: <' . $fromEmail . '>';
+$baseHeaders[] = 'X-Mailer: PHP/' . phpversion();
 
 // ── 8. SEND EMAIL TO ALL TARGET RECIPIENTS ──
 $sentResults = [];
 $mailSent = false;
 
 foreach ($recipients as $to) {
+    if (empty($to) || !filter_var($to, FILTER_VALIDATE_EMAIL)) {
+        continue;
+    }
     try {
-        // Sendmail envelope flag format without space: -fnoreply@domain.com
+        // Unique Message-ID per recipient so Gmail never flags as duplicate replay
+        $headers = $baseHeaders;
+        $headers[] = 'Message-ID: <' . time() . '.' . md5(uniqid($to, true)) . '@' . $hostDomain . '>';
+        $headersStr = implode("\r\n", $headers);
+
         $status = @mail($to, $emailSubj, $htmlBody, $headersStr, '-f' . $fromEmail);
         $sentResults[$to] = $status;
         if ($status) {

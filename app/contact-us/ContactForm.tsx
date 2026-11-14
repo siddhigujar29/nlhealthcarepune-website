@@ -81,14 +81,16 @@ export default function ContactForm() {
     try {
       let endpoint = "/send-enquiry.php";
       if (typeof window !== "undefined") {
-        if (window.location.hostname.includes("nlhealthcarepune.com")) {
-          endpoint = "https://nlhealthcarepune.com/send-enquiry.php";
-        } else if (window.location.hostname.includes("idealocean.tech")) {
-          endpoint = "https://idealocean.tech/nlhealthcarepune/send-enquiry.php";
-        } else if (window.location.pathname.startsWith("/nlhealthcarepune")) {
+        if (window.location.pathname.startsWith("/nlhealthcarepune")) {
           endpoint = "/nlhealthcarepune/send-enquiry.php";
-        } else {
+        } else if (
+          window.location.hostname.includes("nlhealthcarepune.com") ||
+          window.location.hostname.includes("idealocean.tech")
+        ) {
+          // Relative path guarantees 100% same-origin, zero CORS and zero SSL mismatch
           endpoint = "/send-enquiry.php";
+        } else {
+          endpoint = "https://nlhealthcarepune.com/send-enquiry.php";
         }
       }
 
@@ -106,7 +108,7 @@ export default function ContactForm() {
         // Fallback for local Next.js dev server: send to live Hostinger mailer
         try {
           response = await fetch(
-            "https://idealocean.tech/nlhealthcarepune/send-enquiry.php",
+            "https://nlhealthcarepune.com/send-enquiry.php",
             {
               method: "POST",
               headers: {
@@ -117,7 +119,21 @@ export default function ContactForm() {
             }
           );
         } catch {
-          // ignore
+          try {
+            response = await fetch(
+              "https://idealocean.tech/nlhealthcarepune/send-enquiry.php",
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Accept: "application/json",
+                },
+                body: JSON.stringify(payload),
+              }
+            );
+          } catch {
+            // ignore
+          }
         }
       }
 

@@ -259,12 +259,14 @@ export default function FloatingEnquiryWidget() {
       phone: customerDetails.phone,
       subject: formData.subject.trim() || "NL Healthcare Equipment Enquiry",
       message: formData.message.trim(),
+      source: "Enquiry Cart Drawer",
+      area: "",
       products: enquiryItems.map((item) => ({
         slug: item.slug,
         title: item.title,
         price: item.price,
         category: item.category,
-        image: item.image,
+        note: itemNotes[item.slug] || "",
       })),
     };
 
@@ -291,14 +293,17 @@ export default function FloatingEnquiryWidget() {
       // Endpoint resolver: supports root domain nlhealthcarepune.com, idealocean.tech, and localhost
       let endpoint = "/send-enquiry.php";
       if (typeof window !== "undefined") {
-        if (window.location.hostname.includes("nlhealthcarepune.com")) {
-          endpoint = "https://nlhealthcarepune.com/send-enquiry.php";
-        } else if (window.location.hostname.includes("idealocean.tech")) {
-          endpoint = "https://idealocean.tech/nlhealthcarepune/send-enquiry.php";
-        } else if (window.location.pathname.startsWith("/nlhealthcarepune")) {
+        if (window.location.pathname.startsWith("/nlhealthcarepune")) {
           endpoint = "/nlhealthcarepune/send-enquiry.php";
-        } else {
+        } else if (
+          window.location.hostname.includes("nlhealthcarepune.com") ||
+          window.location.hostname.includes("idealocean.tech")
+        ) {
+          // Relative path on live site guarantees 100% same-origin, zero CORS and zero SSL mismatch
           endpoint = "/send-enquiry.php";
+        } else {
+          // Localhost Next dev server fallback directly to live Hostinger mailer
+          endpoint = "https://nlhealthcarepune.com/send-enquiry.php";
         }
       }
 
@@ -313,11 +318,10 @@ export default function FloatingEnquiryWidget() {
           body: JSON.stringify(payload),
         });
       } catch {
-        // Fallback: If local dev Next.js server on port 3000 doesn't execute PHP,
-        // send directly to the live Hostinger PHP mailer so emails are dispatched!
+        // Fallback: If relative fetch fails or on dev server, try live absolute URLs
         try {
           response = await fetch(
-            "https://idealocean.tech/nlhealthcarepune/send-enquiry.php",
+            "https://nlhealthcarepune.com/send-enquiry.php",
             {
               method: "POST",
               headers: {
@@ -328,7 +332,21 @@ export default function FloatingEnquiryWidget() {
             }
           );
         } catch {
-          // local fallback
+          try {
+            response = await fetch(
+              "https://idealocean.tech/nlhealthcarepune/send-enquiry.php",
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Accept: "application/json",
+                },
+                body: JSON.stringify(payload),
+              }
+            );
+          } catch {
+            // local fallback
+          }
         }
       }
 
