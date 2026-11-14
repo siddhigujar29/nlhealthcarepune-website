@@ -126,18 +126,23 @@ export default function ProductDetailClient({ product }: Props) {
   }, [isZoomOpen]);
 
   const toggleEnquiry = (slug: string, name: string) => {
-    setEnquiryList((prev) => {
-      const exists = prev.includes(slug);
-      const next = exists ? prev.filter((s) => s !== slug) : [...prev, slug];
-      try {
-        localStorage.setItem("nl_enquiry_list", JSON.stringify(next));
-      } catch {
-        // LocalStorage fallback
-      }
+    const exists = enquiryList.includes(slug);
+    const next = exists ? enquiryList.filter((s) => s !== slug) : [...enquiryList, slug];
+
+    setEnquiryList(next);
+
+    try {
+      localStorage.setItem("nl_enquiry_list", JSON.stringify(next));
+    } catch {
+      // LocalStorage fallback
+    }
+
+    showToast(exists ? `Removed "${name}" from enquiry` : `Added "${name}" to Enquiry Basket`);
+
+    // Dispatch event asynchronously so it doesn't trigger setState in FloatingEnquiryWidget during render
+    setTimeout(() => {
       window.dispatchEvent(new Event("nl_enquiry_updated"));
-      showToast(exists ? `Removed "${name}" from enquiry` : `Added "${name}" to Enquiry Basket`);
-      return next;
-    });
+    }, 0);
   };
 
   const showToast = (msg: string) => {
@@ -182,7 +187,7 @@ export default function ProductDetailClient({ product }: Props) {
             </li>
             <li className="pdetail-breadcrumb-sep">›</li>
             <li>
-              <Link href={`/product-category/${primaryCategorySlug}/`}>
+              <Link href={`/store/${primaryCategorySlug}/`}>
                 {primaryCategory}
               </Link>
             </li>
@@ -388,7 +393,7 @@ export default function ProductDetailClient({ product }: Props) {
                 {SIDEBAR_CATEGORIES.map((cat) => (
                   <li key={cat.slug} className="pdetail-cat-item">
                     <Link
-                      href={`/product-category/${cat.slug}/`}
+                      href={`/store/${cat.slug}/`}
                       className="pdetail-cat-link"
                     >
                       <span className="pdetail-cat-left">

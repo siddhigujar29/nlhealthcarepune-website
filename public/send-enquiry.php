@@ -259,7 +259,7 @@ $htmlBody = <<<HTML
               <strong style="color: #ffffff; font-size: 13px;">NL Healthcare Pune</strong><br>
               Survey No. 30, Laxmi Narayan Apartment, Swargate, Pune - 411037<br>
               Helpline: <a href="tel:+918380021916" style="color: #fbd5c0; text-decoration: none;">+91 8380-021916</a> / <a href="tel:02024420606" style="color: #fbd5c0; text-decoration: none;">020 24420606</a><br>
-              Notifications sent to: <strong>satararoad.nl@gmail.com</strong>, <strong>gujarsiddhi2003@gmail.com</strong>
+              Notifications sent to: <strong>satararoad.nl@gmail.com</strong>
             </td>
           </tr>
 
@@ -343,7 +343,7 @@ $logEntry = [
 // ── 10. SUCCESS RESPONSE ──
 echo json_encode([
     'success'      => true,
-    'message'      => 'Thank you! Your enquiry has been sent to satararoad.nl@gmail.com and gujarsiddhi2003@gmail.com. Our team will contact you shortly.',
+    'message'      => 'Thank you! Your enquiry has been sent to satararoad.nl@gmail.com Our team will contact you shortly.',
     'mail_sent'    => $mailSent,
     'recipients'   => $recipients,
     'lead_id'      => time(),

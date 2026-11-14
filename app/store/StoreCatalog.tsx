@@ -90,6 +90,11 @@ const categoryProductsMap: Record<string, Product[]> = {
   "wheel-chairs-moterised": wheelChairsMoterisedProducts,
 };
 
+const getProductHref = (prod: Product) => {
+  const cat = prod.category && prod.category !== "all" ? prod.category : "sales";
+  return `/store/${cat}/${getProductSlug(prod)}/`;
+};
+
 // Helper: Icon for each category item
 const getCategoryIcon = (id: string) => {
   switch (id) {
@@ -221,41 +226,53 @@ export default function StoreCatalog({ initialCategory, initialTag }: StoreCatal
       }
     };
     syncEnquiry();
-    window.addEventListener("nl_enquiry_updated", syncEnquiry);
-    window.addEventListener("storage", syncEnquiry);
+    const handleEnquiryUpdate = () => {
+      setTimeout(() => {
+        syncEnquiry();
+      }, 0);
+    };
+    window.addEventListener("nl_enquiry_updated", handleEnquiryUpdate);
+    window.addEventListener("storage", handleEnquiryUpdate);
     return () => {
-      window.removeEventListener("nl_enquiry_updated", syncEnquiry);
-      window.removeEventListener("storage", syncEnquiry);
+      window.removeEventListener("nl_enquiry_updated", handleEnquiryUpdate);
+      window.removeEventListener("storage", handleEnquiryUpdate);
     };
   }, []);
 
   // Handle Enquiry Toggle
   const toggleEnquiry = (productId: string) => {
-    setEnquiryList((prev) => {
-      const exists = prev.includes(productId);
-      const updated = exists ? prev.filter((id) => id !== productId) : [...prev, productId];
-      try {
-        localStorage.setItem("nl_enquiry_list", JSON.stringify(updated));
-      } catch {
-        // ignore
+    const exists = enquiryList.includes(productId);
+    const updated = exists
+      ? enquiryList.filter((id) => id !== productId)
+      : [...enquiryList, productId];
+
+    setEnquiryList(updated);
+
+    try {
+      localStorage.setItem("nl_enquiry_list", JSON.stringify(updated));
+    } catch {
+      // ignore
+    }
+
+    const prod = allProducts.find((p) => p.id === productId);
+    if (!exists && prod) {
+      showToast(`Added "${prod.name}" to Enquiry List`);
+      // Show enquiry bar again for 5 seconds when item is added
+      setShowEnquiryBar(true);
+      if (enquiryBarTimerRef.current) {
+        clearTimeout(enquiryBarTimerRef.current);
       }
+      enquiryBarTimerRef.current = setTimeout(() => {
+        setShowEnquiryBar(false);
+      }, 5000);
+    } else if (exists && prod) {
+      showToast(`Removed "${prod.name}" from Enquiry List`);
+    }
+
+    // Dispatch event asynchronously so it doesn't trigger setState in FloatingEnquiryWidget during render
+    setTimeout(() => {
       window.dispatchEvent(new Event("nl_enquiry_updated"));
-      const prod = allProducts.find((p) => p.id === productId);
-      if (!exists && prod) {
-        showToast(`Added "${prod.name}" to Enquiry List`);
-        // Show enquiry bar again for 5 seconds when item is added
-        setShowEnquiryBar(true);
-        if (enquiryBarTimerRef.current) {
-          clearTimeout(enquiryBarTimerRef.current);
-        }
-        enquiryBarTimerRef.current = setTimeout(() => {
-          setShowEnquiryBar(false);
-        }, 5000);
-      } else if (exists && prod) {
-        showToast(`Removed "${prod.name}" from Enquiry List`);
-      }
-      return updated;
-    });
+    }, 0);
   };
 
   const showToast = (msg: string) => {
@@ -839,7 +856,7 @@ export default function StoreCatalog({ initialCategory, initialTag }: StoreCatal
                     <div key={product.id} className="store-product-card">
                       {/* Card Top Image Wrap */}
                       <div className="product-image-wrap">
-                        <Link href={`/product/${getProductSlug(product)}/`} className="image-inner">
+                        <Link href={getProductHref(product)} className="image-inner">
                           <Image
                             src={product.image}
                             alt={product.name}
@@ -869,7 +886,7 @@ export default function StoreCatalog({ initialCategory, initialTag }: StoreCatal
                         </span>
 
                         <h3 className="product-title" title={product.name}>
-                          <Link href={`/product/${getProductSlug(product)}/`}>
+                          <Link href={getProductHref(product)}>
                             {product.name}
                           </Link>
                         </h3>
@@ -878,7 +895,7 @@ export default function StoreCatalog({ initialCategory, initialTag }: StoreCatal
                         {/* Dual Action Buttons (Side by Side in ONE ROW - Requested by User) */}
                         <div className="product-card-actions">
                           <Link
-                            href={`/product/${getProductSlug(product)}/`}
+                            href={getProductHref(product)}
                             className="btn-read-more"
                           >
                             Read more

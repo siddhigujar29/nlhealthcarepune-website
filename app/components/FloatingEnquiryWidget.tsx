@@ -42,6 +42,15 @@ export default function FloatingEnquiryWidget() {
     name: string;
     phone: string;
     email: string;
+    subject?: string;
+    message?: string;
+    products?: {
+      slug?: string;
+      title: string;
+      price: string;
+      category?: string;
+      note?: string;
+    }[];
   } | null>(null);
 
   // Form State (matching Image 2 fields)
@@ -75,7 +84,11 @@ export default function FloatingEnquiryWidget() {
   useEffect(() => {
     syncEnquiryList();
 
-    const handleUpdate = () => syncEnquiryList();
+    const handleUpdate = () => {
+      setTimeout(() => {
+        syncEnquiryList();
+      }, 0);
+    };
     const handleOpenDrawer = () => setIsDrawerOpen(true);
 
     window.addEventListener("nl_enquiry_updated", handleUpdate);
@@ -229,6 +242,15 @@ export default function FloatingEnquiryWidget() {
       name: formData.name.trim(),
       email: formData.email.trim(),
       phone: formData.phone.trim(),
+      subject: formData.subject.trim(),
+      message: formData.message.trim(),
+      products: enquiryItems.map((item) => ({
+        slug: item.slug,
+        title: item.title,
+        price: item.price,
+        category: item.category,
+        note: itemNotes[item.slug] || "",
+      })),
     };
 
     const payload = {
@@ -481,11 +503,11 @@ export default function FloatingEnquiryWidget() {
                     <CheckCircle2 size={50} className="nl-drawer-success-icon" />
                   </div>
                   <h3 className="nl-drawer-success-title">
-                    Enquiry Sent Successfully!
+                    Thank You for Your Enquiry!
                   </h3>
                   <p className="nl-drawer-success-text">
                     Thank you, <strong>{submittedCustomer?.name || "Customer"}</strong>. Your enquiry details have been sent to our team at{" "}
-                    <strong>satararoad.nl@gmail.com</strong> and <strong>gujarsiddhi2003@gmail.com</strong>.
+                    <strong>satararoad.nl@gmail.com</strong>.
                   </p>
                   <p className="nl-drawer-success-sub">
                     Our team will contact you at{" "}
@@ -497,7 +519,39 @@ export default function FloatingEnquiryWidget() {
                   <div className="nl-drawer-success-actions">
                     <a
                       href={`https://wa.me/918380021916?text=${encodeURIComponent(
-                        `Hello NL Healthcare Pune, I just submitted an enquiry for ${submittedCustomer?.name} (${submittedCustomer?.phone}). Please confirm receipt and quotation.`
+                        (() => {
+                          let text = `*New Customer Enquiry - NL Healthcare Pune*\n\n`;
+                          text += `*Customer Details:*\n`;
+                          text += `• *Name:* ${submittedCustomer?.name || "Customer"}\n`;
+                          text += `• *Phone:* ${submittedCustomer?.phone || ""}\n`;
+                          if (submittedCustomer?.email) {
+                            text += `• *Email:* ${submittedCustomer.email}\n`;
+                          }
+                          if (submittedCustomer?.subject) {
+                            text += `• *Subject:* ${submittedCustomer.subject}\n`;
+                          }
+                          if (
+                            submittedCustomer?.products &&
+                            submittedCustomer.products.length > 0
+                          ) {
+                            text += `\n*Enquired Products (${submittedCustomer.products.length}):*\n`;
+                            submittedCustomer.products.forEach((p, idx) => {
+                              text += `${idx + 1}. *${p.title}*`;
+                              if (p.price && p.price !== "Price on Request") {
+                                text += ` (${p.price})`;
+                              }
+                              if (p.note) {
+                                text += ` - Note: ${p.note}`;
+                              }
+                              text += `\n`;
+                            });
+                          }
+                          if (submittedCustomer?.message) {
+                            text += `\n*Requirement:* ${submittedCustomer.message}\n`;
+                          }
+                          text += `\nPlease confirm receipt and share quotation & availability for Pune delivery.`;
+                          return text;
+                        })()
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"

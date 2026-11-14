@@ -45,21 +45,21 @@ const slides = [
     image: "/assests/website-image/banner_img2.png",
     title: "Bringing Hospital-Grade Care Home",
     subtitle: "Rent or Buy with Ease in Pune",
-    href: "/product-category/icu-set-up/",
+    href: "/store/icu-set-up/",
   },
   {
     id: 2,
     image: "/assests/website-image/banner_img3.png",
     title: "Freedom In Every Step",
     subtitle: "Rent or Own with Confidence",
-    href: "/product-category/wheel-chairs/",
+    href: "/store/wheel-chairs/",
   },
   {
     id: 3,
     image: "/assests/website-image/banner_img1.png",
     title: "Get The Best Equipments",
     subtitle: "Upgrade Your Care with Certified Gear",
-    href: "/product-category/hospital-beds/",
+    href: "/store/hospital-beds/",
   },
 ];
 
@@ -68,14 +68,14 @@ const categories = [
   {
     id: "fall-prevention",
     name: "FALL PREVENTION",
-    href: "/product-category/fall-prevention/",
+    href: "/store/fall-prevention/",
     icon: ShieldAlert,
     subcategories: [],
   },
   {
     id: "oxygen-respiratory",
     name: "OXYGEN THERAPY & RESPIRATORY",
-    href: "/product-category/oxygen-theraphy-respiratory/",
+    href: "/store/oxygen-theraphy-respiratory/",
     icon: Wind,
     badge: "24/7 Delivery",
     subcategories: [],
@@ -83,14 +83,14 @@ const categories = [
   {
     id: "air-bed",
     name: "AIR BED",
-    href: "/product-category/air-bed/",
+    href: "/store/air-bed/",
     icon: BedDouble,
     subcategories: [],
   },
   {
     id: "icu-setup",
     name: "ICU SET UP",
-    href: "/product-category/icu-set-up/",
+    href: "/store/icu-set-up/",
     icon: HeartPulse,
     badge: "Essential",
     subcategories: [],
@@ -98,70 +98,70 @@ const categories = [
   {
     id: "physio-therapy",
     name: "PHYSIO THERAPY",
-    href: "/product-category/physio-theraphy/",
+    href: "/store/physio-theraphy/",
     icon: Activity,
     subcategories: [],
   },
   {
     id: "hospital-beds",
     name: "HOSPITAL BEDS",
-    href: "/product-category/hospital-beds/",
+    href: "/store/hospital-beds/",
     icon: Bed,
     subcategories: [
       {
         name: "HOSPITAL BEDS",
-        href: "/product-category/hospital-beds/",
+        href: "/store/hospital-beds/",
       },
       {
         name: "MOTERISED",
-        href: "/product-category/hospital-beds/hospital-beds-moterised/",
+        href: "/store/hospital-beds-moterised/",
       },
       {
         name: "HOSPITAL BEDS MANUAL",
-        href: "/product-category/hospital-beds/hospital-beds-manual/",
+        href: "/store/hospital-beds-manual/",
       },
     ],
   },
   {
     id: "walking-aids",
     name: "WALKING AIDS",
-    href: "/product-category/walking-aids/",
+    href: "/store/walking-aids/",
     icon: Footprints,
     subcategories: [
       {
         name: "WALKER",
-        href: "/product-category/walking-aids/walker/",
+        href: "/store/walker/",
       },
       {
         name: "WALKING STICK",
-        href: "/product-category/walking-aids/walking-stick/",
+        href: "/store/walking-stick/",
       },
     ],
   },
   {
     id: "commode",
     name: "COMMODE",
-    href: "/product-category/commode/",
+    href: "/store/commode/",
     icon: Armchair,
     subcategories: [],
   },
   {
     id: "wheel-chairs",
     name: "WHEEL CHAIRS",
-    href: "/product-category/wheel-chairs/",
+    href: "/store/wheel-chairs/",
     icon: CircleDot,
     subcategories: [
       {
         name: "WHEEL CHAIRS MANUAL",
-        href: "/product-category/wheel-chairs/wheel-chairs-manual/",
+        href: "/store/wheel-chairs-manual/",
       },
       {
         name: "WHEEL CHAIRS MOTERISED",
-        href: "/product-category/wheel-chairs/wheel-chairs-moterised/",
+        href: "/store/wheel-chairs-moterised/",
       },
       {
         name: "WHEEL CHAIR WITH COMMODE",
-        href: "/product-category/wheel-chairs/wheel-chair-with-commode/",
+        href: "/store/wheel-chair-with-commode/",
       },
     ],
   },
@@ -175,7 +175,7 @@ const promoCards = [
     tagline: "Lightweight & Wheeled Walkers for Easy Mobility",
     badgeColor: "#e07b00",
     image: "/assests/website-image/banner-walker.png",
-    href: "/product-category/walking-aids/walker/",
+    href: "/store/walker/",
     actionText: "Shop Walkers",
   },
   {
@@ -184,7 +184,7 @@ const promoCards = [
     tagline: "Motorised Convenience for Smooth Independence",
     badgeColor: "#059669",
     image: "/assests/website-image/banner-electric-wheelchair.png",
-    href: "/product-category/wheel-chairs/wheel-chairs-moterised/",
+    href: "/store/wheel-chairs-moterised/",
     actionText: "Shop Wheelchairs",
   },
   {
@@ -193,19 +193,19 @@ const promoCards = [
     tagline: "Anti-Bedsore Alternating Pressure Mattresses",
     badgeColor: "#2563eb",
     image: "/assests/website-image/banner-medical-air-bed.png",
-    href: "/product-category/air-bed/",
+    href: "/store/air-bed/",
     actionText: "Shop Air Beds",
   },
 ];
 
-// â”€â”€ 4. EXPLORE OUR MOST TRUSTED HEALTHCARE CATEGORIES â”€â”€
+// ── 4. EXPLORE OUR MOST TRUSTED HEALTHCARE CATEGORIES ──
 const trustedCategories = [
   {
     id: "hospital-beds",
     name: "HOSPITAL BEDS",
     productCount: "11 Products",
     image: "/assests/website-image/categories/SEMI-FOWLER-BED.jpg",
-    href: "/product-category/hospital-beds/",
+    href: "/store/hospital-beds/",
     badgeColor: "#5c2ba8",
   },
   {
@@ -213,7 +213,7 @@ const trustedCategories = [
     name: "ICU SET UP",
     productCount: "7 Products",
     image: "/assests/website-image/categories/DVT-PUMP.jpg",
-    href: "/product-category/icu-set-up/",
+    href: "/store/icu-set-up/",
     badgeColor: "#e07b00",
   },
   {
@@ -221,7 +221,7 @@ const trustedCategories = [
     name: "PHYSIO THERAPHY",
     productCount: "1 Product",
     image: "/assests/website-image/categories/CPM.jpg",
-    href: "/product-category/physio-theraphy/",
+    href: "/store/physio-theraphy/",
     badgeColor: "#059669",
   },
   {
@@ -229,7 +229,7 @@ const trustedCategories = [
     name: "WHEEL CHAIRS",
     productCount: "11 Products",
     image: "/assests/website-image/categories/SLEEPING-WHEEL-CHAIR-WITH-COMMODEs.jpg",
-    href: "/product-category/wheel-chairs/",
+    href: "/store/wheel-chairs/",
     badgeColor: "#2563eb",
   },
   {
@@ -237,7 +237,7 @@ const trustedCategories = [
     name: "WALKING AIDS",
     productCount: "9 Products",
     image: "/assests/website-image/categories/WALKER-PLAIN-IMP.png",
-    href: "/product-category/walking-aids/",
+    href: "/store/walking-aids/",
     badgeColor: "#dc2626",
   },
 ];
@@ -799,7 +799,7 @@ export default function Hero() {
             <div className="rental-header-right">
              
 
-              <Link href="/product-category/rentals/" className="rental-products-view-all">
+              <Link href="/store/rentals/" className="rental-products-view-all">
                 <span>View All Rentals</span>
                 <ArrowRight size={14} className="view-all-arrow" />
               </Link>
@@ -1062,13 +1062,13 @@ export default function Hero() {
 
               {/* Action Buttons */}
               <div className="comfort-actions-wrap">
-                <Link href="/product-category/sales/" className="comfort-btn purchase-btn">
+                <Link href="/store/sales/" className="comfort-btn purchase-btn">
                   <ShoppingBag size={18} className="btn-icon" />
                   <span className="btn-text">Purchase Equipments</span>
                   <ArrowRight size={16} className="btn-arrow" />
                 </Link>
 
-                <Link href="/product-category/rentals/" className="comfort-btn rent-btn">
+                <Link href="/store/rentals/" className="comfort-btn rent-btn">
                   <Package size={18} className="btn-icon" />
                   <span className="btn-text">Rent Equipments</span>
                   <ArrowRight size={16} className="btn-arrow" />
@@ -1161,7 +1161,7 @@ export default function Hero() {
               Best Selling Products
             </h2>
 
-            <Link href="/product-category/sales/" className="best-sellers-view-all">
+            <Link href="/store/sales/" className="best-sellers-view-all">
               <span>View All Products</span>
               <ArrowRight size={14} className="view-all-arrow" />
             </Link>
@@ -1220,7 +1220,7 @@ export default function Hero() {
               Featured Products
             </h2>
 
-            <Link href="/product-category/sales/" className="featured-products-view-all">
+            <Link href="/store/sales/" className="featured-products-view-all">
               <span>View All Products</span>
               <ArrowRight size={14} className="view-all-arrow" />
             </Link>
@@ -1343,7 +1343,7 @@ export default function Hero() {
               <div className="premium-decor-bar"></div>
             </div>
 
-            <Link href="/product-category/premium-selections/" className="premium-selections-view-all">
+            <Link href="/store/" className="premium-selections-view-all">
               <span>View All Selections</span>
               <ArrowRight size={14} className="view-all-arrow" />
             </Link>
@@ -1473,7 +1473,7 @@ export default function Hero() {
                   <h3 className="showcase-col-title">Featured Products</h3>
                   <span className="showcase-col-bar purple-bar" />
                 </div>
-                <Link href="/product-category/sales/" className="showcase-view-more">
+                <Link href="/store/sales/" className="showcase-view-more">
                   <span>View All</span>
                   <ArrowRight size={12} className="showcase-view-arrow" />
                 </Link>
@@ -1510,7 +1510,7 @@ export default function Hero() {
                   <h3 className="showcase-col-title">On Sale Products</h3>
                   <span className="showcase-col-bar orange-bar" />
                 </div>
-                <Link href="/product-category/sales/" className="showcase-view-more">
+                <Link href="/store/sales/" className="showcase-view-more">
                   <span>View All</span>
                   <ArrowRight size={12} className="showcase-view-arrow" />
                 </Link>
@@ -1547,7 +1547,7 @@ export default function Hero() {
                   <h3 className="showcase-col-title">All Products</h3>
                   <span className="showcase-col-bar amber-bar" />
                 </div>
-                <Link href="/product-category/icu-set-up/" className="showcase-view-more">
+                <Link href="/store/icu-set-up/" className="showcase-view-more">
                   <span>View All</span>
                   <ArrowRight size={12} className="showcase-view-arrow" />
                 </Link>

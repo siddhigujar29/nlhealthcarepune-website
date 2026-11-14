@@ -66,62 +66,62 @@ const navLinks: NavItem[] = [
   },
   {
     label: "Rentals",
-    href: "/product-category/rentals/",
+    href: "/store/rentals/",
     icon: CalendarClock,
   },
   {
     label: "Product Category",
-    href: "/product-category/air-bed/",
+    href: "/store/air-bed/",
     icon: LayoutGrid,
     dropdown: [
       {
         name: "Air Beds",
         desc: "Bubble, Strips & Nimbus Mattresses",
-        href: "/product-category/air-bed/",
+        href: "/store/air-bed/",
         icon: Bed,
         badge: "Popular",
       },
       {
         name: "Hospital Beds",
         desc: "Manual & Motorized ICU Beds",
-        href: "/product-category/hospital-beds/",
+        href: "/store/hospital-beds/",
         icon: Bed,
         badge: "Rent / Buy",
       },
       {
         name: "Wheelchairs",
         desc: "Folding, Commode & Electric",
-        href: "/product-category/wheel-chairs/",
+        href: "/store/wheel-chairs/",
         icon: Activity,
       },
       {
         name: "Commode Chairs",
         desc: "Commode Chairs & Toilet Raisers",
-        href: "/product-category/commode/",
+        href: "/store/commode/",
         icon: ShieldCheck,
       },
       {
         name: "Fall Prevention",
         desc: "Grab Bars, Mats & Shower Chairs",
-        href: "/product-category/fall-prevention/",
+        href: "/store/fall-prevention/",
         icon: ShieldCheck,
       },
       {
         name: "Oxygen & Respiratory",
         desc: "BiPAP, CPAP & Concentrators",
-        href: "/product-category/oxygen-theraphy-respiratory/",
+        href: "/store/oxygen-theraphy-respiratory/",
         icon: Wind,
       },
       {
         name: "ICU Setup",
         desc: "DVT Pumps, Suction & Tables",
-        href: "/product-category/icu-set-up/",
+        href: "/store/icu-set-up/",
         icon: Activity,
       },
       {
         name: "Walkers & Walking Sticks",
         desc: "Adult Walkers, Rollators & Sticks",
-        href: "/product-category/walking-aids/",
+        href: "/store/walking-aids/",
         icon: ShieldCheck,
       },
     ],
@@ -183,7 +183,7 @@ export default function Navbar() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const isLinkActive = (href: string) => {
+  const isLinkActive = (href: string, label?: string) => {
     if (!pathname || href === "#") return false;
 
     // Normalize paths by removing trailing slashes and lowercase
@@ -196,7 +196,7 @@ export default function Navbar() {
     }
 
     // 2. Rentals tab check: ONLY active if pathname specifically has "rentals"
-    if (normHref.includes("rentals")) {
+    if (label === "Rentals" || normHref.includes("rentals")) {
       return normPath.includes("rentals");
     }
 
@@ -205,17 +205,14 @@ export default function Navbar() {
       return false;
     }
 
-    // 4. Product Category link check (active when on any product-category or category page, except rentals)
-    if (normHref.includes("product-category") || normHref.includes("category")) {
-      return (
-        (normPath.includes("product-category") || normPath.includes("category")) &&
-        !normPath.includes("rentals")
-      );
+    // 4. Product Category link check: active on category pages (e.g. /store/hospital-beds)
+    if (label === "Product Category" || normHref.includes("categories")) {
+      return normPath.startsWith("/store/") && normPath !== "/store" && !normPath.includes("rentals");
     }
 
-    // 5. Store link check
-    if (normHref.includes("store")) {
-      return normPath.includes("store") && !normPath.includes("rentals");
+    // 5. Store link check: active on root /store
+    if (label === "Store" || normHref === "/store" || normHref === "/store/") {
+      return normPath === "/store";
     }
 
     return (
@@ -294,7 +291,7 @@ export default function Navbar() {
             <ul className="navbar-nav-list">
               {navLinks.map((item) => {
                 const IconComponent = item.icon;
-                const isActive = isLinkActive(item.href);
+                const isActive = isLinkActive(item.href, item.label);
                 return (
                   <li key={item.label} className="navbar-nav-item">
                     <Link
@@ -420,7 +417,7 @@ export default function Navbar() {
                       {matchingProducts.map((p) => (
                         <Link
                           key={p.id}
-                          href={`/product/${p.slug || p.id}/`}
+                          href={`/store/${p.category && p.category !== "all" ? p.category : "sales"}/${p.slug || p.id}/`}
                           onClick={() => {
                             setIsSearchFocused(false);
                             setSearchQuery("");
@@ -543,7 +540,7 @@ export default function Navbar() {
               {navLinks.map((item) => {
                 const IconComponent = item.icon;
                 const isExpanded = mobileExpanded === item.label;
-                const isActive = isLinkActive(item.href);
+                const isActive = isLinkActive(item.href, item.label);
 
                 return (
                   <li key={item.label} className="mobile-nav-item">

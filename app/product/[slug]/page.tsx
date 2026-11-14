@@ -6,7 +6,7 @@ import {
   getAllProductSlugs,
 } from "@/app/store/productDetailsData";
 import { getProductSeoMetadata } from "@/app/seo/seoKeywords";
-import ProductDetailClient from "./ProductDetailClient";
+import ProductDetailClient from "@/app/store/ProductDetailClient";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -79,8 +79,9 @@ export default async function ProductPage({ params }: PageProps) {
           __html: JSON.stringify(productJsonLd),
         }}
       />
-      <ProductDetailClient product={product} />
+      <main className="product-page-main">
+        <ProductDetailClient product={product} />
+      </main>
     </>
   );
 }
-

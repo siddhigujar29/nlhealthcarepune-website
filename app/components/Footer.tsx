@@ -19,9 +19,9 @@ const footerNav = {
     { name: "Contact & Support", href: "/contact-us/" },
   ],
   "Medical Categories": [
-    { name: "Hospital Beds (Manual & Motorized)", href: "/product-category/hospital-beds/" },
-    { name: "Wheelchairs & Mobility Aids", href: "/product-category/wheel-chairs/" },
-    { name: "Oxygen Concentrators & BiPAP", href: "/product-category/oxygen-theraphy-respiratory/" },
+    { name: "Hospital Beds (Manual & Motorized)", href: "/store/hospital-beds/" },
+    { name: "Wheelchairs & Mobility Aids", href: "/store/wheel-chairs/" },
+    { name: "Oxygen Concentrators & BiPAP", href: "/store/oxygen-theraphy-respiratory/" },
     { name: "Digital BP & Pulse Monitors", href: "/store/" },
     { name: "Compressor & Mesh Nebulizers", href: "/store/" },
     { name: "Orthopaedic Belts & Supports", href: "/store/" },

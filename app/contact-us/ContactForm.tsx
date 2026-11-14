@@ -164,7 +164,7 @@ export default function ContactForm() {
             <h4 className="success-title">Thank You, {submittedInfo?.name || "Customer"}!</h4>
             <p className="success-desc">
               Your inquiry has been successfully dispatched to our team at{" "}
-              <strong>satararoad.nl@gmail.com</strong> and <strong>gujarsiddhi2003@gmail.com</strong>.
+              <strong>satararoad.nl@gmail.com</strong>.
             </p>
             <p className="success-sub" style={{ fontSize: "13px", color: "#64748b", marginTop: "4px" }}>
               Our Pune medical coordinator will call you at <strong>{submittedInfo?.phone}</strong> shortly.
