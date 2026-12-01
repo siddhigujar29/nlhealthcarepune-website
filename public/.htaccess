@@ -54,6 +54,16 @@ DirectoryIndex index.html index.php
     RewriteCond %{REQUEST_FILENAME}.html -f
     RewriteRule ^(.*)$ $1.html [L]
 
+    # 5.5b Map dot-notation Next.js RSC requests to directory structure as fallback
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^(.*)/__next\.([^.]+)\.([^.]+)\.([^.]+)\.__PAGE__\.txt$ $1/__next.$2/$3/$4/__PAGE__.txt [L]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^(.*)/__next\.([^.]+)\.([^.]+)\.__PAGE__\.txt$ $1/__next.$2/$3/__PAGE__.txt [L]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^(.*)/__next\.([^.]+)\.__PAGE__\.txt$ $1/__next.$2/__PAGE__.txt [L]
+
     # 5.6 Fallback to Next.js 404 page
     ErrorDocument 404 /_not-found/index.html
 </IfModule>
