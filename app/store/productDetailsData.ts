@@ -2765,7 +2765,11 @@ export const slugAliases: Record<string, string> = {
   "wheel-chair-alluminium-1100s-1": "wheel-chair-alluminium-1100",
   "wheel-chair-sleeping-alluminium-1": "wheel-chair-sleeping-alluminium",
   "shower-stool-with-backrest-e1754976792375": "shower-stool-with-backrest",
-  "toilet-safety-raillings-1": "toilet-safety-railling"
+  "toilet-safety-raillings-1": "toilet-safety-railling",
+  "toilet-safety-raillings": "toilet-safety-railling",
+  "anti-skid-mat": "anti-skid-mat-per-sq-ft",
+  "dvt-pump-sleeves-only": "dvt-pump-sleeves-only-new",
+  "oxygen-concentrator-5-ltr": "boost-oxygen"
 };
 
 export function getProductBySlug(slug: string): ProductDetail | undefined {

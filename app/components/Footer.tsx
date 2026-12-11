@@ -44,7 +44,6 @@ export default function Footer() {
                   width={140}
                   height={65}
                   className="footer-brand-logo"
-                  priority
                 />
               </div>
 
@@ -54,7 +53,7 @@ export default function Footer() {
                 we’ve got the latest equipment to support every step of your health journey.
               </p>
 
-              
+
             </div>
 
             {/* Navigation Columns (Quick Links & Medical Categories) */}

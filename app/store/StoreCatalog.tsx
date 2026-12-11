@@ -856,7 +856,7 @@ export default function StoreCatalog({ initialCategory, initialTag }: StoreCatal
                     <div key={product.id} className="store-product-card">
                       {/* Card Top Image Wrap */}
                       <div className="product-image-wrap">
-                        <Link href={getProductHref(product)} className="image-inner">
+                        <Link href={getProductHref(product)} prefetch={false} className="image-inner">
                           <Image
                             src={product.image}
                             alt={product.name}
@@ -886,7 +886,7 @@ export default function StoreCatalog({ initialCategory, initialTag }: StoreCatal
                         </span>
 
                         <h3 className="product-title" title={product.name}>
-                          <Link href={getProductHref(product)}>
+                          <Link href={getProductHref(product)} prefetch={false}>
                             {product.name}
                           </Link>
                         </h3>
@@ -896,6 +896,7 @@ export default function StoreCatalog({ initialCategory, initialTag }: StoreCatal
                         <div className="product-card-actions">
                           <Link
                             href={getProductHref(product)}
+                            prefetch={false}
                             className="btn-read-more"
                           >
                             Read more

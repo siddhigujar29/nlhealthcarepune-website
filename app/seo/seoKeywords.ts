@@ -14,32 +14,106 @@ import type { Metadata } from "next";
  * needing to edit individual page files.
  */
 
-// ── 1. GLOBAL BRAND & LOCAL PUNE SEARCH KEYWORDS ──
+// ── 1. GLOBAL BRAND & LOCAL PUNE SEO + GEO SEARCH KEYWORDS ──
 export const GLOBAL_BRAND_KEYWORDS: string[] = [
+  // Brand & Common Search Variants
   "NL Healthcare",
   "NL Healthcare Pune",
   "NL Health Care",
+  "NLHealth",
+  "NLHealth Pune",
+  "NL Health",
+  "NLHealthcare",
+  "NLHealthcare Pune",
   "NL Healthcare Swargate",
   "NL Healthcare Pune reviews",
   "NL Healthcare contact number",
   "NL Healthcare equipment rental",
+
+  // High-Intent Natural Rental & Purchase Queries ("hospital beds on rent", "near me", etc.)
+  "hospital beds on rent",
+  "hospital bed on rent",
+  "hospital beds on rent in pune",
+  "hospital bed on rent in pune",
+  "hospital beds on rent near me",
+  "hospital bed on rent near me",
+  "hospital bed on rent at home",
+  "medical bed on rent",
+  "medical bed on rent in pune",
+  "patient bed on rent",
+  "patient bed on rent in pune",
+  "electric hospital bed on rent",
+  "electric hospital bed on rent in pune",
+  "motorised hospital bed on rent pune",
+  "fowler bed on rent",
+  "fowler bed on rent in pune",
+  "semi fowler bed on rent pune",
+  "icu bed on rent",
+  "icu bed on rent in pune",
+  "icu setup at home",
+  "icu setup at home in pune",
+  "home icu setup pune",
+
+  // Broad Medical & Surgical Equipment Queries
   "medical equipment pune",
+  "medical equipment on rent",
+  "medical equipment on rent in pune",
+  "medical equipment on rent near me",
+  "hospital equipment on rent",
   "hospital equipment on rent in pune",
+  "hospital equipment on rent near me",
+  "hospital equipment rental pune pcmc",
   "medical equipment supplier pune",
   "medical equipment store swargate pune",
-  "hospital equipment rental pune pcmc",
+  "medical equipment store near me pune",
   "patient care products pune",
   "home healthcare equipment pune",
   "buy medical equipment in pune",
   "medical surgical store pune",
+  "surgical equipment on rent in pune",
   "turnkey hospital setup pune",
-  "ICU setup at home in pune",
   "best medical equipment company in pune",
   "rehabilitation equipment pune",
   "orthopedic aids pune",
   "mobility aids store pune",
   "emergency medical equipment pune delivery",
   "same day medical equipment delivery pune",
+
+  // Popular Equipment Rental & Buy Phrases
+  "wheelchair on rent",
+  "wheelchair on rent in pune",
+  "wheelchair on rent near me",
+  "electric wheelchair on rent in pune",
+  "oxygen concentrator on rent",
+  "oxygen concentrator on rent in pune",
+  "oxygen concentrator on rent near me",
+  "oxygen machine on rent pune",
+  "oxygen cylinder on rent in pune",
+  "bipap machine on rent",
+  "bipap machine on rent in pune",
+  "cpap machine on rent in pune",
+  "air bed on rent in pune",
+  "anti bedsore mattress pune",
+  "walker on rent in pune",
+  "commode chair on rent in pune",
+  "commode raiser pune",
+  "suction machine on rent in pune",
+  "patient monitor on rent in pune",
+  "cpm machine on rent in pune",
+
+  // Hyper-Local Pune & PCMC GEO Areas
+  "hospital bed on rent swargate pune",
+  "hospital bed on rent satara road pune",
+  "hospital bed on rent katraj pune",
+  "hospital bed on rent kothrud pune",
+  "hospital bed on rent baner balewadi",
+  "hospital bed on rent aundh wakad",
+  "hospital bed on rent hinjawadi pune",
+  "hospital bed on rent hadapsar pune",
+  "hospital bed on rent viman nagar kharadi",
+  "hospital bed on rent pimpri chinchwad pcmc",
+  "medical equipment rental sinhagad road pune",
+  "medical equipment rental kondhwa bibwewadi",
 ];
 
 // ── 2. ALL PRODUCTS KEYWORDS LIST (Every single product indexed for Google) ──
@@ -305,21 +379,34 @@ export const ALL_PRODUCT_KEYWORDS: string[] = [
 // ── 3. CATEGORY SPECIFIC SEARCH KEYWORDS ──
 export const CATEGORY_KEYWORDS: Record<string, string[]> = {
   "hospital-beds": [
+    "hospital beds on rent",
+    "hospital bed on rent",
     "hospital bed on rent pune",
+    "hospital beds on rent in pune",
+    "hospital bed on rent near me",
     "buy hospital bed pune",
     "electric hospital bed 3 function",
     "electric hospital bed 5 function",
+    "electric hospital bed on rent pune",
+    "motorised hospital bed on rent pune",
     "fowler bed rent pune",
+    "fowler bed on rent in pune",
     "semi fowler bed pune",
+    "semi fowler bed on rent pune",
     "manual hospital bed pune",
     "ICU bed with mattress pune",
+    "icu bed on rent in pune",
     "medical cot on rent pune",
+    "patient bed on rent near me",
     "patient bed rental swargate",
   ],
   "wheel-chairs": [
+    "wheelchair on rent",
     "wheelchair on rent in pune",
+    "wheelchair on rent near me",
     "buy wheelchair in pune",
     "electric wheelchair pune",
+    "electric wheelchair on rent pune",
     "motorized wheelchair pune",
     "folding wheelchair pune",
     "lightweight aluminium wheelchair",
@@ -328,17 +415,24 @@ export const CATEGORY_KEYWORDS: Record<string, string[]> = {
     "wheelchair price pune",
   ],
   "oxygen-theraphy-respiratory": [
+    "oxygen concentrator on rent",
     "oxygen concentrator on rent pune",
+    "oxygen concentrator on rent near me",
     "oxygen machine 5 ltr pune",
+    "oxygen machine on rent pune",
     "oxygen cylinder on rent pune",
+    "bipap machine on rent",
     "bipap machine on rent in pune",
+    "cpap machine on rent in pune",
     "cpap machine price pune",
     "portable oxygen concentrator pune",
     "pulse oximeter finger pune",
     "medical suction machine pune",
+    "suction machine on rent in pune",
     "nebulizer machine pune",
   ],
   "air-bed": [
+    "air bed on rent",
     "air bed for patients pune",
     "air bed bubble type price pune",
     "anti bedsore air mattress pune",
@@ -346,13 +440,16 @@ export const CATEGORY_KEYWORDS: Record<string, string[]> = {
     "medical air bed on rent pune",
   ],
   "commode": [
+    "commode chair on rent",
     "commode chair on rent pune",
     "commode chair foldable",
+    "commode raiser pune",
     "toilet safety railling pune",
     "commode raiser with handle",
     "shower stool for elderly pune",
   ],
   "icu-set-up": [
+    "ICU setup at home",
     "ICU setup at home pune",
     "home ICU setup cost in pune",
     "multipara patient monitor on rent pune",
@@ -361,7 +458,9 @@ export const CATEGORY_KEYWORDS: Record<string, string[]> = {
     "suction apparatus pune",
   ],
   "walker": [
+    "walker on rent pune",
     "walker for patients pune",
+    "walker for adults pune",
     "plain folding walker",
     "walker with wheels pune",
     "rollator walker with seat pune",
@@ -371,6 +470,7 @@ export const CATEGORY_KEYWORDS: Record<string, string[]> = {
     "walking stick for elderly pune",
     "tripod stick imp pune",
     "quadripod stick pune",
+    "elbow crutches on rent pune",
     "elbow crutches pune",
     "orthopedic crutches pune",
   ],
@@ -381,14 +481,18 @@ export const CATEGORY_KEYWORDS: Record<string, string[]> = {
     "shower stool with backrest pune",
   ],
   "rentals": [
+    "medical equipment on rent",
     "medical equipment rental pune",
+    "hospital beds on rent in pune",
     "hospital bed rental pune monthly",
     "oxygen concentrator monthly rent pune",
     "wheelchair weekly rental pune",
     "rent medical equipment swargate",
+    "patient care equipment on rent near me",
   ],
   "sales": [
     "buy medical equipment pune",
+    "buy hospital bed pune",
     "medical products wholesale pune",
     "hospital furniture manufacturer pune",
   ],
@@ -479,7 +583,15 @@ export function getSeoMetadata(
   custom?: Partial<Metadata>
 ): Metadata {
   const conf = PAGE_SEO_CONFIG[pageKey] || PAGE_SEO_CONFIG.home;
-  const canonicalUrl = "https://nlhealthcarepune.com" + (pageKey === "home" ? "/" : `/${pageKey}/`);
+  const pageRouteMap: Record<string, string> = {
+    home: "/",
+    aboutUs: "/about-us/",
+    contactUs: "/contact-us/",
+    store: "/store/",
+    rentals: "/store/rentals/",
+    sales: "/store/sales/",
+  };
+  const canonicalUrl = "https://nlhealthcarepune.com" + (pageRouteMap[pageKey] || `/${pageKey}/`);
 
   return {
     title: conf.title,
@@ -544,13 +656,17 @@ export function getProductSeoMetadata(product: {
 
   const productKeywords = [
     product.title,
+    `${product.title} on rent`,
+    `${product.title} on rent in Pune`,
+    `${product.title} on rent near me`,
     `${product.title} in Pune`,
     `${product.title} price in Pune`,
     `buy ${product.title} Pune`,
     `rent ${product.title} Pune`,
     `${product.title} rental Swargate`,
+    `nlhealth ${product.title}`,
     ...(product.categories || []),
-    ...GLOBAL_BRAND_KEYWORDS.slice(0, 10),
+    ...GLOBAL_BRAND_KEYWORDS.slice(0, 18),
   ];
 
   const fullImageUrl = product.image
@@ -602,85 +718,161 @@ export function getProductSeoMetadata(product: {
   };
 }
 
-// ── 8. GOOGLE SCHEMA.ORG JSON-LD STRUCTURED DATA ──
+// ── 8. GOOGLE SCHEMA.ORG JSON-LD STRUCTURED DATA (SEO + GEO FOR AI SEARCH) ──
 export const LOCAL_BUSINESS_JSON_LD = {
   "@context": "https://schema.org",
-  "@type": ["MedicalBusiness", "LocalBusiness"],
-  "@id": "https://nlhealthcarepune.com/#organization",
-  "name": "NL Healthcare Pune",
-  "alternateName": ["NL Health Care", "NL Healthcare Swargate"],
-  "url": "https://nlhealthcarepune.com",
-  "logo": "https://nlhealthcarepune.com/assests/logo.png",
-  "image": "https://nlhealthcarepune.com/assests/logo.png",
-  "description": "Leading provider of hospital beds, oxygen concentrators, wheelchairs, and home ICU setups on rent and purchase in Pune & PCMC.",
-  "telephone": "+91-8380021916",
-  "email": "satararoad.nl@gmail.com",
-  "priceRange": "₹₹",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Survey No. 30, Laxmi Narayan Apartment, Velenkar Colony, Behind Laxmi Narayan Theatre, Swargate",
-    "addressLocality": "Pune",
-    "addressRegion": "Maharashtra",
-    "postalCode": "411037",
-    "addressCountry": "IN"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 18.5018,
-    "longitude": 73.8636
-  },
-  "openingHoursSpecification": [
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday"
-      ],
-      "opens": "09:00",
-      "closes": "21:00"
-    }
-  ],
-  "areaServed": [
-    "Pune",
-    "PCMC",
-    "Swargate",
-    "Kothrud",
-    "Aundh",
-    "Baner",
-    "Hadapsar",
-    "Viman Nagar",
-    "Wakad",
-    "Hinjawadi",
-    "Pimpri",
-    "Chinchwad",
-    "Satara Road",
-    "Camp"
-  ],
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Medical Equipment Rental & Sales",
-    "itemListElement": [
+    "@graph": [
       {
-        "@type": "OfferCatalog",
-        "name": "Hospital Beds Rental & Sale"
+      "@type": ["MedicalBusiness", "LocalBusiness"],
+          "@id": "https://nlhealthcarepune.com/#organization",
+          "name": "NL Healthcare Pune",
+          "alternateName": [
+            "NLHealth",
+            "NL Health",
+            "NLHealthcare",
+            "NL Health Care",
+            "NL Healthcare Swargate",
+            "N L Healthcare Pune"
+          ],
+      "url": "https://nlhealthcarepune.com",
+          "logo": "https://nlhealthcarepune.com/assests/logo.png",
+          "image": "https://nlhealthcarepune.com/assests/logo.png",
+          "description": "NL Healthcare Pune (NLHealth) provides hospital beds on rent and sale, electric & manual ICU beds, oxygen concentrators, BiPAP/CPAP machines, wheelchairs, walkers, air beds, and complete home ICU setups with same-day doorstep delivery across Pune & PCMC.",
+          "telephone": "+91-8380021916",
+          "email": "satararoad.nl@gmail.com",
+          "priceRange": "₹₹",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Survey No. 30, Laxmi Narayan Apartment, Velenkar Colony, Behind Laxmi Narayan Theatre, Swargate",
+            "addressLocality": "Pune",
+            "addressRegion": "Maharashtra",
+            "postalCode": "411037",
+            "addressCountry": "IN"
+          },
+      "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 18.5018,
+            "longitude": 73.8636
+          },
+      "serviceArea": {
+            "@type": "GeoCircle",
+            "geoMidpoint": {
+              "@type": "GeoCoordinates",
+              "latitude": 18.5018,
+              "longitude": 73.8636
+            },
+            "geoRadius": "35000"
+          },
+          "openingHoursSpecification": [
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday"
+              ],
+              "opens": "09:00",
+              "closes": "21:00"
+            }
+          ],
+          "areaServed": [
+            "Pune",
+            "PCMC",
+            "Swargate",
+            "Satara Road",
+            "Katraj",
+            "Bibwewadi",
+            "Kondhwa",
+            "Dhankawadi",
+            "Kothrud",
+            "Karve Nagar",
+            "Sinhagad Road",
+            "Aundh",
+            "Baner",
+            "Balewadi",
+            "Wakad",
+            "Hinjawadi",
+            "Pimpri",
+            "Chinchwad",
+            "Pimple Saudagar",
+            "Hadapsar",
+            "Kharadi",
+            "Viman Nagar",
+            "Camp",
+            "Deccan",
+            "Shivajinagar"
+          ],
+          "knowsAbout": [
+            "Hospital Beds on Rent in Pune",
+            "Electric and Manual ICU Beds",
+            "Home ICU Setup in Pune and PCMC",
+            "Oxygen Concentrators and Oxygen Cylinders on Rent",
+            "BiPAP and CPAP Machines on Rent",
+            "Manual and Electric Wheelchairs",
+            "Air Beds and Anti-Bedsore Mattresses",
+            "Walkers, Crutches, Commode Chairs and Fall Prevention Aids",
+            "Patient Monitors, Suction Machines, DVT Pumps and CPM Machines"
+          ],
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+        "name": "Medical & Hospital Equipment Rental and Sales in Pune & PCMC",
+            "itemListElement": [
+              {
+                "@type": "OfferCatalog",
+                "name": "Hospital Beds on Rent & Sale (Fowler, Semi-Fowler, Electric 3 & 5 Function ICU Beds)"
+              },
+              {
+                "@type": "OfferCatalog",
+                "name": "Oxygen Concentrators (5 Ltr), Oxygen Cylinders & BiPAP / CPAP Machines"
+              },
+              {
+                "@type": "OfferCatalog",
+                "name": "Electric & Manual Wheelchairs, Commode Wheelchairs & Walkers"
+              },
+              {
+                "@type": "OfferCatalog",
+                "name": "Home ICU Setup, Multipara Patient Monitors, Suction & DVT Pumps"
+              },
+              {
+                "@type": "OfferCatalog",
+                "name": "Air Beds, Commode Raisers, Fall Prevention & Physiotherapy CPM Machines"
+              }
+            ]
+          }
+    },
+  {
+    "@type": "FAQPage",
+    "@id": "https://nlhealthcarepune.com/#faq",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where can I get hospital beds on rent in Pune and PCMC?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "NL Healthcare Pune (nlhealthcarepune.com), located near Swargate in Pune, provides manual Fowler beds, Semi-Fowler beds, and motorised 3-function and 5-function electric hospital beds on rent and sale with same-day doorstep delivery and installation across Pune and PCMC."
+          }
       },
       {
-        "@type": "OfferCatalog",
-        "name": "Oxygen Concentrators & Cylinders"
+        "@type": "Question",
+        "name": "What medical equipment is available on rent at NL Healthcare Pune?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "NL Healthcare Pune offers hospital beds, oxygen concentrators (5 Ltr), oxygen cylinders, BiPAP and CPAP machines, wheelchairs (manual, commode, and electric), walkers, crutches, air beds, suction machines, patient monitors, DVT pumps, CPM machines, and complete home ICU setups on monthly or short-term rent and purchase."
+          }
       },
       {
-        "@type": "OfferCatalog",
-        "name": "Electric & Manual Wheelchairs"
-      },
-      {
-        "@type": "OfferCatalog",
-        "name": "Home ICU Setup & Patient Monitors"
+        "@type": "Question",
+        "name": "Does NL Healthcare Pune deliver hospital equipment near me on the same day?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. NL Healthcare Pune provides fast same-day delivery and setup across Swargate, Kothrud, Baner, Balewadi, Aundh, Wakad, Hinjewadi, Hadapsar, Viman Nagar, Kharadi, Katraj, Satara Road, Pimpri, and Chinchwad. Call +91-8380021916 for urgent home healthcare equipment."
+          }
       }
     ]
   }
+  ]
 };

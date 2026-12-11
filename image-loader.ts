@@ -1,7 +1,8 @@
 export default function imageLoader({ src }: { src: string; width?: number; quality?: number }) {
-  if (src.startsWith("http://") || src.startsWith("https://")) {
-    return src;
+  const encodedSrc = src.replace(/ /g, "%20");
+  if (encodedSrc.startsWith("http://") || encodedSrc.startsWith("https://")) {
+    return encodedSrc;
   }
-  return src.startsWith("/") ? src : `/${src}`;
+  return encodedSrc.startsWith("/") ? encodedSrc : `/${encodedSrc}`;
 }
 

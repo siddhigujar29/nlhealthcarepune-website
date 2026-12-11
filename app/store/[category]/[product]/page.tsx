@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import {
   getProductBySlug,
   productDetailsMap,
+  slugAliases,
 } from "@/app/store/productDetailsData";
+import { allProducts, getProductSlug } from "@/app/store/productsData";
 import { allCategoryDefinitions } from "@/app/store/categoryData";
 import { getProductSeoMetadata } from "@/app/seo/seoKeywords";
 import ProductDetailClient from "@/app/store/ProductDetailClient";
@@ -17,6 +19,22 @@ export async function generateStaticParams() {
   const catSlugs = new Set(allCategoryDefinitions.map((c) => c.slug));
   const pairs: { category: string; product: string }[] = [];
   const seen = new Set<string>();
+
+  const addPair = (category: string, product: string) => {
+    const key = `${category}/${product}`;
+    if (!seen.has(key)) {
+      seen.add(key);
+      pairs.push({ category, product });
+    }
+  };
+
+  // Build reverse map from canonical slug -> alias slugs
+  const aliasesByTarget = new Map<string, string[]>();
+  for (const [alias, target] of Object.entries(slugAliases)) {
+    const list = aliasesByTarget.get(target) || [];
+    list.push(alias);
+    aliasesByTarget.set(target, list);
+  }
 
   for (const p of Object.values(productDetailsMap)) {
     const pCats = (p.categories || [])
@@ -34,15 +52,21 @@ export async function generateStaticParams() {
       pCats.push("sales");
     }
 
+    const aliasSlugs = aliasesByTarget.get(p.slug) || [];
     for (const cat of pCats) {
-      const key = `${cat}/${p.slug}`;
-      if (!seen.has(key)) {
-        seen.add(key);
-        pairs.push({
-          category: cat,
-          product: p.slug,
-        });
+      addPair(cat, p.slug);
+      for (const alias of aliasSlugs) {
+        addPair(cat, alias);
       }
+    }
+  }
+
+  // Ensure every StoreCatalog product link (/store/<cat>/<slug>/) is statically exported
+  for (const prod of allProducts) {
+    const cat = prod.category && prod.category !== "all" ? prod.category : "sales";
+    const prodSlug = getProductSlug(prod);
+    if (getProductBySlug(prodSlug)) {
+      addPair(cat, prodSlug);
     }
   }
 
