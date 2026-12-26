@@ -1,0 +1,37 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/3-hy2thkpi0_4.js"
+4:"/_next/static/chunks/43ha7n3antxe2.js"
+5:"/_next/static/chunks/44a78dlmkekyb.js"
+6:"/_next/static/chunks/1tqowvnkdia3m.js"
+7:"/_next/static/chunks/2_n6gydz8dz1q.js"
+8:"/_next/static/chunks/3a0tcp58bkvn9.js"
+9:I[39756,["$3","$4","$5","$6","$7","$8"],"default"]
+a:I[37457,["$3","$4","$5","$6","$7","$8"],"default"]
+13:"/_next/static/chunks/1ijv0mof-vc3j.js"
+14:I[51869,["$3","$4","$5","$6","$7","$8","$13"],"default"]
+15:I[97367,["$3","$4","$5","$6","$7","$8"],"OutletBoundary"]
+16:"$Sreact.suspense"
+19:"ViewportBoundary"
+1a:I[97367,["$3","$4","$5","$6","$7","$8"],"$19"]
+1b:"MetadataBoundary"
+1c:I[97367,["$3","$4","$5","$6","$7","$8"],"$1b"]
+1d:I[27201,["$3","$4","$5","$6","$7","$8"],"IconMark"]
+:HL["/_next/static/chunks/3mtb2ytnrrqbg.css","style"]
+c:X
+c:C
+d:X
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org/\",\"@type\":\"Product\",\"name\":\"QUADRIPOD STICK – IMP\",\"image\":\"https://nlhealthcarepune.com/assests/products/QUADRIPOD-STICK-IMP-300x300.jpg\",\"description\":\"Buy or rent QUADRIPOD STICK – IMP in Pune & PCMC. Certified hospital-grade quality with same-day doorstep delivery by NL Healthcare Pune.\",\"brand\":{\"@type\":\"Brand\",\"name\":\"NL Healthcare Pune\"},\"offers\":{\"@type\":\"Offer\",\"url\":\"https://nlhealthcarepune.com/product/quadripod-stick-imp/\",\"priceCurrency\":\"INR\",\"price\":\"150\",\"availability\":\"https://schema.org/InStock\",\"itemCondition\":\"https://schema.org/NewCondition\",\"seller\":{\"@type\":\"Organization\",\"name\":\"NL Healthcare Pune\"}}}"}}],["$","main",null,{"className":"product-page-main","children":["$","$L14",null,{"product":{"slug":"quadripod-stick-imp","title":"QUADRIPOD STICK – IMP","displayPrice":"Rent Price: Rs 150","rentPrice":"Rent Price: Rs 150","salePrice":"","features":[],"categories":["RENTALS","SALES","WALKING AIDS","WALKING STICK"],"tags":["STICKS"],"image":"/assests/products/QUADRIPOD-STICK-IMP-300x300.jpg","remoteImage":"https://nlhealthcarepune.com/wp-content/uploads/2025/08/QUADRIPOD-STICK-IMP.jpg","relatedProducts":[{"slug":"boost-oxygen","title":"OXYGEN MACHINE / CONCENTRATER      5 LTR","image":"/assests/products/oxygen-theraphy-respiratory/OXYGEN-CONCENTRATER1-300x300.jpg"},{"slug":"electric-bed-3-function","title":"ELECTRIC BED ( 3 FUNCTION )","image":"/assests/products/featured-products/ELECTRIC-BED-3-FUNCTION-s-300x300.jpg"},{"slug":"commode-chair-894","title":"COMMODE CHAIR 894","image":"/assests/products/commode/COMMODE-CHAIR-894-300x300.jpg"},{"slug":"oxygen-cylinder-medium-3-ft","title":"OXYGEN CYLINDER MEDIUM ( 3 FT )","image":"/assests/products/oxygen-theraphy-respiratory/OXYGEN-CYLINDER-MEDIUMs-3-FT--300x300.jpg"}]}}]}]],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3mtb2ytnrrqbg.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/1ijv0mof-vc3j.js","async":true}]],["$","$L15",null,{"children":["$","$16",null,{"name":"Next.MetadataOutlet","children":"$@17"}]}]]}],"p":"$@18","v":null,"s":"$d"}}]]
+10:[["children",{"s":{"n":"product","t":"d","k":"quadripod-stick-imp","s":[]},"h":96,"d":{"r":["$","$2","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@11","v":"$c","s":"$d"},"c":"$Q12"}]]
+e:[["children",{"s":{"n":"category","t":"d","k":"walking-stick","s":["data"]},"h":96,"d":{"r":["$","$2","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@f","v":"$c","s":"$d"},"c":"$Q10"}]]
+1:[["children",{"s":"store","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@b","v":"$c","s":"$d"},"c":"$Qe"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"QUADRIPOD STICK – IMP in Pune – Rent & Buy | NL Healthcare"}],["$","meta","1",{"name":"description","content":"Buy or rent QUADRIPOD STICK – IMP in Pune & PCMC. Certified hospital-grade quality with same-day doorstep delivery by NL Healthcare Pune."}],["$","meta","2",{"name":"keywords","content":"QUADRIPOD STICK – IMP, QUADRIPOD STICK – IMP on rent, QUADRIPOD STICK – IMP on rent in Pune, QUADRIPOD STICK – IMP on rent near me, QUADRIPOD STICK – IMP in Pune, QUADRIPOD STICK – IMP price in Pune, buy QUADRIPOD STICK – IMP Pune, rent QUADRIPOD STICK – IMP Pune, QUADRIPOD STICK – IMP rental Swargate, nlhealth QUADRIPOD STICK – IMP, RENTALS, SALES, WALKING AIDS, WALKING STICK, NL Healthcare, NL Healthcare Pune, NL Health Care, NLHealth, NLHealth Pune, NL Health, NLHealthcare, NLHealthcare Pune, NL Healthcare Swargate, NL Healthcare Pune reviews, NL Healthcare contact number, NL Healthcare equipment rental, hospital beds on rent, hospital bed on rent, hospital beds on rent in pune, hospital bed on rent in pune, hospital beds on rent near me, hospital bed on rent near me"}],["$","meta","3",{"name":"robots","content":"index, follow"}],["$","meta","4",{"name":"googlebot","content":"index, follow, max-image-preview:large, max-snippet:-1"}],["$","link","5",{"rel":"canonical","href":"https://nlhealthcarepune.com/store/walking-stick/quadripod-stick-imp/"}],["$","meta","6",{"property":"og:title","content":"QUADRIPOD STICK – IMP in Pune – Rent & Buy | NL Healthcare"}],["$","meta","7",{"property":"og:description","content":"Buy or rent QUADRIPOD STICK – IMP in Pune & PCMC. Certified hospital-grade quality with same-day doorstep delivery by NL Healthcare Pune."}],["$","meta","8",{"property":"og:url","content":"https://nlhealthcarepune.com/product/quadripod-stick-imp/"}],["$","meta","9",{"property":"og:site_name","content":"NL Healthcare Pune"}],["$","meta","10",{"property":"og:locale","content":"en_IN"}],["$","meta","11",{"property":"og:image","content":"https://nlhealthcarepune.com/assests/products/QUADRIPOD-STICK-IMP-300x300.jpg"}],["$","meta","12",{"property":"og:image:width","content":"600"}],["$","meta","13",{"property":"og:image:height","content":"600"}],["$","meta","14",{"property":"og:image:alt","content":"QUADRIPOD STICK – IMP"}],["$","meta","15",{"property":"og:type","content":"article"}],["$","meta","16",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","17",{"name":"twitter:title","content":"QUADRIPOD STICK – IMP in Pune – Rent & Buy | NL Healthcare"}],["$","meta","18",{"name":"twitter:description","content":"Buy or rent QUADRIPOD STICK – IMP in Pune & PCMC. Certified hospital-grade quality with same-day doorstep delivery by NL Healthcare Pune."}],["$","meta","19",{"name":"twitter:image","content":"https://nlhealthcarepune.com/assests/products/QUADRIPOD-STICK-IMP-300x300.jpg"}],["$","link","20",{"rel":"icon","href":"/favicon.ico?favicon.3eumwobq9apmv.ico","sizes":"97x95","type":"image/x-icon"}],["$","$L1d","21",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1e","v":null,"s":"$d"}},"a":"$@1f","u":"$@20","b":"uDiSUGq_2vQ_cItHddfH6"}
+17:null
+20:true
+d:300
+d:C
+1f:0
+11:"$undefined"
+f:"$undefined"
+b:"$undefined"
+1e:"$undefined"
+18:"$undefined"

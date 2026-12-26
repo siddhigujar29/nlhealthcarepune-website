@@ -797,7 +797,7 @@ export default function Hero() {
             </div>
 
             <div className="rental-header-right">
-             
+
 
               <Link href="/store/rentals/" className="rental-products-view-all">
                 <span>View All Rentals</span>
@@ -1080,7 +1080,7 @@ export default function Hero() {
                 <PhoneCall size={14} className="helpline-icon" />
                 <span className="helpline-text">
                   Need expert guidance choosing between buying or renting? Call our specialist:{" "}
-                  <a href="tel:+918380021469" className="helpline-link">+91 83800 21469</a>
+                  <a href="tel:+918380021469" className="helpline-link">+91 9422324446</a>
                 </span>
               </div>
             </div>
@@ -1444,7 +1444,7 @@ export default function Hero() {
                   title="Call NL Healthcare Pune"
                 >
                   <PhoneCall size={16} className="phone-svg" />
-                  <span>+91 83800 21469</span>
+                  <span>+91 9422324446</span>
                 </a>
               </div>
 

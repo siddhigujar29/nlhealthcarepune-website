@@ -1,0 +1,8 @@
+:HL["/_next/static/chunks/0a0pmu1skp3w6.css","style"]
+:HL["/_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/chunks/3mtb2ytnrrqbg.css","style"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"oxygen-cylinder-medium-3-ft","s":[]},"h":96,"c":"$Q3"}]]
+1:[["children",{"s":"product","h":64,"c":"$Q2"}]]
+0:{"b":"uDiSUGq_2vQ_cItHddfH6","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

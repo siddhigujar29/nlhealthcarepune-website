@@ -676,11 +676,11 @@ export default function StoreCatalog({ initialCategory, initialTag }: StoreCatal
               <p className="consult-desc">
                 Speak directly with our clinical equipment specialist to choose the right bed, oxygen flow, or wheelchair.
               </p>
-              <a href="tel:8380021916" className="consult-phone-link">
-                Call: 8380-021916
+              <a href="tel:9422324446" className="consult-phone-link">
+                Call: 9422324446
               </a>
               <a
-                href="https://wa.me/918380021916?text=Hello%20NL%20Healthcare%2C%20I%20need%20assistance%20choosing%20medical%20equipment."
+                href="https://wa.me/919422324446?text=Hello%20NL%20Healthcare%2C%20I%20need%20assistance%20choosing%20medical%20equipment."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="consult-wa-btn"
@@ -990,7 +990,7 @@ export default function StoreCatalog({ initialCategory, initialTag }: StoreCatal
               </button>
 
               <a
-                href={`https://wa.me/918380021916?text=${waEnquiryText}`}
+                href={`https://wa.me/919422324446?text=${waEnquiryText}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-wa-submit-enquiry"
@@ -1079,7 +1079,7 @@ export default function StoreCatalog({ initialCategory, initialTag }: StoreCatal
                   </button>
 
                   <a
-                    href={`https://wa.me/918380021916?text=${encodeURIComponent(
+                    href={`https://wa.me/919422324446?text=${encodeURIComponent(
                       `Hello NL Healthcare, I want to inquire about availability and pricing for: ${quickViewProduct.name}`
                     )}`}
                     target="_blank"

@@ -147,7 +147,7 @@ export default function ContactForm() {
           );
           stored.push({ ...payload, submittedAt: new Date().toISOString() });
           localStorage.setItem("nl_submitted_contacts", JSON.stringify(stored));
-        } catch {}
+        } catch { }
         handleSuccess();
       }
     } catch {
@@ -163,8 +163,8 @@ export default function ContactForm() {
 
       <div className="form-card-header">
         <div className="form-card-title-group">
-          
-          <h3 className="form-card-title">Send Us An Inquiry</h3>
+
+          <h3 className="form-card-title">Send Us An Enquiry</h3>
           <p className="form-card-subtitle">
             Fill in the details below — our medical engineering team will reach out within 15–30 minutes.
           </p>
@@ -180,17 +180,17 @@ export default function ContactForm() {
             <h4 className="success-title">Thank You, {submittedInfo?.name || "Customer"}!</h4>
             <p className="success-desc">
               Your inquiry has been successfully dispatched to our team at{" "}
-              <strong>satararoad.nl@gmail.com</strong>.
+              <strong>tusharlahoti.nl@gmail.com</strong>.
             </p>
             <p className="success-sub" style={{ fontSize: "13px", color: "#64748b", marginTop: "4px" }}>
               Our Pune medical coordinator will call you at <strong>{submittedInfo?.phone}</strong> shortly.
             </p>
 
-          
+
 
             <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginTop: "12px" }}>
               <a
-                href={`https://wa.me/918380021916?text=${encodeURIComponent(
+                href={`https://wa.me/919422324446?text=${encodeURIComponent(
                   `Hello NL Healthcare Pune, I just submitted a message on your contact form for ${submittedInfo?.name} (${submittedInfo?.phone}). Please confirm quote and availability.`
                 )}`}
                 target="_blank"
@@ -231,7 +231,7 @@ export default function ContactForm() {
               {errorMessage}
             </div>
           )}
-        
+
           {/* 2. Personal Information Fields */}
           <div className="form-row-2col">
             <div className="form-group">
@@ -345,7 +345,7 @@ export default function ContactForm() {
               )}
             </button>
 
-           
+
           </div>
         </form>
       )}

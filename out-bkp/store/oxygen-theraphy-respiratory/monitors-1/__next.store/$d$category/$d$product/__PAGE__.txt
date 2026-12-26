@@ -1,0 +1,37 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/3-hy2thkpi0_4.js"
+4:"/_next/static/chunks/43ha7n3antxe2.js"
+5:"/_next/static/chunks/44a78dlmkekyb.js"
+6:"/_next/static/chunks/1tqowvnkdia3m.js"
+7:"/_next/static/chunks/2_n6gydz8dz1q.js"
+8:"/_next/static/chunks/3a0tcp58bkvn9.js"
+9:I[39756,["$3","$4","$5","$6","$7","$8"],"default"]
+a:I[37457,["$3","$4","$5","$6","$7","$8"],"default"]
+13:"/_next/static/chunks/1ijv0mof-vc3j.js"
+14:I[51869,["$3","$4","$5","$6","$7","$8","$13"],"default"]
+15:I[97367,["$3","$4","$5","$6","$7","$8"],"OutletBoundary"]
+16:"$Sreact.suspense"
+19:"ViewportBoundary"
+1a:I[97367,["$3","$4","$5","$6","$7","$8"],"$19"]
+1b:"MetadataBoundary"
+1c:I[97367,["$3","$4","$5","$6","$7","$8"],"$1b"]
+1d:I[27201,["$3","$4","$5","$6","$7","$8"],"IconMark"]
+:HL["/_next/static/chunks/3mtb2ytnrrqbg.css","style"]
+c:X
+c:C
+d:X
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org/\",\"@type\":\"Product\",\"name\":\"MULTIPARA MONITOR\",\"image\":\"https://nlhealthcarepune.com/assests/products/oxygen-theraphy-respiratory/monitors-1-300x300.jpg\",\"description\":\"a) 5 PARA MONITOR. b) ECG, SPO2, TEMP, RESP, PR\",\"brand\":{\"@type\":\"Brand\",\"name\":\"NL Healthcare Pune\"},\"offers\":{\"@type\":\"Offer\",\"url\":\"https://nlhealthcarepune.com/product/multipara-monitor/\",\"priceCurrency\":\"INR\",\"price\":\"7500\",\"availability\":\"https://schema.org/InStock\",\"itemCondition\":\"https://schema.org/NewCondition\",\"seller\":{\"@type\":\"Organization\",\"name\":\"NL Healthcare Pune\"}}}"}}],["$","main",null,{"className":"product-page-main","children":["$","$L14",null,{"product":{"slug":"multipara-monitor","title":"MULTIPARA MONITOR","displayPrice":"Rent Price: Rs 7500","rentPrice":"Rent Price: Rs 7500","salePrice":"","features":["a) 5 PARA MONITOR","b) ECG, SPO2, TEMP, RESP, PR"],"categories":["OXYGEN THERAPHY & RESPIRATORY","RENTALS"],"tags":["OXYGEN","RESPIRATORY"],"image":"/assests/products/oxygen-theraphy-respiratory/monitors-1-300x300.jpg","remoteImage":"https://nlhealthcarepune.com/wp-content/uploads/2025/08/monitors-1.jpg","relatedProducts":[{"slug":"cpap-machine","title":"C – PAP MACHINE","image":"/assests/products/oxygen-theraphy-respiratory/BIPAP-MACHINE.jpg"},{"slug":"boost-oxygen","title":"OXYGEN MACHINE / CONCENTRATER      5 LTR","image":"/assests/products/oxygen-theraphy-respiratory/OXYGEN-CONCENTRATER1-300x300.jpg"},{"slug":"pulse-oxymeter-cms-6000","title":"PULSE OXYMETER – CMS 6000","image":"/assests/products/oxygen-theraphy-respiratory/PULS-OXYMETER-CMS-6000.jpg"},{"slug":"wheel-chair-sleeping","title":"WHEEL CHAIR SLEEPING 902GC","image":"/assests/products/rental-roducts/WHEEL-CHAIR-SLEEPING-300x300.jpg"}]}}]}]],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3mtb2ytnrrqbg.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/1ijv0mof-vc3j.js","async":true}]],["$","$L15",null,{"children":["$","$16",null,{"name":"Next.MetadataOutlet","children":"$@17"}]}]]}],"p":"$@18","v":null,"s":"$d"}}]]
+10:[["children",{"s":{"n":"product","t":"d","k":"monitors-1","s":[]},"h":96,"d":{"r":["$","$2","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@11","v":"$c","s":"$d"},"c":"$Q12"}]]
+e:[["children",{"s":{"n":"category","t":"d","k":"oxygen-theraphy-respiratory","s":["data"]},"h":96,"d":{"r":["$","$2","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@f","v":"$c","s":"$d"},"c":"$Q10"}]]
+1:[["children",{"s":"store","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@b","v":"$c","s":"$d"},"c":"$Qe"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"MULTIPARA MONITOR in Pune – Rent & Buy | NL Healthcare"}],["$","meta","1",{"name":"description","content":"MULTIPARA MONITOR in Pune & PCMC. Features: a) 5 PARA MONITOR; b) ECG, SPO2, TEMP, RESP, PR. Same-day doorstep delivery & setup by NL Healthcare Pune."}],["$","meta","2",{"name":"keywords","content":"MULTIPARA MONITOR, MULTIPARA MONITOR on rent, MULTIPARA MONITOR on rent in Pune, MULTIPARA MONITOR on rent near me, MULTIPARA MONITOR in Pune, MULTIPARA MONITOR price in Pune, buy MULTIPARA MONITOR Pune, rent MULTIPARA MONITOR Pune, MULTIPARA MONITOR rental Swargate, nlhealth MULTIPARA MONITOR, OXYGEN THERAPHY & RESPIRATORY, RENTALS, NL Healthcare, NL Healthcare Pune, NL Health Care, NLHealth, NLHealth Pune, NL Health, NLHealthcare, NLHealthcare Pune, NL Healthcare Swargate, NL Healthcare Pune reviews, NL Healthcare contact number, NL Healthcare equipment rental, hospital beds on rent, hospital bed on rent, hospital beds on rent in pune, hospital bed on rent in pune, hospital beds on rent near me, hospital bed on rent near me"}],["$","meta","3",{"name":"robots","content":"index, follow"}],["$","meta","4",{"name":"googlebot","content":"index, follow, max-image-preview:large, max-snippet:-1"}],["$","link","5",{"rel":"canonical","href":"https://nlhealthcarepune.com/store/oxygen-theraphy-respiratory/multipara-monitor/"}],["$","meta","6",{"property":"og:title","content":"MULTIPARA MONITOR in Pune – Rent & Buy | NL Healthcare"}],["$","meta","7",{"property":"og:description","content":"MULTIPARA MONITOR in Pune & PCMC. Features: a) 5 PARA MONITOR; b) ECG, SPO2, TEMP, RESP, PR. Same-day doorstep delivery & setup by NL Healthcare Pune."}],["$","meta","8",{"property":"og:url","content":"https://nlhealthcarepune.com/product/multipara-monitor/"}],["$","meta","9",{"property":"og:site_name","content":"NL Healthcare Pune"}],["$","meta","10",{"property":"og:locale","content":"en_IN"}],["$","meta","11",{"property":"og:image","content":"https://nlhealthcarepune.com/assests/products/oxygen-theraphy-respiratory/monitors-1-300x300.jpg"}],["$","meta","12",{"property":"og:image:width","content":"600"}],["$","meta","13",{"property":"og:image:height","content":"600"}],["$","meta","14",{"property":"og:image:alt","content":"MULTIPARA MONITOR"}],["$","meta","15",{"property":"og:type","content":"article"}],["$","meta","16",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","17",{"name":"twitter:title","content":"MULTIPARA MONITOR in Pune – Rent & Buy | NL Healthcare"}],["$","meta","18",{"name":"twitter:description","content":"MULTIPARA MONITOR in Pune & PCMC. Features: a) 5 PARA MONITOR; b) ECG, SPO2, TEMP, RESP, PR. Same-day doorstep delivery & setup by NL Healthcare Pune."}],["$","meta","19",{"name":"twitter:image","content":"https://nlhealthcarepune.com/assests/products/oxygen-theraphy-respiratory/monitors-1-300x300.jpg"}],["$","link","20",{"rel":"icon","href":"/favicon.ico?favicon.3eumwobq9apmv.ico","sizes":"97x95","type":"image/x-icon"}],["$","$L1d","21",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1e","v":null,"s":"$d"}},"a":"$@1f","u":"$@20","b":"uDiSUGq_2vQ_cItHddfH6"}
+17:null
+20:true
+d:300
+d:C
+1f:0
+11:"$undefined"
+f:"$undefined"
+b:"$undefined"
+1e:"$undefined"
+18:"$undefined"

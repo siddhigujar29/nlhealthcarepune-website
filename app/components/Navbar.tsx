@@ -126,7 +126,7 @@ const navLinks: NavItem[] = [
       },
     ],
   },
-  
+
   {
     label: "Contact Us",
     href: "/contact-us/",
@@ -251,18 +251,18 @@ export default function Navbar() {
           </div>
 
           <div className="topbar-right">
-            <a href="tel:8380021916" className="topbar-info-item topbar-phone-link">
+            <a href="tel:9422324446" className="topbar-info-item topbar-phone-link">
               <PhoneCall size={13} className="topbar-info-icon" />
               <span>
-                <strong>8380-021916</strong> &nbsp;|&nbsp; 020 24420606
+                <strong>9422324446</strong>
               </span>
             </a>
 
             <span className="topbar-divider" />
 
-            <a href="mailto:satararoad.nl@gmail.com" className="topbar-info-item">
+            <a href="mailto:tusharlahoti.nl@gmail.com" className="topbar-info-item">
               <Mail size={13} className="topbar-info-icon" />
-              <span>satararoad.nl@gmail.com</span>
+              <span>tusharlahoti.nl@gmail.com</span>
             </a>
           </div>
         </div>
@@ -272,383 +272,383 @@ export default function Navbar() {
       <header className={`site-header ${isScrolled ? "is-scrolled" : ""}`}>
         {/* ── MAIN NAVBAR ── */}
         <nav className="main-navbar">
-        <div className="container navbar-container">
-          {/* Brand Logo */}
-          <Link href="/" className="navbar-brand" title="NL Healthcare Pune">
-            <Image
-              src="/assests/logo.png"
-              alt="NL Healthcare Logo"
-              width={75}
-              height={70}
-              className="navbar-brand-img"
-              priority
-            />
-           
-          </Link>
+          <div className="container navbar-container">
+            {/* Brand Logo */}
+            <Link href="/" className="navbar-brand" title="NL Healthcare Pune">
+              <Image
+                src="/assests/logo.png"
+                alt="NL Healthcare Logo"
+                width={75}
+                height={70}
+                className="navbar-brand-img"
+                priority
+              />
 
-          {/* Desktop Nav Links */}
-          <div className="navbar-nav-wrapper">
-            <ul className="navbar-nav-list">
-              {navLinks.map((item) => {
-                const IconComponent = item.icon;
-                const isActive = isLinkActive(item.href, item.label);
-                return (
-                  <li key={item.label} className="navbar-nav-item">
-                    <Link
-                      href={item.href}
-                      className={`navbar-nav-link ${isActive ? "is-active" : ""}`}
-                    >
-                      <IconComponent size={16} className="nav-item-icon" />
-                      <span className="nav-item-text">{item.label}</span>
+            </Link>
 
-                      {item.badge && (
-                        <span className="nav-badge-pill">{item.badge}</span>
-                      )}
+            {/* Desktop Nav Links */}
+            <div className="navbar-nav-wrapper">
+              <ul className="navbar-nav-list">
+                {navLinks.map((item) => {
+                  const IconComponent = item.icon;
+                  const isActive = isLinkActive(item.href, item.label);
+                  return (
+                    <li key={item.label} className="navbar-nav-item">
+                      <Link
+                        href={item.href}
+                        className={`navbar-nav-link ${isActive ? "is-active" : ""}`}
+                      >
+                        <IconComponent size={16} className="nav-item-icon" />
+                        <span className="nav-item-text">{item.label}</span>
+
+                        {item.badge && (
+                          <span className="nav-badge-pill">{item.badge}</span>
+                        )}
+
+                        {item.dropdown && (
+                          <ChevronDown size={13} className="nav-dropdown-chevron" />
+                        )}
+                      </Link>
 
                       {item.dropdown && (
-                        <ChevronDown size={13} className="nav-dropdown-chevron" />
-                      )}
-                    </Link>
-
-                    {item.dropdown && (
-                      <div className="nav-mega-dropdown">
-                        <div className="mega-dropdown-header">
-                          <span className="mega-dropdown-title">
-                            Browse {item.label}
-                          </span>
-                          <span className="mega-dropdown-sub">
-                            Hospital-Grade &amp; Certified
-                          </span>
-                        </div>
-                        <div className="mega-dropdown-grid">
-                          {item.dropdown.map((subItem) => {
-                            const SubIcon = subItem.icon;
-                            return (
-                              <Link
-                                key={subItem.name}
-                                href={subItem.href}
-                                className="mega-dropdown-card"
-                              >
-                                <div className="mega-card-icon-wrap">
-                                  <SubIcon size={18} />
-                                </div>
-                                <div className="mega-card-content">
-                                  <div className="mega-card-top">
-                                    <span className="mega-card-name">
-                                      {subItem.name}
-                                    </span>
-                                    {subItem.badge && (
-                                      <span className="mega-card-badge">
-                                        {subItem.badge}
+                        <div className="nav-mega-dropdown">
+                          <div className="mega-dropdown-header">
+                            <span className="mega-dropdown-title">
+                              Browse {item.label}
+                            </span>
+                            <span className="mega-dropdown-sub">
+                              Hospital-Grade &amp; Certified
+                            </span>
+                          </div>
+                          <div className="mega-dropdown-grid">
+                            {item.dropdown.map((subItem) => {
+                              const SubIcon = subItem.icon;
+                              return (
+                                <Link
+                                  key={subItem.name}
+                                  href={subItem.href}
+                                  className="mega-dropdown-card"
+                                >
+                                  <div className="mega-card-icon-wrap">
+                                    <SubIcon size={18} />
+                                  </div>
+                                  <div className="mega-card-content">
+                                    <div className="mega-card-top">
+                                      <span className="mega-card-name">
+                                        {subItem.name}
+                                      </span>
+                                      {subItem.badge && (
+                                        <span className="mega-card-badge">
+                                          {subItem.badge}
+                                        </span>
+                                      )}
+                                    </div>
+                                    {subItem.desc && (
+                                      <span className="mega-card-desc">
+                                        {subItem.desc}
                                       </span>
                                     )}
                                   </div>
-                                  {subItem.desc && (
-                                    <span className="mega-card-desc">
-                                      {subItem.desc}
-                                    </span>
-                                  )}
-                                </div>
-                              </Link>
-                            );
-                          })}
-                        </div>
-                        <div className="mega-dropdown-footer">
-                          <Link href="#" className="mega-dropdown-footer-link">
-                            <Sparkles size={14} />
-                            <span>Need assistance choosing equipment? Call our healthcare specialists</span>
-                            <ArrowRight size={13} />
-                          </Link>
-                        </div>
-                      </div>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-
-          {/* Right Action Area: Search + Wishlist + Cart + Enquiry CTA */}
-          <div className="navbar-actions-group">
-            {/* Search Input with Live Autocomplete & Submit Handler */}
-            <form
-              ref={searchBoxRef}
-              className="navbar-search-box"
-              onSubmit={handleSearchSubmit}
-            >
-              <Search size={16} className="search-inline-icon" />
-              <input
-                type="text"
-                placeholder="Search equipment, beds, monitors..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                onFocus={() => setIsSearchFocused(true)}
-                className="search-inline-input"
-                aria-label="Search medical products"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery("")}
-                  className="search-clear-inline-btn"
-                  title="Clear search"
-                  aria-label="Clear search"
-                >
-                  <X size={13} />
-                </button>
-              )}
-              <button
-                type="submit"
-                className="search-inline-btn"
-                title="Search"
-                aria-label="Submit search"
-              >
-                <Search size={15} />
-              </button>
-
-              {/* Live Search Autocomplete Dropdown */}
-              {isSearchFocused && searchQuery.trim().length >= 2 && (
-                <div className="navbar-search-dropdown">
-                  {matchingProducts.length > 0 ? (
-                    <>
-                      <div className="navbar-search-dropdown-header">
-                        <span>Matching Products ({matchingProducts.length})</span>
-                      </div>
-                      {matchingProducts.map((p) => (
-                        <Link
-                          key={p.id}
-                          href={`/store/${p.category && p.category !== "all" ? p.category : "sales"}/${p.slug || p.id}/`}
-                          onClick={() => {
-                            setIsSearchFocused(false);
-                            setSearchQuery("");
-                          }}
-                          className="navbar-search-dropdown-item"
-                        >
-                          <Image
-                            src={p.image.startsWith("http") ? p.image : encodeURI(p.image)}
-                            alt={p.name}
-                            width={36}
-                            height={36}
-                            className="navbar-search-item-thumb"
-                          />
-                          <div className="navbar-search-item-info">
-                            <span className="navbar-search-item-title">
-                              {p.name}
-                            </span>
-                            <span className="navbar-search-item-cat">
-                              {p.categoryLabel}
-                            </span>
+                                </Link>
+                              );
+                            })}
                           </div>
-                          <ArrowRight size={13} className="navbar-search-item-arrow" />
-                        </Link>
-                      ))}
-
-                      <button
-                        type="button"
-                        onClick={handleSearchSubmit}
-                        className="navbar-search-all-btn"
-                      >
-                        <span>View all results for &ldquo;{searchQuery}&rdquo; in Store</span>
-                        <ArrowRight size={13} />
-                      </button>
-                    </>
-                  ) : (
-                    <div className="navbar-search-no-results">
-                      <p>No products matching &ldquo;{searchQuery}&rdquo;</p>
-                      <button
-                        type="button"
-                        onClick={handleSearchSubmit}
-                        className="navbar-search-all-btn"
-                      >
-                        Search across all catalog
-                      </button>
-                    </div>
-                  )}
-                </div>
-              )}
-            </form>
-
-            
-
-            {/* Hamburger Button for Mobile */}
-            <button
-              className={`navbar-hamburger-btn ${mobileMenuOpen ? "is-open" : ""}`}
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle navigation menu"
-              aria-expanded={mobileMenuOpen}
-            >
-              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
-        </div>
-      </nav>
-
-      {/* ── MOBILE MENU DRAWER ── */}
-      {mobileMenuOpen && (
-        <div className="mobile-drawer-backdrop" onClick={() => setMobileMenuOpen(false)}>
-          <div
-            className="mobile-drawer-sheet"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Mobile Drawer Header: Logo + Close Cross Icon */}
-            <div className="mobile-drawer-header">
-              <Link
-                href="/"
-                className="mobile-drawer-logo"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                <Image
-                  src="/assests/logo.png"
-                  alt="NL Healthcare Logo"
-                  width={54}
-                  height={50}
-                  className="mobile-header-logo-img"
-                />
-              </Link>
-
-              <button
-                type="button"
-                className="mobile-drawer-close-btn"
-                onClick={() => setMobileMenuOpen(false)}
-                aria-label="Close mobile navigation menu"
-              >
-                <X size={20} />
-              </button>
+                          <div className="mega-dropdown-footer">
+                            <Link href="#" className="mega-dropdown-footer-link">
+                              <Sparkles size={14} />
+                              <span>Need assistance choosing equipment? Call our healthcare specialists</span>
+                              <ArrowRight size={13} />
+                            </Link>
+                          </div>
+                        </div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
 
-            {/* Mobile Search */}
-            <form onSubmit={handleSearchSubmit} className="mobile-search-wrapper">
-              <Search size={16} className="mobile-search-icon" />
-              <input
-                type="text"
-                placeholder="Search products, equipment..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="mobile-search-input"
-              />
-              <button
-                type="submit"
-                className="mobile-search-submit-btn"
-                aria-label="Search"
+            {/* Right Action Area: Search + Wishlist + Cart + Enquiry CTA */}
+            <div className="navbar-actions-group">
+              {/* Search Input with Live Autocomplete & Submit Handler */}
+              <form
+                ref={searchBoxRef}
+                className="navbar-search-box"
+                onSubmit={handleSearchSubmit}
               >
-                <Search size={15} />
+                <Search size={16} className="search-inline-icon" />
+                <input
+                  type="text"
+                  placeholder="Search equipment, beds, monitors..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onFocus={() => setIsSearchFocused(true)}
+                  className="search-inline-input"
+                  aria-label="Search medical products"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    className="search-clear-inline-btn"
+                    title="Clear search"
+                    aria-label="Clear search"
+                  >
+                    <X size={13} />
+                  </button>
+                )}
+                <button
+                  type="submit"
+                  className="search-inline-btn"
+                  title="Search"
+                  aria-label="Submit search"
+                >
+                  <Search size={15} />
+                </button>
+
+                {/* Live Search Autocomplete Dropdown */}
+                {isSearchFocused && searchQuery.trim().length >= 2 && (
+                  <div className="navbar-search-dropdown">
+                    {matchingProducts.length > 0 ? (
+                      <>
+                        <div className="navbar-search-dropdown-header">
+                          <span>Matching Products ({matchingProducts.length})</span>
+                        </div>
+                        {matchingProducts.map((p) => (
+                          <Link
+                            key={p.id}
+                            href={`/store/${p.category && p.category !== "all" ? p.category : "sales"}/${p.slug || p.id}/`}
+                            onClick={() => {
+                              setIsSearchFocused(false);
+                              setSearchQuery("");
+                            }}
+                            className="navbar-search-dropdown-item"
+                          >
+                            <Image
+                              src={p.image.startsWith("http") ? p.image : encodeURI(p.image)}
+                              alt={p.name}
+                              width={36}
+                              height={36}
+                              className="navbar-search-item-thumb"
+                            />
+                            <div className="navbar-search-item-info">
+                              <span className="navbar-search-item-title">
+                                {p.name}
+                              </span>
+                              <span className="navbar-search-item-cat">
+                                {p.categoryLabel}
+                              </span>
+                            </div>
+                            <ArrowRight size={13} className="navbar-search-item-arrow" />
+                          </Link>
+                        ))}
+
+                        <button
+                          type="button"
+                          onClick={handleSearchSubmit}
+                          className="navbar-search-all-btn"
+                        >
+                          <span>View all results for &ldquo;{searchQuery}&rdquo; in Store</span>
+                          <ArrowRight size={13} />
+                        </button>
+                      </>
+                    ) : (
+                      <div className="navbar-search-no-results">
+                        <p>No products matching &ldquo;{searchQuery}&rdquo;</p>
+                        <button
+                          type="button"
+                          onClick={handleSearchSubmit}
+                          className="navbar-search-all-btn"
+                        >
+                          Search across all catalog
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </form>
+
+
+
+              {/* Hamburger Button for Mobile */}
+              <button
+                className={`navbar-hamburger-btn ${mobileMenuOpen ? "is-open" : ""}`}
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                aria-label="Toggle navigation menu"
+                aria-expanded={mobileMenuOpen}
+              >
+                {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
               </button>
-            </form>
+            </div>
+          </div>
+        </nav>
 
-            {/* Mobile Links */}
-            <ul className="mobile-nav-list">
-              {navLinks.map((item) => {
-                const IconComponent = item.icon;
-                const isExpanded = mobileExpanded === item.label;
-                const isActive = isLinkActive(item.href, item.label);
+        {/* ── MOBILE MENU DRAWER ── */}
+        {mobileMenuOpen && (
+          <div className="mobile-drawer-backdrop" onClick={() => setMobileMenuOpen(false)}>
+            <div
+              className="mobile-drawer-sheet"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Mobile Drawer Header: Logo + Close Cross Icon */}
+              <div className="mobile-drawer-header">
+                <Link
+                  href="/"
+                  className="mobile-drawer-logo"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  <Image
+                    src="/assests/logo.png"
+                    alt="NL Healthcare Logo"
+                    width={54}
+                    height={50}
+                    className="mobile-header-logo-img"
+                  />
+                </Link>
 
-                return (
-                  <li key={item.label} className="mobile-nav-item">
-                    <div
-                      className={`mobile-nav-row ${isActive ? "is-active" : ""}`}
-                      onClick={() => {
-                        if (item.dropdown) {
-                          toggleMobileDropdown(item.label);
-                        } else {
-                          setMobileMenuOpen(false);
-                        }
-                      }}
-                    >
-                      <Link
-                        href={item.href}
-                        className="mobile-link-text-wrap"
-                        onClick={(e) => {
+                <button
+                  type="button"
+                  className="mobile-drawer-close-btn"
+                  onClick={() => setMobileMenuOpen(false)}
+                  aria-label="Close mobile navigation menu"
+                >
+                  <X size={20} />
+                </button>
+              </div>
+
+              {/* Mobile Search */}
+              <form onSubmit={handleSearchSubmit} className="mobile-search-wrapper">
+                <Search size={16} className="mobile-search-icon" />
+                <input
+                  type="text"
+                  placeholder="Search products, equipment..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="mobile-search-input"
+                />
+                <button
+                  type="submit"
+                  className="mobile-search-submit-btn"
+                  aria-label="Search"
+                >
+                  <Search size={15} />
+                </button>
+              </form>
+
+              {/* Mobile Links */}
+              <ul className="mobile-nav-list">
+                {navLinks.map((item) => {
+                  const IconComponent = item.icon;
+                  const isExpanded = mobileExpanded === item.label;
+                  const isActive = isLinkActive(item.href, item.label);
+
+                  return (
+                    <li key={item.label} className="mobile-nav-item">
+                      <div
+                        className={`mobile-nav-row ${isActive ? "is-active" : ""}`}
+                        onClick={() => {
                           if (item.dropdown) {
-                            e.preventDefault();
                             toggleMobileDropdown(item.label);
                           } else {
                             setMobileMenuOpen(false);
                           }
                         }}
                       >
-                        <IconComponent size={18} className="mobile-item-icon" />
-                        <span>{item.label}</span>
-                        {item.badge && (
-                          <span className="nav-badge-pill">{item.badge}</span>
-                        )}
-                      </Link>
-
-                      {item.dropdown && (
-                        <button
-                          type="button"
-                          className="mobile-expand-btn"
-                          aria-label={`Toggle ${item.label} sub-items`}
+                        <Link
+                          href={item.href}
+                          className="mobile-link-text-wrap"
+                          onClick={(e) => {
+                            if (item.dropdown) {
+                              e.preventDefault();
+                              toggleMobileDropdown(item.label);
+                            } else {
+                              setMobileMenuOpen(false);
+                            }
+                          }}
                         >
-                          <ChevronDown
-                            size={16}
-                            className={`mobile-chevron ${isExpanded ? "rotated" : ""}`}
-                          />
-                        </button>
-                      )}
-                    </div>
+                          <IconComponent size={18} className="mobile-item-icon" />
+                          <span>{item.label}</span>
+                          {item.badge && (
+                            <span className="nav-badge-pill">{item.badge}</span>
+                          )}
+                        </Link>
 
-                    {item.dropdown && isExpanded && (
-                      <ul className="mobile-submenu-list">
-                        {item.dropdown.map((subItem) => {
-                          const SubIcon = subItem.icon;
-                          return (
-                            <li key={subItem.name} className="mobile-submenu-item">
-                              <Link
-                                href={subItem.href}
-                                className="mobile-submenu-link"
-                                onClick={() => setMobileMenuOpen(false)}
-                              >
-                                <SubIcon size={16} className="mobile-sub-icon" />
-                                <div className="mobile-sub-content">
-                                  <span className="mobile-sub-name">
-                                    {subItem.name}
-                                  </span>
-                                  {subItem.desc && (
-                                    <span className="mobile-sub-desc">
-                                      {subItem.desc}
+                        {item.dropdown && (
+                          <button
+                            type="button"
+                            className="mobile-expand-btn"
+                            aria-label={`Toggle ${item.label} sub-items`}
+                          >
+                            <ChevronDown
+                              size={16}
+                              className={`mobile-chevron ${isExpanded ? "rotated" : ""}`}
+                            />
+                          </button>
+                        )}
+                      </div>
+
+                      {item.dropdown && isExpanded && (
+                        <ul className="mobile-submenu-list">
+                          {item.dropdown.map((subItem) => {
+                            const SubIcon = subItem.icon;
+                            return (
+                              <li key={subItem.name} className="mobile-submenu-item">
+                                <Link
+                                  href={subItem.href}
+                                  className="mobile-submenu-link"
+                                  onClick={() => setMobileMenuOpen(false)}
+                                >
+                                  <SubIcon size={16} className="mobile-sub-icon" />
+                                  <div className="mobile-sub-content">
+                                    <span className="mobile-sub-name">
+                                      {subItem.name}
                                     </span>
-                                  )}
-                                </div>
-                               
-                              </Link>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
+                                    {subItem.desc && (
+                                      <span className="mobile-sub-desc">
+                                        {subItem.desc}
+                                      </span>
+                                    )}
+                                  </div>
 
-            {/* Mobile Contacts & WhatsApp (In One Row) */}
-            <div className="mobile-drawer-footer">
-              <div className="mobile-footer-actions-row">
-                <a
-                  href="https://wa.me/918380021916"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mobile-footer-wa-btn"
-                >
-                  <FaWhatsapp size={16} />
-                  <span>WhatsApp</span>
-                </a>
+                                </Link>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
 
-                <a href="tel:8380021916" className="mobile-footer-call-btn">
-                  <PhoneCall size={15} />
-                  <span>Call Helpline</span>
-                </a>
-              </div>
+              {/* Mobile Contacts & WhatsApp (In One Row) */}
+              <div className="mobile-drawer-footer">
+                <div className="mobile-footer-actions-row">
+                  <a
+                    href="https://wa.me/919422324446"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mobile-footer-wa-btn"
+                  >
+                    <FaWhatsapp size={16} />
+                    <span>WhatsApp</span>
+                  </a>
 
-              <div className="mobile-address-note">
-                <MapPin size={14} />
-                <span>Swargate, Pune – 411037</span>
+                  <a href="tel:9422324446" className="mobile-footer-call-btn">
+                    <PhoneCall size={15} />
+                    <span>Call Helpline</span>
+                  </a>
+                </div>
+
+                <div className="mobile-address-note">
+                  <MapPin size={14} />
+                  <span>Swargate, Pune – 411037</span>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      )}
-    </header>
-  </>
+        )}
+      </header>
+    </>
   );
 }

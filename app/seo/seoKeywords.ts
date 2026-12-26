@@ -531,7 +531,7 @@ export const PAGE_SEO_CONFIG: Record<string, PageSeoConfig> = {
   },
   contactUs: {
     title: "Contact NL Healthcare Pune – Swargate Office & 24/7 Helpline",
-    description: "Contact NL Healthcare Pune for urgent hospital equipment rental and delivery. Call 8380-021916 / 020 24420606 or visit our Swargate Pune center.",
+    description: "Contact NL Healthcare Pune for urgent hospital equipment rental and delivery. Call 9422324446 or visit our Swargate Pune center.",
     keywords: [
       ...GLOBAL_BRAND_KEYWORDS,
       "NL Healthcare pune contact number",
@@ -721,158 +721,158 @@ export function getProductSeoMetadata(product: {
 // ── 8. GOOGLE SCHEMA.ORG JSON-LD STRUCTURED DATA (SEO + GEO FOR AI SEARCH) ──
 export const LOCAL_BUSINESS_JSON_LD = {
   "@context": "https://schema.org",
-    "@graph": [
-      {
+  "@graph": [
+    {
       "@type": ["MedicalBusiness", "LocalBusiness"],
-          "@id": "https://nlhealthcarepune.com/#organization",
-          "name": "NL Healthcare Pune",
-          "alternateName": [
-            "NLHealth",
-            "NL Health",
-            "NLHealthcare",
-            "NL Health Care",
-            "NL Healthcare Swargate",
-            "N L Healthcare Pune"
-          ],
+      "@id": "https://nlhealthcarepune.com/#organization",
+      "name": "NL Healthcare Pune",
+      "alternateName": [
+        "NLHealth",
+        "NL Health",
+        "NLHealthcare",
+        "NL Health Care",
+        "NL Healthcare Swargate",
+        "N L Healthcare Pune"
+      ],
       "url": "https://nlhealthcarepune.com",
-          "logo": "https://nlhealthcarepune.com/assests/logo.png",
-          "image": "https://nlhealthcarepune.com/assests/logo.png",
-          "description": "NL Healthcare Pune (NLHealth) provides hospital beds on rent and sale, electric & manual ICU beds, oxygen concentrators, BiPAP/CPAP machines, wheelchairs, walkers, air beds, and complete home ICU setups with same-day doorstep delivery across Pune & PCMC.",
-          "telephone": "+91-8380021916",
-          "email": "satararoad.nl@gmail.com",
-          "priceRange": "₹₹",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Survey No. 30, Laxmi Narayan Apartment, Velenkar Colony, Behind Laxmi Narayan Theatre, Swargate",
-            "addressLocality": "Pune",
-            "addressRegion": "Maharashtra",
-            "postalCode": "411037",
-            "addressCountry": "IN"
-          },
+      "logo": "https://nlhealthcarepune.com/assests/logo.png",
+      "image": "https://nlhealthcarepune.com/assests/logo.png",
+      "description": "NL Healthcare Pune (NLHealth) provides hospital beds on rent and sale, electric & manual ICU beds, oxygen concentrators, BiPAP/CPAP machines, wheelchairs, walkers, air beds, and complete home ICU setups with same-day doorstep delivery across Pune & PCMC.",
+      "telephone": "+91-9422324446",
+      "email": "tusharlahoti.nl@gmail.com",
+      "priceRange": "₹₹",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Survey No. 30, Laxmi Narayan Apartment, Velenkar Colony, Behind Laxmi Narayan Theatre, Swargate",
+        "addressLocality": "Pune",
+        "addressRegion": "Maharashtra",
+        "postalCode": "411037",
+        "addressCountry": "IN"
+      },
       "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": 18.5018,
-            "longitude": 73.8636
-          },
+        "@type": "GeoCoordinates",
+        "latitude": 18.5018,
+        "longitude": 73.8636
+      },
       "serviceArea": {
-            "@type": "GeoCircle",
-            "geoMidpoint": {
-              "@type": "GeoCoordinates",
-              "latitude": 18.5018,
-              "longitude": 73.8636
-            },
-            "geoRadius": "35000"
-          },
-          "openingHoursSpecification": [
-            {
-              "@type": "OpeningHoursSpecification",
-              "dayOfWeek": [
-                "Monday",
-                "Tuesday",
-                "Wednesday",
-                "Thursday",
-                "Friday",
-                "Saturday",
-                "Sunday"
-              ],
-              "opens": "09:00",
-              "closes": "21:00"
-            }
+        "@type": "GeoCircle",
+        "geoMidpoint": {
+          "@type": "GeoCoordinates",
+          "latitude": 18.5018,
+          "longitude": 73.8636
+        },
+        "geoRadius": "35000"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
           ],
-          "areaServed": [
-            "Pune",
-            "PCMC",
-            "Swargate",
-            "Satara Road",
-            "Katraj",
-            "Bibwewadi",
-            "Kondhwa",
-            "Dhankawadi",
-            "Kothrud",
-            "Karve Nagar",
-            "Sinhagad Road",
-            "Aundh",
-            "Baner",
-            "Balewadi",
-            "Wakad",
-            "Hinjawadi",
-            "Pimpri",
-            "Chinchwad",
-            "Pimple Saudagar",
-            "Hadapsar",
-            "Kharadi",
-            "Viman Nagar",
-            "Camp",
-            "Deccan",
-            "Shivajinagar"
-          ],
-          "knowsAbout": [
-            "Hospital Beds on Rent in Pune",
-            "Electric and Manual ICU Beds",
-            "Home ICU Setup in Pune and PCMC",
-            "Oxygen Concentrators and Oxygen Cylinders on Rent",
-            "BiPAP and CPAP Machines on Rent",
-            "Manual and Electric Wheelchairs",
-            "Air Beds and Anti-Bedsore Mattresses",
-            "Walkers, Crutches, Commode Chairs and Fall Prevention Aids",
-            "Patient Monitors, Suction Machines, DVT Pumps and CPM Machines"
-          ],
-          "hasOfferCatalog": {
-            "@type": "OfferCatalog",
+          "opens": "09:00",
+          "closes": "21:00"
+        }
+      ],
+      "areaServed": [
+        "Pune",
+        "PCMC",
+        "Swargate",
+        "Satara Road",
+        "Katraj",
+        "Bibwewadi",
+        "Kondhwa",
+        "Dhankawadi",
+        "Kothrud",
+        "Karve Nagar",
+        "Sinhagad Road",
+        "Aundh",
+        "Baner",
+        "Balewadi",
+        "Wakad",
+        "Hinjawadi",
+        "Pimpri",
+        "Chinchwad",
+        "Pimple Saudagar",
+        "Hadapsar",
+        "Kharadi",
+        "Viman Nagar",
+        "Camp",
+        "Deccan",
+        "Shivajinagar"
+      ],
+      "knowsAbout": [
+        "Hospital Beds on Rent in Pune",
+        "Electric and Manual ICU Beds",
+        "Home ICU Setup in Pune and PCMC",
+        "Oxygen Concentrators and Oxygen Cylinders on Rent",
+        "BiPAP and CPAP Machines on Rent",
+        "Manual and Electric Wheelchairs",
+        "Air Beds and Anti-Bedsore Mattresses",
+        "Walkers, Crutches, Commode Chairs and Fall Prevention Aids",
+        "Patient Monitors, Suction Machines, DVT Pumps and CPM Machines"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
         "name": "Medical & Hospital Equipment Rental and Sales in Pune & PCMC",
-            "itemListElement": [
-              {
-                "@type": "OfferCatalog",
-                "name": "Hospital Beds on Rent & Sale (Fowler, Semi-Fowler, Electric 3 & 5 Function ICU Beds)"
-              },
-              {
-                "@type": "OfferCatalog",
-                "name": "Oxygen Concentrators (5 Ltr), Oxygen Cylinders & BiPAP / CPAP Machines"
-              },
-              {
-                "@type": "OfferCatalog",
-                "name": "Electric & Manual Wheelchairs, Commode Wheelchairs & Walkers"
-              },
-              {
-                "@type": "OfferCatalog",
-                "name": "Home ICU Setup, Multipara Patient Monitors, Suction & DVT Pumps"
-              },
-              {
-                "@type": "OfferCatalog",
-                "name": "Air Beds, Commode Raisers, Fall Prevention & Physiotherapy CPM Machines"
-              }
-            ]
+        "itemListElement": [
+          {
+            "@type": "OfferCatalog",
+            "name": "Hospital Beds on Rent & Sale (Fowler, Semi-Fowler, Electric 3 & 5 Function ICU Beds)"
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Oxygen Concentrators (5 Ltr), Oxygen Cylinders & BiPAP / CPAP Machines"
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Electric & Manual Wheelchairs, Commode Wheelchairs & Walkers"
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Home ICU Setup, Multipara Patient Monitors, Suction & DVT Pumps"
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Air Beds, Commode Raisers, Fall Prevention & Physiotherapy CPM Machines"
           }
-    },
-  {
-    "@type": "FAQPage",
-    "@id": "https://nlhealthcarepune.com/#faq",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Where can I get hospital beds on rent in Pune and PCMC?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "NL Healthcare Pune (nlhealthcarepune.com), located near Swargate in Pune, provides manual Fowler beds, Semi-Fowler beds, and motorised 3-function and 5-function electric hospital beds on rent and sale with same-day doorstep delivery and installation across Pune and PCMC."
-          }
-      },
-      {
-        "@type": "Question",
-        "name": "What medical equipment is available on rent at NL Healthcare Pune?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "NL Healthcare Pune offers hospital beds, oxygen concentrators (5 Ltr), oxygen cylinders, BiPAP and CPAP machines, wheelchairs (manual, commode, and electric), walkers, crutches, air beds, suction machines, patient monitors, DVT pumps, CPM machines, and complete home ICU setups on monthly or short-term rent and purchase."
-          }
-      },
-      {
-        "@type": "Question",
-        "name": "Does NL Healthcare Pune deliver hospital equipment near me on the same day?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. NL Healthcare Pune provides fast same-day delivery and setup across Swargate, Kothrud, Baner, Balewadi, Aundh, Wakad, Hinjewadi, Hadapsar, Viman Nagar, Kharadi, Katraj, Satara Road, Pimpri, and Chinchwad. Call +91-8380021916 for urgent home healthcare equipment."
-          }
+        ]
       }
-    ]
-  }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://nlhealthcarepune.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Where can I get hospital beds on rent in Pune and PCMC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "NL Healthcare Pune (nlhealthcarepune.com), located near Swargate in Pune, provides manual Fowler beds, Semi-Fowler beds, and motorised 3-function and 5-function electric hospital beds on rent and sale with same-day doorstep delivery and installation across Pune and PCMC."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What medical equipment is available on rent at NL Healthcare Pune?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "NL Healthcare Pune offers hospital beds, oxygen concentrators (5 Ltr), oxygen cylinders, BiPAP and CPAP machines, wheelchairs (manual, commode, and electric), walkers, crutches, air beds, suction machines, patient monitors, DVT pumps, CPM machines, and complete home ICU setups on monthly or short-term rent and purchase."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does NL Healthcare Pune deliver hospital equipment near me on the same day?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. NL Healthcare Pune provides fast same-day delivery and setup across Swargate, Kothrud, Baner, Balewadi, Aundh, Wakad, Hinjewadi, Hadapsar, Viman Nagar, Kharadi, Katraj, Satara Road, Pimpri, and Chinchwad. Call +91-9422324446 for urgent home healthcare equipment."
+          }
+        }
+      ]
+    }
   ]
 };

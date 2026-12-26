@@ -159,8 +159,8 @@ export default function FloatingEnquiryWidget() {
         (catalogItem?.isRental && catalogItem?.isSale
           ? "Rent & Sale Available"
           : catalogItem?.isRental
-          ? "Available on Rent"
-          : "Available for Purchase");
+            ? "Available on Rent"
+            : "Available for Purchase");
 
       return {
         slug,
@@ -285,7 +285,7 @@ export default function FloatingEnquiryWidget() {
       setEnquirySlugs([]);
       try {
         localStorage.setItem("nl_enquiry_list", JSON.stringify([]));
-      } catch {}
+      } catch { }
       window.dispatchEvent(new Event("nl_enquiry_updated"));
     };
 
@@ -364,7 +364,7 @@ export default function FloatingEnquiryWidget() {
             "nl_submitted_enquiries",
             JSON.stringify(storedLeads)
           );
-        } catch {}
+        } catch { }
         markSuccessAndReset();
       }
     } catch {
@@ -378,7 +378,7 @@ export default function FloatingEnquiryWidget() {
           "nl_submitted_enquiries",
           JSON.stringify(storedLeads)
         );
-      } catch {}
+      } catch { }
       markSuccessAndReset();
     } finally {
       setIsSubmitting(false);
@@ -419,18 +419,18 @@ export default function FloatingEnquiryWidget() {
       >
         {/* Call Us Button */}
         <a
-          href="tel:+918380021916"
+          href="tel:+919422324446"
           className="nl-floating-btn nl-floating-phone"
-          title="Direct Helpline: 8380-021916 / 020 24420606"
+          title="Direct Helpline: 9422324446"
           aria-label="Call NL Hea🔒 Direct dispatch to NL Healthcare Pune management & email inbox.lthcare Pune"
         >
           <Phone size={21} className="nl-floating-icon" />
-          <span className="nl-floating-tooltip">Call: 8380-021916</span>
+          <span className="nl-floating-tooltip">Call: 9422324446</span>
         </a>
 
         {/* WhatsApp Chat Button */}
         <a
-          href={`https://wa.me/918380021916?text=${encodeURIComponent(
+          href={`https://wa.me/919422324446?text=${encodeURIComponent(
             "Hello NL Healthcare Pune, I would like to enquire about hospital equipment rental and purchase options."
           )}`}
           target="_blank"
@@ -498,7 +498,7 @@ export default function FloatingEnquiryWidget() {
                     {enquiryItems.length === 1 ? "Item" : "Items"}
                   </span>
                 </div>
-               
+
               </div>
 
               <button
@@ -525,18 +525,18 @@ export default function FloatingEnquiryWidget() {
                   </h3>
                   <p className="nl-drawer-success-text">
                     Thank you, <strong>{submittedCustomer?.name || "Customer"}</strong>. Your enquiry details have been sent to our team at{" "}
-                    <strong>satararoad.nl@gmail.com</strong>.
+                    <strong>tusharlahoti.nl@gmail.com</strong>.
                   </p>
                   <p className="nl-drawer-success-sub">
                     Our team will contact you at{" "}
                     <strong>{submittedCustomer?.phone}</strong> shortly to confirm pricing &amp; availability.
                   </p>
 
-                 
+
 
                   <div className="nl-drawer-success-actions">
                     <a
-                      href={`https://wa.me/918380021916?text=${encodeURIComponent(
+                      href={`https://wa.me/919422324446?text=${encodeURIComponent(
                         (() => {
                           let text = `*New Customer Enquiry - NL Healthcare Pune*\n\n`;
                           text += `*Customer Details:*\n`;
@@ -824,7 +824,7 @@ export default function FloatingEnquiryWidget() {
                       </button>
 
                       <a
-                        href={`https://wa.me/918380021916?text=${waEnquiryText}`}
+                        href={`https://wa.me/919422324446?text=${waEnquiryText}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="nl-drawer-btn-wa-direct"
@@ -835,7 +835,7 @@ export default function FloatingEnquiryWidget() {
                       </a>
                     </div>
 
-                    
+
                   </form>
                 </>
               )}
