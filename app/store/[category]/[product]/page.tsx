@@ -74,7 +74,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { category, product: productSlug } = await params;
+  const { product: productSlug } = await params;
   const product = getProductBySlug(productSlug);
 
   if (!product) {
@@ -83,13 +83,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  const baseMetadata = getProductSeoMetadata(product);
-  return {
-    ...baseMetadata,
-    alternates: {
-      canonical: `https://nlhealthcarepune.com/store/${category}/${product.slug}/`,
-    },
-  };
+  return getProductSeoMetadata(product);
 }
 
 export default async function StoreProductPage({ params }: PageProps) {

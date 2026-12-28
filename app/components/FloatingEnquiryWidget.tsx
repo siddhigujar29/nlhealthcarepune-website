@@ -11,6 +11,7 @@ import {
   Send,
   Trash2,
   ArrowRight,
+  ArrowUp,
   Loader2,
   Sparkles,
   CheckCircle2,
@@ -63,6 +64,20 @@ export default function FloatingEnquiryWidget() {
   });
 
   const drawerRef = useRef<HTMLDivElement>(null);
+  const [showScrollTop, setShowScrollTop] = useState<boolean>(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setShowScrollTop(window.scrollY > 200);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   // ── 1. SYNC ENQUIRY LIST FROM LOCALSTORAGE ──
   const syncEnquiryList = () => {
@@ -411,18 +426,18 @@ export default function FloatingEnquiryWidget() {
   return (
     <>
       {/* ══════════════════════════════════════════════════════════════════════════
-          1. FLOATING ACTION STACK (Fixed in Bottom-Right Corner of Every Page)
+          1A. LEFT FLOATING STACK (Call & WhatsApp in Bottom-Left Corner)
           ══════════════════════════════════════════════════════════════════════════ */}
       <aside
-        className="nl-floating-stack"
-        aria-label="Quick Contact & Enquiry Actions"
+        className="nl-floating-stack nl-floating-stack-left"
+        aria-label="Quick Call & WhatsApp Actions"
       >
         {/* Call Us Button */}
         <a
           href="tel:+919422324446"
           className="nl-floating-btn nl-floating-phone"
           title="Direct Helpline: 9422324446"
-          aria-label="Call NL Hea🔒 Direct dispatch to NL Healthcare Pune management & email inbox.lthcare Pune"
+          aria-label="Call NL Healthcare Pune"
         >
           <Phone size={21} className="nl-floating-icon" />
           <span className="nl-floating-tooltip">Call: 9422324446</span>
@@ -442,6 +457,28 @@ export default function FloatingEnquiryWidget() {
           <FaWhatsapp size={23} className="nl-floating-icon" />
           <span className="nl-floating-tooltip">WhatsApp Us</span>
         </a>
+      </aside>
+
+      {/* ══════════════════════════════════════════════════════════════════════════
+          1B. RIGHT FLOATING STACK (Scroll-to-Top & Enquiry Cart in Bottom-Right)
+          ══════════════════════════════════════════════════════════════════════════ */}
+      <aside
+        className="nl-floating-stack nl-floating-stack-right"
+        aria-label="Scroll to Top & Enquiry Cart"
+      >
+        {/* Scroll to Top Button */}
+        {showScrollTop && (
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className="nl-floating-btn nl-floating-top"
+            title="Scroll to Top"
+            aria-label="Scroll to Top"
+          >
+            <ArrowUp size={21} className="nl-floating-icon" />
+            <span className="nl-floating-tooltip">Back to Top</span>
+          </button>
+        )}
 
         {/* Floating Cart / Enquiry Basket Button */}
         <button

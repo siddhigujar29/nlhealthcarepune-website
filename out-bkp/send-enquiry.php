@@ -2,9 +2,10 @@
 /**
  * NL Healthcare Pune – Enquiry Form Handler & Mailer
  * Target Emails:
- *   1. satararoad.nl@gmail.com (Primary Management)
- *   2. gujarsiddhi2003@gmail.com (Confirmation & Tracking)
- *   3. Customer email (Confirmation copy)
+ *   1. tusharlahoti.nl@gmail.com (Primary Management)
+ *   2. idealocean.india@gmail.com (Management / Tracking)
+ *   3. gujarsiddhi2003@gmail.com (Confirmation & Tracking)
+ *   4. Customer email (Confirmation copy)
  *
  * Hosted at: https://idealocean.tech/nlhealthcarepune/send-enquiry.php
  * Handles enquiries from the Enquiry Cart Drawer.
@@ -18,18 +19,18 @@ header('Content-Type: application/json; charset=UTF-8');
 
 // Handle preflight OPTIONS request
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-    http_response_code(200);
-    exit();
+  http_response_code(200);
+  exit();
 }
 
 // Ensure POST request
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    http_response_code(405);
-    echo json_encode([
-        'success' => false,
-        'message' => 'Method Not Allowed. Please send a POST request.'
-    ]);
-    exit();
+  http_response_code(405);
+  echo json_encode([
+    'success' => false,
+    'message' => 'Method Not Allowed. Please send a POST request.'
+  ]);
+  exit();
 }
 
 // ── 2. PARSE INPUT DATA ──
@@ -37,91 +38,91 @@ $rawInput = file_get_contents('php://input');
 $data = json_decode($rawInput, true);
 
 if (!is_array($data) || empty($data)) {
-    $data = $_POST;
+  $data = $_POST;
 }
 
-$name     = isset($data['name']) ? trim($data['name']) : '';
-$email    = isset($data['email']) ? trim($data['email']) : '';
-$phone    = isset($data['phone']) ? trim($data['phone']) : '';
-$area     = isset($data['area']) ? trim($data['area']) : '';
-$subject  = isset($data['subject']) ? trim($data['subject']) : 'New Equipment Enquiry from Website';
-$message  = isset($data['message']) ? trim($data['message']) : '';
-$source   = isset($data['source']) ? trim($data['source']) : 'Website Lead';
+$name = isset($data['name']) ? trim($data['name']) : '';
+$email = isset($data['email']) ? trim($data['email']) : '';
+$phone = isset($data['phone']) ? trim($data['phone']) : '';
+$area = isset($data['area']) ? trim($data['area']) : '';
+$subject = isset($data['subject']) ? trim($data['subject']) : 'New Equipment Enquiry from Website';
+$message = isset($data['message']) ? trim($data['message']) : '';
+$source = isset($data['source']) ? trim($data['source']) : 'Website Lead';
 $products = isset($data['products']) && is_array($data['products']) ? $data['products'] : [];
 
 // ── 3. BASIC VALIDATION ──
 // Name and Phone are required; Email is optional on Contact Us page
 if (empty($name) || empty($phone)) {
-    http_response_code(400);
-    echo json_encode([
-        'success' => false,
-        'message' => 'Please provide your Full Name and Mobile Number.'
-    ]);
-    exit();
+  http_response_code(400);
+  echo json_encode([
+    'success' => false,
+    'message' => 'Please provide your Full Name and Mobile Number.'
+  ]);
+  exit();
 }
 
 if (!empty($email) && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    http_response_code(400);
-    echo json_encode([
-        'success' => false,
-        'message' => 'Please provide a valid email address.'
-    ]);
-    exit();
+  http_response_code(400);
+  echo json_encode([
+    'success' => false,
+    'message' => 'Please provide a valid email address.'
+  ]);
+  exit();
 }
 
 // ── 4. SANITIZE DATA ──
-$safeName    = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
-$safeEmail   = !empty($email) ? htmlspecialchars($email, ENT_QUOTES, 'UTF-8') : 'Not Provided';
-$safePhone   = htmlspecialchars($phone, ENT_QUOTES, 'UTF-8');
-$safeArea    = htmlspecialchars($area, ENT_QUOTES, 'UTF-8');
+$safeName = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
+$safeEmail = !empty($email) ? htmlspecialchars($email, ENT_QUOTES, 'UTF-8') : 'Not Provided';
+$safePhone = htmlspecialchars($phone, ENT_QUOTES, 'UTF-8');
+$safeArea = htmlspecialchars($area, ENT_QUOTES, 'UTF-8');
 $safeSubject = htmlspecialchars($subject, ENT_QUOTES, 'UTF-8');
-$safeSource  = htmlspecialchars($source, ENT_QUOTES, 'UTF-8');
+$safeSource = htmlspecialchars($source, ENT_QUOTES, 'UTF-8');
 $safeMessage = !empty($message) ? nl2br(htmlspecialchars($message, ENT_QUOTES, 'UTF-8')) : '<em>No additional message provided</em>';
 
-$dateStr     = date('d M Y, h:i A') . ' (IST)';
-$clientIp    = isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : 'Unknown';
+$dateStr = date('d M Y, h:i A') . ' (IST)';
+$clientIp = isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : 'Unknown';
 
 // ── 5. BUILD PRODUCTS HTML TABLE (IF ANY) ──
 $productsHtml = '';
 $productCount = count($products);
 
 if ($productCount > 0) {
-    $productsHtml .= '<table style="width: 100%; border-collapse: collapse; margin-top: 14px; font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Arial, sans-serif;">';
-    $productsHtml .= '<thead><tr style="background-color: #1f0b3e; color: #ffffff; text-align: left;">';
-    $productsHtml .= '<th style="padding: 10px 14px; font-size: 13px; text-transform: uppercase;">Product Details</th>';
-    $productsHtml .= '<th style="padding: 10px 14px; font-size: 13px; text-transform: uppercase; text-align: right;">Availability / Price</th>';
-    $productsHtml .= '</tr></thead><tbody>';
+  $productsHtml .= '<table style="width: 100%; border-collapse: collapse; margin-top: 14px; font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Arial, sans-serif;">';
+  $productsHtml .= '<thead><tr style="background-color: #1f0b3e; color: #ffffff; text-align: left;">';
+  $productsHtml .= '<th style="padding: 10px 14px; font-size: 13px; text-transform: uppercase;">Product Details</th>';
+  $productsHtml .= '<th style="padding: 10px 14px; font-size: 13px; text-transform: uppercase; text-align: right;">Availability / Price</th>';
+  $productsHtml .= '</tr></thead><tbody>';
 
-    $i = 0;
-    foreach ($products as $prod) {
-        $pTitle = isset($prod['title']) ? htmlspecialchars($prod['title'], ENT_QUOTES, 'UTF-8') : (isset($prod['name']) ? htmlspecialchars($prod['name'], ENT_QUOTES, 'UTF-8') : 'Equipment Item');
-        $pPrice = isset($prod['price']) && !empty($prod['price']) ? htmlspecialchars($prod['price'], ENT_QUOTES, 'UTF-8') : (isset($prod['displayPrice']) && !empty($prod['displayPrice']) ? htmlspecialchars($prod['displayPrice'], ENT_QUOTES, 'UTF-8') : 'Contact for Quote');
-        $pCat   = isset($prod['category']) ? htmlspecialchars($prod['category'], ENT_QUOTES, 'UTF-8') : (isset($prod['categoryLabel']) ? htmlspecialchars($prod['categoryLabel'], ENT_QUOTES, 'UTF-8') : 'Medical Equipment');
-        $pNote  = isset($prod['note']) && !empty(trim($prod['note'])) ? htmlspecialchars(trim($prod['note']), ENT_QUOTES, 'UTF-8') : '';
+  $i = 0;
+  foreach ($products as $prod) {
+    $pTitle = isset($prod['title']) ? htmlspecialchars($prod['title'], ENT_QUOTES, 'UTF-8') : (isset($prod['name']) ? htmlspecialchars($prod['name'], ENT_QUOTES, 'UTF-8') : 'Equipment Item');
+    $pPrice = isset($prod['price']) && !empty($prod['price']) ? htmlspecialchars($prod['price'], ENT_QUOTES, 'UTF-8') : (isset($prod['displayPrice']) && !empty($prod['displayPrice']) ? htmlspecialchars($prod['displayPrice'], ENT_QUOTES, 'UTF-8') : 'Contact for Quote');
+    $pCat = isset($prod['category']) ? htmlspecialchars($prod['category'], ENT_QUOTES, 'UTF-8') : (isset($prod['categoryLabel']) ? htmlspecialchars($prod['categoryLabel'], ENT_QUOTES, 'UTF-8') : 'Medical Equipment');
+    $pNote = isset($prod['note']) && !empty(trim($prod['note'])) ? htmlspecialchars(trim($prod['note']), ENT_QUOTES, 'UTF-8') : '';
 
-        $rowBg = ($i % 2 === 0) ? '#ffffff' : '#f8fafc';
-        $productsHtml .= '<tr style="background-color: ' . $rowBg . '; border-bottom: 1px solid #e2e8f0;">';
-        $productsHtml .= '<td style="padding: 12px 14px; vertical-align: top;">';
-        $productsHtml .= '<strong style="color: #1f0b3e; font-size: 14px;">' . $pTitle . '</strong>';
-        if (!empty($pCat)) {
-            $productsHtml .= '<br><span style="color: #64748b; font-size: 12px;">Category: ' . $pCat . '</span>';
-        }
-        if (!empty($pNote)) {
-            $productsHtml .= '<br><span style="color: #ea580c; font-size: 12px; font-weight: 600;">Note: ' . $pNote . '</span>';
-        }
-        $productsHtml .= '</td>';
-        $productsHtml .= '<td style="padding: 12px 14px; vertical-align: top; text-align: right;">';
-        $productsHtml .= '<strong style="color: #ea580c; font-size: 13.5px;">' . $pPrice . '</strong>';
-        $productsHtml .= '</td>';
-        $productsHtml .= '</tr>';
-        $i++;
+    $rowBg = ($i % 2 === 0) ? '#ffffff' : '#f8fafc';
+    $productsHtml .= '<tr style="background-color: ' . $rowBg . '; border-bottom: 1px solid #e2e8f0;">';
+    $productsHtml .= '<td style="padding: 12px 14px; vertical-align: top;">';
+    $productsHtml .= '<strong style="color: #1f0b3e; font-size: 14px;">' . $pTitle . '</strong>';
+    if (!empty($pCat)) {
+      $productsHtml .= '<br><span style="color: #64748b; font-size: 12px;">Category: ' . $pCat . '</span>';
     }
-    $productsHtml .= '</tbody></table>';
+    if (!empty($pNote)) {
+      $productsHtml .= '<br><span style="color: #ea580c; font-size: 12px; font-weight: 600;">Note: ' . $pNote . '</span>';
+    }
+    $productsHtml .= '</td>';
+    $productsHtml .= '<td style="padding: 12px 14px; vertical-align: top; text-align: right;">';
+    $productsHtml .= '<strong style="color: #ea580c; font-size: 13.5px;">' . $pPrice . '</strong>';
+    $productsHtml .= '</td>';
+    $productsHtml .= '</tr>';
+    $i++;
+  }
+  $productsHtml .= '</tbody></table>';
 }
 
 $areaRowHtml = '';
 if (!empty($safeArea)) {
-    $areaRowHtml = <<<AROW
+  $areaRowHtml = <<<AROW
     <tr>
       <td style="padding: 7px 0; color: #64748b; font-size: 13px; font-weight: 600;">Pune Area:</td>
       <td style="padding: 7px 0; color: #1e293b; font-size: 13.5px; font-weight: 600;">📍 {$safeArea}</td>
@@ -131,7 +132,7 @@ AROW;
 
 $productsSectionHtml = '';
 if ($productCount > 0) {
-    $productsSectionHtml = <<<PHTML
+  $productsSectionHtml = <<<PHTML
     <!-- ENQUIRED PRODUCTS SECTION -->
     <h2 style="color: #1f0b3e; font-size: 15px; margin: 16px 0 6px 0; border-bottom: 2px solid #ea580c; padding-bottom: 5px; display: inline-block;">
       Enquired Products ({$productCount})
@@ -139,7 +140,7 @@ if ($productCount > 0) {
     {$productsHtml}
 PHTML;
 } else {
-    $productsHtml = '<p style="color: #64748b; font-style: italic; margin-top: 8px;">General Equipment Enquiry</p>';
+  $productsHtml = '<p style="color: #64748b; font-style: italic; margin-top: 8px;">General Equipment Enquiry</p>';
 }
 
 // ── 6. ASSEMBLE FULL HTML EMAIL BODY (Direct to Inbox Design with Logo) ──
@@ -249,8 +250,8 @@ $htmlBody = <<<HTML
             <td style="background-color: #1f0b3e; color: #cbd5e1; padding: 20px 28px; font-size: 12px; line-height: 1.6; text-align: center;">
               <strong style="color: #ffffff; font-size: 13px;">NL Healthcare Pune</strong><br>
               Survey No. 30, Laxmi Narayan Apartment, Swargate, Pune - 411037<br>
-              Helpline: <a href="tel:+918380021916" style="color: #fbd5c0; text-decoration: none;">+91 8380-021916</a> / <a href="tel:02024420606" style="color: #fbd5c0; text-decoration: none;">020 24420606</a><br>
-              Notifications sent to: <strong>satararoad.nl@gmail.com</strong>
+              Helpline: <a href="tel:+919422324446" style="color: #fbd5c0; text-decoration: none;">+91 9422324446</a> / <a href="tel:02024420606" style="color: #fbd5c0; text-decoration: none;">020 24420606</a><br>
+              Notifications sent to: <strong>tusharlahoti.nl@gmail.com, idealocean.india@gmail.com</strong>
             </td>
           </tr>
 
@@ -264,27 +265,28 @@ HTML;
 
 // ── 7. EMAIL CONFIGURATION & HEADERS ──
 $recipients = [
-    'satararoad.nl@gmail.com',
-    'gujarsiddhi2003@gmail.com'
+  'tusharlahoti.nl@gmail.com',
+  'idealocean.india@gmail.com',
+  'gujarsiddhi2003@gmail.com'
 ];
 
 // If customer typed a valid email, also send them a confirmation copy
 if (!empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    if (!in_array($email, $recipients)) {
-        $recipients[] = $email;
-    }
+  if (!in_array($email, $recipients)) {
+    $recipients[] = $email;
+  }
 }
 
 // Subject: if custom subject provided, include it clearly
 $emailSubj = !empty($safeSubject) && $safeSubject !== 'New Equipment Enquiry from Website'
-    ? 'NL Healthcare: ' . $safeSubject . ' - ' . $safeName . ' (' . $safePhone . ')'
-    : 'NL Healthcare Enquiry: ' . $safeName . ' (' . $safePhone . ')';
+  ? 'NL Healthcare: ' . $safeSubject . ' - ' . $safeName . ' (' . $safePhone . ')'
+  : 'NL Healthcare Enquiry: ' . $safeName . ' (' . $safePhone . ')';
 
 // Detect domain dynamically from host (nlhealthcarepune.com)
 $hostDomain = !empty($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : (!empty($_SERVER['SERVER_NAME']) ? $_SERVER['SERVER_NAME'] : 'nlhealthcarepune.com');
 $hostDomain = preg_replace('/:\d+$/', '', $hostDomain);
 if ($hostDomain === 'localhost' || $hostDomain === '127.0.0.1' || empty($hostDomain)) {
-    $hostDomain = 'nlhealthcarepune.com';
+  $hostDomain = 'nlhealthcarepune.com';
 }
 
 $fromEmail = 'info@' . $hostDomain;
@@ -294,9 +296,9 @@ $baseHeaders[] = 'MIME-Version: 1.0';
 $baseHeaders[] = 'Content-Type: text/html; charset=UTF-8';
 $baseHeaders[] = 'From: NL Healthcare Pune <' . $fromEmail . '>';
 if (!empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    $baseHeaders[] = 'Reply-To: ' . $safeName . ' <' . $email . '>';
+  $baseHeaders[] = 'Reply-To: ' . $safeName . ' <' . $email . '>';
 } else {
-    $baseHeaders[] = 'Reply-To: satararoad.nl@gmail.com';
+  $baseHeaders[] = 'Reply-To: tusharlahoti.nl@gmail.com';
 }
 $baseHeaders[] = 'Return-Path: <' . $fromEmail . '>';
 $baseHeaders[] = 'X-Mailer: PHP/' . phpversion();
@@ -306,49 +308,49 @@ $sentResults = [];
 $mailSent = false;
 
 foreach ($recipients as $to) {
-    if (empty($to) || !filter_var($to, FILTER_VALIDATE_EMAIL)) {
-        continue;
-    }
-    try {
-        // Unique Message-ID per recipient so Gmail never flags as duplicate replay
-        $headers = $baseHeaders;
-        $headers[] = 'Message-ID: <' . time() . '.' . md5(uniqid($to, true)) . '@' . $hostDomain . '>';
-        $headersStr = implode("\r\n", $headers);
+  if (empty($to) || !filter_var($to, FILTER_VALIDATE_EMAIL)) {
+    continue;
+  }
+  try {
+    // Unique Message-ID per recipient so Gmail never flags as duplicate replay
+    $headers = $baseHeaders;
+    $headers[] = 'Message-ID: <' . time() . '.' . md5(uniqid($to, true)) . '@' . $hostDomain . '>';
+    $headersStr = implode("\r\n", $headers);
 
-        $status = @mail($to, $emailSubj, $htmlBody, $headersStr, '-f' . $fromEmail);
-        $sentResults[$to] = $status;
-        if ($status) {
-            $mailSent = true;
-        }
-    } catch (Exception $e) {
-        $sentResults[$to] = false;
+    $status = @mail($to, $emailSubj, $htmlBody, $headersStr, '-f' . $fromEmail);
+    $sentResults[$to] = $status;
+    if ($status) {
+      $mailSent = true;
     }
+  } catch (Exception $e) {
+    $sentResults[$to] = false;
+  }
 }
 
 // ── 9. PERSISTENT LOCAL BACKUP LOG ──
 $logFile = __DIR__ . '/enquiry_submissions.log';
 $logEntry = [
-    'timestamp'    => date('Y-m-d H:i:s'),
-    'name'         => $safeName,
-    'email'        => $safeEmail,
-    'phone'        => $safePhone,
-    'subject'      => $safeSubject,
-    'message'      => $message,
-    'products'     => $products,
-    'recipients'   => $recipients,
-    'sent_results' => $sentResults,
-    'mail_sent'    => $mailSent,
-    'client_ip'    => $clientIp,
+  'timestamp' => date('Y-m-d H:i:s'),
+  'name' => $safeName,
+  'email' => $safeEmail,
+  'phone' => $safePhone,
+  'subject' => $safeSubject,
+  'message' => $message,
+  'products' => $products,
+  'recipients' => $recipients,
+  'sent_results' => $sentResults,
+  'mail_sent' => $mailSent,
+  'client_ip' => $clientIp,
 ];
 
 @file_put_contents($logFile, json_encode($logEntry, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
 
 // ── 10. SUCCESS RESPONSE ──
 echo json_encode([
-    'success'      => true,
-    'message'      => 'Thank you! Your enquiry has been sent to satararoad.nl@gmail.com Our team will contact you shortly.',
-    'mail_sent'    => $mailSent,
-    'recipients'   => $recipients,
-    'lead_id'      => time(),
+  'success' => true,
+  'message' => 'Thank you! Your enquiry has been sent to tusharlahoti.nl@gmail.com Our team will contact you shortly.',
+  'mail_sent' => $mailSent,
+  'recipients' => $recipients,
+  'lead_id' => time(),
 ]);
 exit();
