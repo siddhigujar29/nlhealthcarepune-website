@@ -1,0 +1,23 @@
+.google-reviews-section {
+  width: 100%;
+  background: #ffffff;
+  border-top: 1px solid rgba(76, 33, 141, 0.08);
+  padding: 36px 0 42px;
+}
+
+.google-reviews-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (max-width: 768px) {
+  .google-reviews-section {
+    padding: 26px 0 32px;
+  }
+
+  .google-reviews-container {
+    padding: 0 16px;
+  }
+}
