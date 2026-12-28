@@ -251,7 +251,7 @@ $htmlBody = <<<HTML
               <strong style="color: #ffffff; font-size: 13px;">NL Healthcare Pune</strong><br>
               Survey No. 30, Laxmi Narayan Apartment, Swargate, Pune - 411037<br>
               Helpline: <a href="tel:+919422324446" style="color: #fbd5c0; text-decoration: none;">+91 9422324446</a> / <a href="tel:02024420606" style="color: #fbd5c0; text-decoration: none;">020 24420606</a><br>
-              Notifications sent to: <strong>tusharlahoti.nl@gmail.com, idealocean.india@gmail.com</strong>
+              Notifications sent to: <strong style="color: #ffffff;">tusharlahoti.nl@gmail.com</strong>
             </td>
           </tr>
 
