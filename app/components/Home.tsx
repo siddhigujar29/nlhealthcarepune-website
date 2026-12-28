@@ -35,6 +35,8 @@ import {
   Pill,
   Star,
   CheckCircle2,
+  ChevronDown,
+  HelpCircle,
 } from "lucide-react";
 import "../css/hero.css";
 
@@ -526,10 +528,50 @@ const allProductsShowcase = [
   },
 ];
 
+// ── 12. FREQUENTLY ASKED QUESTIONS (SEO & AI Search / GEO) ──
+const homeFaqItems = [
+  {
+    question: "Where can I get hospital beds on rent or purchase in Pune and PCMC?",
+    answer:
+      "NL Healthcare Pune (nlhealthcarepune.com) provides manual Fowler beds, Semi-Fowler beds, electric 3-function and 5-function ICU beds, plain hospital beds, and motorized backrests on both monthly rent and outright purchase. Visit our Swargate store or order online for same-day delivery and setup across Pune and PCMC.",
+  },
+  {
+    question: "How fast does NL Healthcare Pune deliver and install equipment at home?",
+    answer:
+      "We offer express same-day doorstep delivery and technician installation across Swargate, Satara Road, Katraj, Kothrud, Karve Nagar, Sinhagad Road, Baner, Balewadi, Aundh, Wakad, Hinjawadi, Hadapsar, Viman Nagar, Kharadi, Pimpri, and Chinchwad. For urgent dispatch, call +91 9422324446 or 020 24420606.",
+  },
+  {
+    question: "What oxygen and home ICU equipment is available on rent?",
+    answer:
+      "You can rent or buy 5-litre oxygen concentrators, jumbo (5 ft) and medium (3 ft) oxygen cylinders, BiPAP and CPAP machines, multipara patient monitors, electric suction machines, DVT pumps with sleeves, pulse oximeters, nebulizers, saline stands, and adjustable over-bed food tables for complete home ICU care.",
+  },
+  {
+    question: "Do you provide wheelchairs, walkers, and commode chairs on rent or sale?",
+    answer:
+      "Yes. We stock folding manual wheelchairs, lightweight aluminium wheelchairs, electric and motorised wheelchairs, reclining sleeping wheelchairs, commode wheelchairs, plain and wheeled walkers, rollator walkers, elbow crutches, tripod/quadripod sticks, commode chairs, commode raisers, shower stools, and bathroom grab bars.",
+  },
+  {
+    question: "Are anti-bedsore air beds and physiotherapy CPM machines available?",
+    answer:
+      "Yes. We supply bubble-type, strip-type, and Nimbus-type anti-bedsore air mattresses for bedridden patients, along with Continuous Passive Motion (CPM) physiotherapy machines and fall-prevention products like anti-skid mats and toilet safety railings.",
+  },
+  {
+    question: "Does NL Healthcare handle turnkey hospital projects like MGPS and Modular OT?",
+    answer:
+      "Yes. In addition to home healthcare equipment rental and sales, NL Healthcare Pune designs and executes turnkey hospital infrastructure including Medical Gas Pipeline Systems (MGPS), Modular Operation Theaters (OT), CSSD sterilization units, nurse call systems, and pneumatic tube systems.",
+  },
+  {
+    question: "How do I book medical equipment or check rental pricing?",
+    answer:
+      "Browse our Store or Rentals catalog, click 'Add to Enquiry' to submit your requirement through the Enquiry Cart, fill out the Contact Us form, or call/WhatsApp +91 9422324446. Our team is available 7 days a week from our Swargate, Pune center (Survey No. 30, Laxmi Narayan Apartment, behind Laxminarayan Theatre, Pune 411037).",
+  },
+];
+
 export default function Hero() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [hoveredCategory, setHoveredCategory] = useState<number | null>(null);
   const [mobileExpandedCat, setMobileExpandedCat] = useState<number | null>(null);
+  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
   const rentalScrollRef = useRef<HTMLDivElement>(null);
   const [isRentalHovered, setIsRentalHovered] = useState(false);
@@ -1578,6 +1620,209 @@ export default function Hero() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* ========================================================
+          12. FREQUENTLY ASKED QUESTIONS SECTION (Above Footer)
+          ======================================================== */}
+      <section className="home-faq-section" aria-label="Frequently Asked Questions">
+        <div className="home-faq-container">
+          <div className="home-faq-header">
+            <span className="home-faq-pill">
+              <HelpCircle size={13} />
+              <span>Frequently Asked Questions</span>
+            </span>
+            <h2 className="home-faq-title">
+              Common Questions About Medical Equipment Rental &amp; Sales in Pune
+            </h2>
+            <p className="home-faq-subtitle">
+              Quick answers about hospital beds on rent, oxygen concentrators, wheelchairs, home ICU setups, and same-day delivery across Pune &amp; PCMC.
+            </p>
+          </div>
+
+          <div className="home-faq-grid">
+            {homeFaqItems.map((faq, idx) => {
+              const isOpen = openFaqIdx === idx;
+              return (
+                <article
+                  key={faq.question}
+                  className={`home-faq-card ${isOpen ? "is-open" : ""}`}
+                >
+                  <button
+                    type="button"
+                    className="home-faq-trigger"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
+                  >
+                    <span className="home-faq-q-wrap">
+                      <span className="home-faq-num">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="home-faq-question">{faq.question}</h3>
+                    </span>
+                    <ChevronDown
+                      size={18}
+                      className={`home-faq-chevron ${isOpen ? "rotated" : ""}`}
+                    />
+                  </button>
+                  <div
+                    className="home-faq-answer-wrap"
+                    style={{ display: isOpen ? "block" : "none" }}
+                  >
+                    <p className="home-faq-answer">{faq.answer}</p>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+
+        <style>{`
+          .home-faq-section {
+            width: 100%;
+            background: #f7f4fb;
+            border-top: 1px solid rgba(76, 33, 141, 0.08);
+            padding: 38px 0 46px;
+          }
+          .home-faq-container {
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 24px;
+          }
+          .home-faq-header {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 24px;
+          }
+          .home-faq-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #efe8fb;
+            color: #4c218d;
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 5px 12px;
+            border-radius: 9999px;
+            margin-bottom: 10px;
+          }
+          .home-faq-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #170d2b;
+            margin: 0 0 8px;
+            line-height: 1.28;
+            letter-spacing: -0.3px;
+          }
+          .home-faq-subtitle {
+            font-size: 13.5px;
+            color: #5c516e;
+            margin: 0;
+            line-height: 1.55;
+          }
+          .home-faq-grid {
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+          }
+          .home-faq-card {
+            background: #ffffff;
+            border: 1px solid #e7dff3;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(31, 11, 62, 0.04);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+          }
+          .home-faq-card.is-open {
+            border-color: #4c218d;
+            box-shadow: 0 8px 20px rgba(76, 33, 141, 0.09);
+          }
+          .home-faq-trigger {
+            width: 100%;
+            background: transparent;
+            padding: 15px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            text-align: left;
+            cursor: pointer;
+          }
+          .home-faq-q-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+          }
+          .home-faq-num {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: #f3ecfc;
+            color: #4c218d;
+            font-size: 11.5px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+          }
+          .home-faq-card.is-open .home-faq-num {
+            background: #4c218d;
+            color: #ffffff;
+          }
+          .home-faq-question {
+            margin: 0;
+            font-size: 14.5px;
+            font-weight: 700;
+            color: #1a1226;
+            line-height: 1.4;
+          }
+          .home-faq-chevron {
+            flex-shrink: 0;
+            color: #6d5b88;
+            transition: transform 0.22s ease, color 0.22s ease;
+          }
+          .home-faq-chevron.rotated {
+            transform: rotate(180deg);
+            color: #ea580c;
+          }
+          .home-faq-answer-wrap {
+            padding: 0 18px 16px 58px;
+          }
+          .home-faq-answer {
+            margin: 0;
+            font-size: 13.5px;
+            color: #4b425c;
+            line-height: 1.62;
+          }
+          @media (max-width: 768px) {
+            .home-faq-section {
+              padding: 28px 0 34px;
+            }
+            .home-faq-container {
+              padding: 0 16px;
+            }
+            .home-faq-title {
+              font-size: 18px;
+            }
+            .home-faq-trigger {
+              padding: 13px 14px;
+            }
+            .home-faq-question {
+              font-size: 13.5px;
+            }
+            .home-faq-answer-wrap {
+              padding: 0 14px 14px 14px;
+            }
+          }
+        `}</style>
       </section>
     </>
   );
